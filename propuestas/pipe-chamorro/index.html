@@ -64,6 +64,21 @@ section{padding:clamp(64px,9vw,120px) 0}
 .duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
 .cita{border-left:5px solid var(--rojo);padding:6px 0 6px 20px;font-size:clamp(19px,2vw,24px);line-height:1.4}
 
+/* Temporada, podcast, gráfico */
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fase{background:#fff;border-radius:18px;padding:22px 22px 24px}
+.fase .n{font-family:var(--epic);font-size:15px;color:var(--rojo);letter-spacing:.06em}
+.fase h3{font-family:var(--epic);text-transform:uppercase;font-size:21px;line-height:1.05;margin:6px 0 8px}
+.fase p{font-size:15px;line-height:1.45;color:#4d4742}
+.tr{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,52px);align-items:center}
+.res.tres{grid-template-columns:repeat(3,1fr)}
+.res.tres .n{font-size:clamp(24px,2.5vw,34px)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gal.cuatro{grid-template-columns:repeat(4,1fr)}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#ddd;display:block}
+.sub{font-family:var(--epic);text-transform:uppercase;font-size:18px;letter-spacing:.02em;margin-bottom:-14px}
+@media (max-width:860px){.fases,.tr{grid-template-columns:1fr}.gal{grid-template-columns:repeat(3,1fr)}.gal.cuatro{grid-template-columns:repeat(2,1fr)}.res.tres{grid-template-columns:repeat(3,1fr)}}
+
 /* Resultados */
 .res{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .res .r{border-top:3px solid var(--rojo);padding-top:12px}
@@ -351,6 +366,87 @@ footer{background:var(--negro);color:rgba(255,231,201,.6);font-size:13px;padding
     <div class="vids hor rv">
       <div class="v hz"><video preload="none" playsinline poster="../../assets/video/portada-juan.webp" src="../../assets/video/portada-juan.mp4"></video><span class="play"></span><span class="cap"><b>“Hay equipo”</b>Juan Guerrero · con Shell Helix</span></div>
       <div class="v hz"><video preload="none" playsinline poster="../../assets/video/c-DZBeB31NWF_.webp" src="../../assets/video/c-DZBeB31NWF_.mp4"></video><span class="play"></span><span class="cap"><b>Nunca es una carrera más</b>Diego Serrano · familia, amigos y afición</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Temporada -->
+<section id="temporada">
+  <div class="in col" style="gap:34px">
+    <div class="col rv">
+      <p class="k">Después de los tres días</p>
+      <h2 class="epic h2">Una temporada <span class="box">contada en vivo</span></h2>
+      <p class="lead">Los tres días en Colombia son el arranque. Cuando un piloto quiere sostener la atención de su afición y de sus marcas, trabajamos la comunicación de forma continua o por temporada: cada fecha se cuenta antes, durante y después.</p>
+    </div>
+    <div class="fases">
+      <div class="fase rv"><p class="n">01 · PREVIA</p><h3>Semana de carrera</h3><p>Artes de anuncio, expectativa y agenda. La afición y las marcas saben cuándo y dónde corre Pipe.</p></div>
+      <div class="fase rv"><p class="n">02 · EN PISTA</p><h3>Cobertura en tiempo real</h3><p>Historias y videos publicados mientras pasan las cosas: prácticas, clasificación, carrera y lo que nadie ve desde la tribuna.</p></div>
+      <div class="fase rv"><p class="n">03 · CIERRE</p><h3>Resultado y relato</h3><p>Resumen del fin de semana, resultados y la historia que queda para presentarle a un auspiciante.</p></div>
+    </div>
+    <div class="tr">
+      <div class="vids rv">
+        <div class="v"><video preload="none" playsinline poster="media/seb-guyana-tiempo-real.jpg" src="media/seb-guyana-tiempo-real.mp4"></video><span class="play"></span><span class="cap"><b>Crónica en vivo</b>Sebastián Merchán · accidente y remontada en Guyana</span></div>
+        <div class="v"><video preload="none" playsinline poster="media/seb-triple-corona.jpg" src="media/seb-triple-corona.mp4"></video><span class="play"></span><span class="cap"><b>La meta de la temporada</b>Sebastián Merchán · el relato del año</span></div>
+      </div>
+      <div class="col rv" style="gap:22px">
+        <p class="k">El caso de Sebastián Merchán</p>
+        <p class="lead">Con Sebastián, campeón absoluto del GT Challenge de las Américas 2025, contamos cada fecha mientras ocurre. En Guyana, la crónica del accidente y la remontada se publicó el mismo fin de semana.</p>
+        <div class="res tres">
+          <div class="r"><div class="n">268</div><p>historias publicadas en un año</p></div>
+          <div class="r"><div class="n">249.640</div><p>impresiones de esas historias</p></div>
+          <div class="r"><div class="n">889</div><p>personas alcanzadas por historia, en promedio</p></div>
+        </div>
+        <p class="nota">Este trabajo continuo no está incluido en la tarifa de los tres días. Se cotiza aparte, por fecha o por temporada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Podcast -->
+<section class="oscuro" id="podcast">
+  <div class="in col" style="gap:30px">
+    <div class="col rv">
+      <p class="k">Formato conversación</p>
+      <h2 class="epic h2">El piloto, <span class="box">sin el casco</span></h2>
+      <p class="lead">El formato pódcast deja ver a la persona detrás del deportista. Producimos el episodio largo y los cortes para redes que llevan gente a verlo completo.</p>
+    </div>
+    <div class="vids tres rv">
+      <div class="v"><video preload="none" playsinline poster="media/pod-gt.jpg" src="media/pod-gt.mp4"></video><span class="play"></span><span class="cap"><b>GT Challenge · episodio 1</b>Con los pilotos Alejandro Huerta y Luis Ramírez</span></div>
+      <div class="v"><video preload="none" playsinline poster="media/pod-huma.jpg" src="media/pod-huma.mp4"></video><span class="play"></span><span class="cap"><b>OX Podcast</b>Huma Rugby · de Quito a Mónaco</span></div>
+      <div class="v"><video preload="none" playsinline poster="media/pod-pablo.jpg" src="media/pod-pablo.mp4"></video><span class="play"></span><span class="cap"><b>OX Podcast</b>Pablo Vargas · junto a OX Sport Agency y Uanataca</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gráfico -->
+<section id="grafico">
+  <div class="in col" style="gap:34px">
+    <div class="col rv">
+      <p class="k">Contenido gráfico de alto impacto</p>
+      <h2 class="epic h2">Artes que se <span class="box n">reconocen al pasar</span></h2>
+      <p class="lead">Cada momento de la temporada tiene su pieza: semana de carrera, día de carrera, resultados, anuncios y contenido inspiracional.</p>
+    </div>
+    <p class="sub rv">Semana y día de carrera</p>
+    <div class="gal rv"><img src="media/g-raceweek-seb.webp" alt="Race Week de Sebastián Merchán" loading="lazy"><img src="media/g-raceday-seb.webp" alt="Race Day de Sebastián Merchán" loading="lazy"><img src="media/g-raceweekend-guyana.webp" alt="Race Weekend en Guyana" loading="lazy"><img src="media/g-raceday-guyana.webp" alt="Race Day en Guyana" loading="lazy"><img src="media/g-raceday-diego.webp" alt="Race Day de Diego Serrano" loading="lazy"><img src="media/g-raceweekend-diego.webp" alt="Race Weekend de Diego Serrano" loading="lazy"></div>
+    <p class="sub rv">Campeonatos y anuncios</p>
+    <div class="gal rv"><img src="media/g-puebla.webp" alt="Afiche de Puebla, GT Challenge" loading="lazy"><img src="media/g-luchador.webp" alt="Arte de pilotos en Puebla" loading="lazy"><img src="media/g-barbados.webp" alt="Afiche de Barbados, GT Challenge" loading="lazy"><img src="media/g-granfinal.webp" alt="Arte de la Gran Final" loading="lazy"><img src="media/g-guerra-huerta.webp" alt="Presentación de Guerra y Huerta" loading="lazy"><img src="media/g-gtnews.webp" alt="GT News" loading="lazy"></div>
+    <p class="sub rv">Inspiracional</p>
+    <div class="gal cuatro rv"><img src="media/g-insp-1.webp" alt="Muchos te ven aquí, Diego Serrano" loading="lazy"><img src="media/g-insp-2.webp" alt="Pocos te ven aquí, Diego Serrano" loading="lazy"><img src="media/g-insp-3.webp" alt="Campeones los dos, Diego Serrano" loading="lazy"><img src="media/g-insp-4.webp" alt="Este año es especial, Diego Serrano" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- Otros formatos -->
+<section class="oscuro" id="otros">
+  <div class="in col" style="gap:30px">
+    <div class="col rv">
+      <p class="k">Otros formatos</p>
+      <h2 class="epic h2">Cada historia <span class="box">tiene su formato</span></h2>
+      <p class="lead">Resumen de temporada, superación personal o integración de una marca: elegimos el formato según lo que el piloto necesita comunicar.</p>
+    </div>
+    <div class="vids tres rv">
+      <div class="v"><video preload="none" playsinline poster="media/seb-campeonato.jpg" src="media/seb-campeonato.mp4"></video><span class="play"></span><span class="cap"><b>El año del campeonato</b>Sebastián Merchán · resumen de temporada</span></div>
+      <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DL-CpzwMOH7.webp" src="../../assets/video/c-DL-CpzwMOH7.mp4"></video><span class="play"></span><span class="cap"><b>¡Vuelve el Team Serrano!</b>Diego Serrano · superación tras el accidente</span></div>
+      <div class="v"><video preload="none" playsinline poster="media/seb-marca.jpg" src="media/seb-marca.mp4"></video><span class="play"></span><span class="cap"><b>Integración de marca</b>Sebastián Merchán · contenido con auspiciante</span></div>
     </div>
   </div>
 </section>
