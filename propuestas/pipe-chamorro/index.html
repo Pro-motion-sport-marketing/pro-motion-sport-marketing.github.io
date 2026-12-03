@@ -96,7 +96,9 @@ section{padding:clamp(64px,9vw,120px) 0}
 .vids.tres{grid-template-columns:repeat(3,1fr)}
 .v{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer}
 .v.h{aspect-ratio:16/9;grid-column:1/-1}
-.v video{width:100%;height:100%;object-fit:cover}
+.v.hz{aspect-ratio:16/9}
+@media (max-width:700px){.vids.hor{grid-template-columns:1fr}}
+.v video{width:100%;height:100%;object-fit:contain;background:#000}
 .v .cap{position:absolute;left:0;right:0;bottom:0;padding:38px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font-size:13px;line-height:1.25;pointer-events:none;transition:opacity .3s}
 .v .cap b{display:block;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:17px;color:var(--crema);line-height:1}
 .v .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;pointer-events:none;transition:opacity .3s,transform .3s}
@@ -255,9 +257,9 @@ footer{background:var(--negro);color:rgba(255,231,201,.6);font-size:13px;padding
     <div class="col rv">
       <div class="vids">
         <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DVzMT39DYAE.webp" src="../../assets/video/c-DVzMT39DYAE.mp4"></video><span class="play"></span><span class="cap"><b>Lanzamiento con Shell</b>Juan Guerrero · inicio de temporada</span></div>
-        <div class="v"><video preload="none" playsinline poster="../../assets/video/DV3lBMKjTDq.webp" src="../../assets/video/DV3lBMKjTDq.mp4"></video><span class="play"></span><span class="cap"><b>“Hay equipo”</b>Juan Guerrero · pieza con Shell Helix</span></div>
+        <div class="v"><video preload="none" playsinline poster="media/diego-rueda-prensa.jpg" src="media/diego-rueda-prensa.mp4"></video><span class="play"></span><span class="cap"><b>Rueda de prensa en Paute</b>Diego Serrano · Campeonato Nacional de Circuitos</span></div>
       </div>
-      <p class="nota">Ejemplos reales de coberturas hechas por Pro Motion.</p>
+      <p class="nota">Coberturas de ruedas de prensa hechas por Pro Motion para Juan Guerrero y Diego Serrano.</p>
     </div>
   </div>
 </section>
@@ -319,6 +321,21 @@ footer{background:var(--negro);color:rgba(255,231,201,.6);font-size:13px;padding
       <div class="paso"><div class="num">1</div><h3>Acción en pista</h3><p>Llama la atención. Velocidad, sonido y tomas que nadie espera. Para quien todavía no conoce a Pipe.</p></div>
       <div class="paso"><div class="num">2</div><h3>Trayectoria e historia</h3><p>Da ganas de seguirlo. Quién es, de dónde viene y por qué las 6 Horas. Para quien ya lo vio y quiere saber más.</p></div>
       <div class="paso"><div class="num">3</div><h3>Para las marcas</h3><p>Despierta interés comercial. Qué representa Pipe y qué gana una empresa a su lado. Para la reunión con auspiciantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Horizontales -->
+<section class="oscuro" id="cine">
+  <div class="in col" style="gap:30px">
+    <div class="col rv">
+      <p class="k">Piezas de alto impacto</p>
+      <h2 class="epic h2">Cuando la historia <span class="box">pide pantalla ancha</span></h2>
+      <p class="lead">No todo es contenido rápido para redes. Cuando el momento lo merece, producimos en horizontal: piezas con ritmo de cine para presentaciones, pantallas y reuniones con marcas.</p>
+    </div>
+    <div class="vids hor rv">
+      <div class="v hz"><video preload="none" playsinline poster="../../assets/video/portada-juan.webp" src="../../assets/video/portada-juan.mp4"></video><span class="play"></span><span class="cap"><b>“Hay equipo”</b>Juan Guerrero · con Shell Helix</span></div>
+      <div class="v hz"><video preload="none" playsinline poster="../../assets/video/c-DZBeB31NWF_.webp" src="../../assets/video/c-DZBeB31NWF_.mp4"></video><span class="play"></span><span class="cap"><b>Nunca es una carrera más</b>Diego Serrano · familia, amigos y afición</span></div>
     </div>
   </div>
 </section>
