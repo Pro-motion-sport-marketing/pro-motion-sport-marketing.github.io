@@ -64,6 +64,21 @@ section{padding:clamp(64px,9vw,120px) 0}
 .duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
 .cita{border-left:5px solid var(--rojo);padding:6px 0 6px 20px;font-size:clamp(19px,2vw,24px);line-height:1.4}
 
+/* Resultados */
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.res .r{border-top:3px solid var(--rojo);padding-top:12px}
+.res .n{font-family:var(--epic);font-size:clamp(32px,3.8vw,54px);line-height:1;color:var(--negro)}
+.res p{font-size:14px;line-height:1.35;margin-top:6px;color:#4d4742}
+.sep{height:1px;background:rgba(28,28,28,.18)}
+.diego{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:start}
+.rank{display:flex;flex-direction:column}
+.rank .t{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(28,28,28,.18);font-size:15px;line-height:1.3}
+.rank .t b{font-weight:600}
+.rank .t span{font-family:var(--epic);font-size:20px;white-space:nowrap}
+.rank .t small{font-size:12px;color:#6b645f;white-space:nowrap}
+.rank .hd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b645f;padding-bottom:6px}
+@media (max-width:860px){.res{grid-template-columns:repeat(2,1fr)}.diego{grid-template-columns:1fr}}
+
 /* Quiénes somos */
 .cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .cifra{border-top:3px solid var(--rojo-vivo);padding-top:12px}
@@ -336,6 +351,50 @@ footer{background:var(--negro);color:rgba(255,231,201,.6);font-size:13px;padding
     <div class="vids hor rv">
       <div class="v hz"><video preload="none" playsinline poster="../../assets/video/portada-juan.webp" src="../../assets/video/portada-juan.mp4"></video><span class="play"></span><span class="cap"><b>“Hay equipo”</b>Juan Guerrero · con Shell Helix</span></div>
       <div class="v hz"><video preload="none" playsinline poster="../../assets/video/c-DZBeB31NWF_.webp" src="../../assets/video/c-DZBeB31NWF_.mp4"></video><span class="play"></span><span class="cap"><b>Nunca es una carrera más</b>Diego Serrano · familia, amigos y afición</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Resultados -->
+<section class="crema-sec" id="resultados">
+  <div class="in col" style="gap:34px">
+    <div class="col rv">
+      <p class="k">Resultados medidos</p>
+      <h2 class="epic h2">GT Challenge: <span class="box">+10 millones</span></h2>
+      <p class="lead">Visualizaciones generadas en dos fechas del GT Challenge de las Américas, con la estrategia y la dirección creativa a nuestro cargo.</p>
+    </div>
+    <div class="res rv">
+      <div class="r"><div class="n">5,39M</div><p>visualizaciones en la fecha de Barbados</p></div>
+      <div class="r"><div class="n">4,68M</div><p>visualizaciones en la fecha de Puebla</p></div>
+      <div class="r"><div class="n">1,8M</div><p>reproducciones de un solo video</p></div>
+      <div class="r"><div class="n">3,64M</div><p>generadas por equipos, fotógrafos y medios en Barbados</p></div>
+    </div>
+    <div class="sep"></div>
+    <div class="col rv">
+      <p class="k">Últimos 3 meses de Diego Serrano</p>
+      <h2 class="epic h2">Solo en su <span class="box n">Instagram</span></h2>
+      <p class="lead">Del 3 de septiembre al 2 de diciembre de 2026, con una cuenta de 6.969 seguidores. Sin sumar las cuentas de sus marcas ni de los medios.</p>
+    </div>
+    <div class="res rv">
+      <div class="r"><div class="n">365.593</div><p>visualizaciones de su contenido</p></div>
+      <div class="r"><div class="n">56.089</div><p>reproducciones en 11 reels</p></div>
+      <div class="r"><div class="n">4.679</div><p>interacciones en 22 publicaciones</p></div>
+      <div class="r"><div class="n">7,1%</div><p>de quienes vieron un reel interactuaron con él</p></div>
+    </div>
+    <div class="diego">
+      <div class="rank rv">
+        <div class="t hd"><span style="font:inherit">Contenidos de mayor impacto</span><span style="font:inherit">Vistas</span><span style="font:inherit">Interacciones</span></div>
+        <div class="t"><b>La sorpresa al taxista, con Motul</b><span>8.811</span><small>343</small></div>
+        <div class="t"><b>A bordo en el rally del título nacional</b><span>8.529</span><small>572</small></div>
+        <div class="t"><b>Campeón nacional de circuitos callejeros</b><span>7.226</span><small>395</small></div>
+        <div class="t"><b>Día de entrenamiento con Mirasol Chevrolet</b><span>6.225</span><small>197</small></div>
+        <div class="t"><b>Campeones nacionales de rally</b><span>5.328</span><small>264</small></div>
+        <p class="nota" style="margin-top:14px">Datos de Instagram de la cuenta de Diego Serrano, medidos con Metricool. En promedio, cada reel alcanzó a 3.030 cuentas.</p>
+      </div>
+      <div class="vids rv">
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DeHke4fxM8w.webp" src="../../assets/video/c-DeHke4fxM8w.mp4"></video><span class="play"></span><span class="cap"><b>El taxi de Don Paúl</b>Diego Serrano · Motul</span></div>
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/DdaCztZRjxQ.webp" src="../../assets/video/DdaCztZRjxQ.mp4"></video><span class="play"></span><span class="cap"><b>Día de entrenamiento</b>Diego Serrano · Mirasol Chevrolet</span></div>
+      </div>
     </div>
   </div>
 </section>
