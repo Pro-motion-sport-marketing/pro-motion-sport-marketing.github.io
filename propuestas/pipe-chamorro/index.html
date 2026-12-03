@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pipe Chamorro × Pro Motion · Rumbo a las 6 Horas de Bogotá</title>
+<meta name="description" content="Propuesta de cobertura y producción de 3 días en Colombia para Pipe Chamorro, junto a OX Sport Agency.">
+<link rel="icon" href="../../assets/brand/favicon.svg">
+<style>
+@font-face{font-family:"GC Epic Pro";src:url(../../assets/fonts/GCEpicPro-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../../assets/fonts/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../../assets/fonts/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--rojo:#E52322;--rojo-vivo:#FF4A3D;--crema:#FFE7C9;--negro:#1C1C1C;--papel:#ECE5E0;--tinta:#2A2626;--gris:#8D8680;
+--epic:"GC Epic Pro","Arial Black",Impact,sans-serif;--clash:"Clash Display","Helvetica Neue",Arial,sans-serif;--golpe:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel) url(../../assets/brand/papel.jpg) repeat;background-size:720px;color:var(--tinta);font-family:var(--clash);font-size:18px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+b,strong{font-weight:600}
+a{color:inherit}
+.epic{font-family:var(--epic);font-weight:800;text-transform:uppercase;line-height:.94;letter-spacing:0}
+.k{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo)}
+.h1{font-size:clamp(44px,7.4vw,104px)}
+.h2{font-size:clamp(30px,3.9vw,52px);text-wrap:balance}
+.h3{font-size:clamp(21px,2.2vw,28px)}
+.lead{font-size:clamp(17px,1.7vw,21px);line-height:1.45;max-width:680px}
+.box{display:inline-block;background:var(--rojo);color:var(--crema);padding:.2em .42em .14em;clip-path:polygon(1.5% 4%,99% 0,100% 94%,0 100%)}
+.box.n{background:var(--negro)}
+.box.c{background:var(--crema);color:var(--negro)}
+section{padding:clamp(64px,9vw,120px) 0}
+.in{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.col{display:flex;flex-direction:column;gap:22px}
+.oscuro{background:var(--negro);color:var(--crema)}
+.oscuro .k{color:var(--rojo-vivo)}
+.oscuro .lead{color:rgba(255,231,201,.86)}
+.crema-sec{background:var(--crema)}
+.rojo-sec{background:var(--rojo) url(../../assets/brand/rojo-papel.jpg);background-size:720px;color:var(--crema)}
+.rojo-sec .k{color:var(--crema);opacity:.85}
+.nota{font-size:14px;color:#6b645f;line-height:1.45}
+.oscuro .nota{color:rgba(255,231,201,.6)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--golpe),transform .8s var(--golpe)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Barra */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,28px);background:rgba(28,28,28,.92);backdrop-filter:blur(8px)}
+.top img{height:26px;width:auto}
+.top .con{display:flex;align-items:center;gap:10px;color:var(--crema);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.top .con img{height:18px;filter:invert(1)}
+
+/* Portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;color:var(--crema);background:var(--negro)}
+.hero .bg{position:absolute;inset:0;background:url(../../assets/nosotros/hero-360.webp) center 40%/cover}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,28,28,.35) 0%,rgba(28,28,28,.2) 35%,rgba(28,28,28,.94) 88%)}
+.hero .in{position:relative;width:100%;padding-top:120px;padding-bottom:clamp(40px,6vw,72px)}
+.hero .k{color:var(--crema)}
+.hero .lead{color:rgba(255,231,201,.92)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+.meta span{display:flex;gap:8px;align-items:center}
+.meta i{width:9px;height:9px;border-radius:50%;background:var(--rojo-vivo);display:inline-block}
+
+/* Objetivo */
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.cita{border-left:5px solid var(--rojo);padding:6px 0 6px 20px;font-size:clamp(19px,2vw,24px);line-height:1.4}
+
+/* Quiénes somos */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cifra{border-top:3px solid var(--rojo-vivo);padding-top:12px}
+.cifra .n{font-family:var(--epic);font-size:clamp(34px,4vw,56px);line-height:1;color:var(--crema)}
+.cifra p{font-size:14px;line-height:1.35;margin-top:6px;color:rgba(255,231,201,.75)}
+.foto{border-radius:22px;overflow:hidden;background:#000}
+.foto img{width:100%;height:100%;object-fit:cover}
+.gt{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,52px);align-items:center}
+.logos{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
+.logos img{height:30px;width:auto;opacity:.82}
+
+/* Días */
+.dias{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dia{background:#fff;border-radius:22px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px -24px rgba(40,25,20,.4);position:relative;overflow:hidden}
+.dia .num{font-family:var(--epic);font-size:64px;line-height:.8;color:var(--rojo)}
+.dia img.m{position:absolute;right:14px;top:12px;height:58px;width:auto;opacity:.92}
+.dia ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:16px;line-height:1.38}
+.dia li{padding-left:16px;position:relative}
+.dia li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--rojo)}
+.dia a{margin-top:auto;font-weight:600;font-size:14px;color:var(--rojo);text-decoration:none}
+
+/* Bloque con ejemplos */
+.bloque{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:start}
+.bloque.inv{grid-template-columns:1.1fr .9fr}
+.lista{list-style:none;display:flex;flex-direction:column;gap:12px}
+.lista li{padding-left:22px;position:relative;line-height:1.42}
+.lista li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--rojo)}
+.oscuro .lista li::before{background:var(--rojo-vivo)}
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.vids.tres{grid-template-columns:repeat(3,1fr)}
+.v{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer}
+.v.h{aspect-ratio:16/9;grid-column:1/-1}
+.v video{width:100%;height:100%;object-fit:cover}
+.v .cap{position:absolute;left:0;right:0;bottom:0;padding:38px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font-size:13px;line-height:1.25;pointer-events:none;transition:opacity .3s}
+.v .cap b{display:block;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:17px;color:var(--crema);line-height:1}
+.v .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;pointer-events:none;transition:opacity .3s,transform .3s}
+.v .play::after{content:"";border-left:18px solid var(--crema);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.v.rep .play,.v.rep .cap{opacity:0}
+.equipo{display:flex;flex-wrap:wrap;gap:8px}
+.equipo span{padding:8px 15px 7px;border-radius:99px;border:2px solid currentColor;font-weight:600;font-size:15px}
+
+/* Embudo */
+.embudo{display:flex;flex-direction:column;gap:14px;align-items:center}
+.paso{width:100%;background:var(--negro);color:var(--crema);border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center}
+.paso:nth-child(2){width:88%}
+.paso:nth-child(3){width:76%;background:var(--rojo)}
+.paso .num{font-family:var(--epic);font-size:54px;line-height:.9;color:var(--rojo-vivo);grid-row:span 2}
+.paso:nth-child(3) .num{color:var(--crema)}
+.paso h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.2vw,28px);line-height:1}
+.paso p{font-size:16px;line-height:1.4;color:rgba(255,231,201,.86)}
+
+.razones{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rz{border-top:3px solid var(--rojo-vivo);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.rz b{font-family:var(--epic);font-size:30px;line-height:1;color:var(--rojo-vivo)}
+.rz h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:19px;line-height:1.02}
+.rz p{font-size:15px;line-height:1.42;color:rgba(255,231,201,.8)}
+/* Entregables + inversión */
+.ent{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.e{background:#fff;border-radius:20px;padding:22px}
+.e h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1;margin-bottom:10px}
+.e ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:16px;line-height:1.38}
+.e li{padding-left:16px;position:relative}
+.e li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--rojo)}
+.precio{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,54px);align-items:center}
+.precio .monto{font-family:var(--epic);font-size:clamp(72px,12vw,168px);line-height:.82;color:var(--crema)}
+.precio .monto small{font-size:.3em;display:block;letter-spacing:.06em;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:17px;padding:16px 26px 14px;border-radius:99px;background:var(--negro);color:var(--crema);text-decoration:none;transition:transform .3s var(--golpe)}
+.btn:hover{transform:translateY(-3px)}
+.btn.c{background:var(--crema);color:var(--negro)}
+footer{background:var(--negro);color:rgba(255,231,201,.6);font-size:13px;padding:26px 0;text-align:center}
+
+@media (max-width:900px){
+  .duo,.gt,.bloque,.bloque.inv,.precio{grid-template-columns:1fr}
+  .dias,.ent{grid-template-columns:1fr}
+  .cifras,.razones{grid-template-columns:repeat(2,1fr)}
+  .paso,.paso:nth-child(2),.paso:nth-child(3){width:100%}
+  .top .con span{display:none}
+  .vids.tres{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <img src="../../assets/brand/logo-blanco.png" alt="Pro Motion Sport Marketing">
+  <div class="con"><span>Junto a</span><img src="../../assets/marcas/ox.png" alt="OX Sport Agency"></div>
+</div>
+
+<!-- Portada -->
+<section class="hero">
+  <div class="bg"></div>
+  <div class="in col">
+    <p class="k">Propuesta de cobertura y producción · Colombia</p>
+    <h1 class="epic h1">Pipe Chamorro<br><span class="box" style="font-size:.6em;margin-top:.18em">rumbo a las 6 Horas</span></h1>
+    <p class="lead">Tres días para que la prensa, la afición y las marcas vean a un piloto listo para las 6 Horas de Bogotá.</p>
+    <div class="meta">
+      <span><i></i>3 días en Colombia</span>
+      <span><i></i>Rueda de prensa, medios y pista</span>
+      <span><i></i>Pro Motion Sport Marketing × OX Sport Agency</span>
+    </div>
+  </div>
+</section>
+
+<!-- Objetivo -->
+<section>
+  <div class="in duo">
+    <div class="col rv">
+      <p class="k">El objetivo</p>
+      <h2 class="epic h2">Más visibilidad, <span class="box">mejores cierres</span></h2>
+      <p class="lead">Pipe quiere correr las 6 Horas de Bogotá. Para llegar con respaldo hace falta que las marcas lo vean en su mejor momento: frente a la prensa, en los medios y en la pista.</p>
+      <p class="lead">Durante tres días lo acompañamos y convertimos cada espacio en contenido. El material alimenta sus redes en el momento y le queda a OX Sport Agency para la conversación con auspiciantes.</p>
+    </div>
+    <div class="col rv">
+      <p class="cita">La rueda de prensa dura una hora. El contenido que sale de ella trabaja durante meses.</p>
+      <p class="nota">Nuestro trabajo es comunicación y producción. La gestión comercial y el cierre con las marcas los lleva OX Sport Agency. Ninguna estrategia garantiza un auspicio: lo que sí hace es darle a la marca más razones para decir que sí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quiénes somos -->
+<section class="oscuro">
+  <div class="in col" style="gap:44px">
+    <div class="gt">
+      <div class="col rv">
+        <p class="k">Quiénes somos</p>
+        <h2 class="epic h2">Marketing deportivo <span class="box">con olor a pista</span></h2>
+        <p class="lead">Pro Motion Sport Marketing es aliado estratégico de OX Sport Agency. Desarrollamos estrategias de marketing deportivo y gestionamos la marca personal de deportistas profesionales, con especialidad en automovilismo.</p>
+        <p class="lead">Trabajamos con pilotos desde el rally nacional en Ecuador hasta el automovilismo internacional. Daniel Espinoza, nuestro director, es estratega y director creativo del GT Challenge de las Américas, el campeonato GT más importante de Latinoamérica.</p>
+      </div>
+      <div class="foto rv" style="aspect-ratio:16/10"><img src="../../assets/nosotros/parrilla-guyana.webp" alt="Parrilla de salida del GT Challenge de las Américas en Guyana" loading="lazy"></div>
+    </div>
+    <div class="cifras rv">
+      <div class="cifra"><div class="n">25.000</div><p>asistentes en la fecha de Puebla del GT Challenge, récord del campeonato</p></div>
+      <div class="cifra"><div class="n">1,8M</div><p>reproducciones de un solo video del GT Challenge</p></div>
+      <div class="cifra"><div class="n">+6</div><p>países con coberturas en pista</p></div>
+      <div class="cifra"><div class="n">+37</div><p>campañas con deportistas y marcas</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tres días -->
+<section class="crema-sec" id="plan">
+  <div class="in col" style="gap:34px">
+    <div class="col rv">
+      <p class="k">El plan</p>
+      <h2 class="epic h2">Tres días, <span class="box n">tres escenarios</span></h2>
+      <p class="lead">Cada jornada tiene su propio objetivo. El orden se ajusta a la agenda de Pipe.</p>
+    </div>
+    <div class="dias">
+      <div class="dia rv">
+        <img class="m" src="../../assets/mini/presenta.webp" alt="">
+        <div class="num">01</div>
+        <h3 class="epic h3">Rueda de prensa</h3>
+        <ul><li>Cobertura audiovisual completa del anuncio</li><li>Video del momento, publicado el mismo día</li><li>Fotos para prensa y redes</li></ul>
+        <a href="#prensa">Ver cómo lo hacemos ↓</a>
+      </div>
+      <div class="dia rv">
+        <img class="m" src="../../assets/mini/entrevista.webp" alt="">
+        <div class="num">02</div>
+        <h3 class="epic h3">Medios y radio</h3>
+        <ul><li>Acompañamiento en cada entrevista</li><li>Contenido en tiempo real para su audiencia</li><li>Publicaciones en colaboración con los medios</li></ul>
+        <a href="#medios">Ver cómo lo hacemos ↓</a>
+      </div>
+      <div class="dia rv">
+        <img class="m" src="../../assets/mini/dron.webp" alt="">
+        <div class="num">03</div>
+        <h3 class="epic h3">Producción en pista</h3>
+        <ul><li>Dron, cámaras 360, cámaras de acción y móvil</li><li>Luces y micrófonos portátiles</li><li>Tres videos pensados como un embudo</li></ul>
+        <a href="#pista">Ver cómo lo hacemos ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Día 1 -->
+<section id="prensa">
+  <div class="in bloque">
+    <div class="col rv">
+      <p class="k">Día 1 · Rueda de prensa</p>
+      <h2 class="epic h2">Que el anuncio <span class="box">se sienta grande</span></h2>
+      <p class="lead">La rueda de prensa es el momento en que Pipe le cuenta al país que va por las 6 Horas. Lo cubrimos para que quien no estuvo en la sala sienta que se perdió algo.</p>
+      <ul class="lista">
+        <li><b>Antes:</b> llegada, preparación y detalles del lugar.</li>
+        <li><b>Durante:</b> el anuncio, las declaraciones clave y la reacción de los asistentes.</li>
+        <li><b>Después:</b> un video resumen publicado el mismo día, mientras la noticia está viva.</li>
+        <li><b>Fotos</b> para que los medios y las marcas presentes publiquen con buen material.</li>
+      </ul>
+    </div>
+    <div class="col rv">
+      <div class="vids">
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DVzMT39DYAE.webp" src="../../assets/video/c-DVzMT39DYAE.mp4"></video><span class="play"></span><span class="cap"><b>Lanzamiento con Shell</b>Juan Guerrero · inicio de temporada</span></div>
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/DV3lBMKjTDq.webp" src="../../assets/video/DV3lBMKjTDq.mp4"></video><span class="play"></span><span class="cap"><b>“Hay equipo”</b>Juan Guerrero · pieza con Shell Helix</span></div>
+      </div>
+      <p class="nota">Ejemplos reales de coberturas hechas por Pro Motion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Día 2 -->
+<section class="oscuro" id="medios">
+  <div class="in duo">
+    <div class="col rv">
+      <p class="k">Día 2 · Medios y radio</p>
+      <h2 class="epic h2">Cada entrevista, <span class="box">dos audiencias</span></h2>
+      <p class="lead">Una entrevista radial llega a quien la escucha en ese momento. Bien acompañada, también llega a quienes siguen a Pipe y a quienes siguen al medio.</p>
+      <ul class="lista">
+        <li>Lo acompañamos a cada espacio y sacamos material de lo que pasa delante y detrás del micrófono.</li>
+        <li>Generamos contenido dinámico para su audiencia, en tiempo real.</li>
+        <li>Publicamos en colaboración con los medios, para que su alcance se sume al de Pipe.</li>
+        <li>Aprovechamos los traslados y las esperas: ahí aparece el piloto más cercano.</li>
+      </ul>
+    </div>
+    <div class="foto rv" style="aspect-ratio:4/5"><img src="../../assets/nosotros/entrevista-luis.webp" alt="Daniel Espinoza entrevistando a un deportista" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- Día 3 -->
+<section id="pista">
+  <div class="in col" style="gap:38px">
+    <div class="bloque inv">
+      <div class="col rv">
+        <p class="k">Día 3 · Producción en pista</p>
+        <h2 class="epic h2">Orgánico, pero <span class="box">de alto impacto</span></h2>
+        <p class="lead">Un día completo en pista con producción dinámica. Llevamos todo el equipo portátil, para movernos al ritmo del auto y no al revés.</p>
+        <div class="equipo">
+          <span>Dron</span><span>Cámaras 360</span><span>Cámaras de acción</span><span>Contenido móvil</span><span>Luces portátiles</span><span>Micrófonos</span>
+        </div>
+        <p class="nota">La cámara 360 en una pértiga larga nos deja meter al espectador a centímetros del auto, sin estorbar la pista.</p>
+      </div>
+      <div class="foto rv" style="aspect-ratio:3/2"><img src="../../assets/nosotros/hero-360.webp" alt="Daniel Espinoza grabando un auto de rally con una cámara 360 en pértiga" loading="lazy"></div>
+    </div>
+    <div class="col rv">
+      <div class="vids tres">
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DcZKMZ2Jazl.webp" src="../../assets/video/c-DcZKMZ2Jazl.mp4"></video><span class="play"></span><span class="cap"><b>Experiencia Doradobet</b>Sebastián Merchán · Kartódromo Cotopaxi</span></div>
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/DZLvMutpJzJ.webp" src="../../assets/video/DZLvMutpJzJ.mp4"></video><span class="play"></span><span class="cap"><b>¡Llegamos a la pista!</b>Sebastián Merchán · GT Challenge</span></div>
+        <div class="v"><video preload="none" playsinline poster="../../assets/video/c-DKdFp4Zpa8D.webp" src="../../assets/video/c-DKdFp4Zpa8D.mp4"></video><span class="play"></span><span class="cap"><b>Resumen de carrera</b>Sebastián Merchán · República Dominicana</span></div>
+      </div>
+      <p class="nota">Ejemplos reales de producción en pista hechos por Pro Motion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Embudo -->
+<section class="crema-sec">
+  <div class="in duo" style="align-items:start">
+    <div class="col rv">
+      <p class="k">Lo que sale del día en pista</p>
+      <h2 class="epic h2">Tres videos, <span class="box">un embudo</span></h2>
+      <p class="lead">No son tres videos sueltos. Cada uno le habla a una persona distinta y la lleva al siguiente: del que no conoce a Pipe a la marca que evalúa apoyarlo.</p>
+      <div class="v h"><video preload="none" playsinline poster="../../assets/video/presentacion-sebastian.webp" src="../../assets/video/presentacion-sebastian.mp4"></video><span class="play"></span><span class="cap"><b>Video de presentación</b>Sebastián Merchán · ejemplo del video 3</span></div>
+    </div>
+    <div class="embudo rv">
+      <div class="paso"><div class="num">1</div><h3>Acción en pista</h3><p>Llama la atención. Velocidad, sonido y tomas que nadie espera. Para quien todavía no conoce a Pipe.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Trayectoria e historia</h3><p>Da ganas de seguirlo. Quién es, de dónde viene y por qué las 6 Horas. Para quien ya lo vio y quiere saber más.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Para las marcas</h3><p>Despierta interés comercial. Qué representa Pipe y qué gana una empresa a su lado. Para la reunión con auspiciantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Entregables -->
+<section>
+  <div class="in col" style="gap:30px">
+    <div class="col rv">
+      <p class="k">Qué recibe Pipe</p>
+      <h2 class="epic h2">Material para hoy <span class="box n">y para vender</span></h2>
+    </div>
+    <div class="ent">
+      <div class="e rv"><h3>Rueda de prensa</h3><ul><li>Video resumen del anuncio</li><li>Fotos del evento</li><li>Publicación el mismo día</li></ul></div>
+      <div class="e rv"><h3>Medios y radio</h3><ul><li>Contenido en tiempo real de cada espacio</li><li>Piezas en colaboración con los medios</li><li>Material de detrás de cámaras</li></ul></div>
+      <div class="e rv"><h3>Día en pista</h3><ul><li>Video 1: acción en pista</li><li>Video 2: trayectoria e historia</li><li>Video 3: propuesta para marcas</li></ul></div>
+    </div>
+    <div class="col rv">
+      <p class="k">Con quiénes hemos trabajado</p>
+      <div class="logos">
+        <img src="../../assets/marcas/gt.png" alt="GT Challenge de las Américas" loading="lazy">
+        <img src="../../assets/marcas/shell.png" alt="Shell" loading="lazy">
+        <img src="../../assets/marcas/motul.png" alt="Motul" loading="lazy">
+        <img src="../../assets/marcas/doradobet.png" alt="Doradobet" loading="lazy">
+        <img src="../../assets/marcas/ox.png" alt="OX Sport Agency" loading="lazy">
+      </div>
+      <p class="nota">Marcas y organizaciones con las que hemos producido contenido junto a pilotos y campeonatos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Por qué Pro Motion -->
+<section class="oscuro" id="porque">
+  <div class="in col" style="gap:40px">
+    <div class="gt">
+      <div class="foto rv" style="aspect-ratio:4/5"><img src="../../assets/nosotros/equipo-barbados.webp" alt="Equipo organizador del GT Challenge de las Américas en Barbados" loading="lazy"></div>
+      <div class="col rv">
+        <p class="k">Por qué trabajar con Pro Motion</p>
+        <h2 class="epic h2">Más de 6 años <span class="box">dentro del paddock</span></h2>
+        <p class="lead">No llegamos a la pista a aprender cómo funciona. Llevamos más de seis años en el automovilismo internacional, y sabemos qué se puede grabar, cuándo y sin estorbar al equipo.</p>
+      </div>
+    </div>
+    <div class="razones rv">
+      <div class="rz"><b>01</b><h3>Experiencia en pista</h3><p>Más de 6 años cubriendo automovilismo, del rally nacional en Ecuador a campeonatos internacionales.</p></div>
+      <div class="rz"><b>02</b><h3>Contacto directo con el alto nivel</h3><p>Trabajamos desde adentro con el GT Challenge de las Américas. Eso nos mantiene al día en lo que hoy funciona en comunicación del deporte motor.</p></div>
+      <div class="rz"><b>03</b><h3>Contenido con sentido comercial</h3><p>Cada pieza se piensa también para la marca: qué gana una empresa al aparecer junto al piloto.</p></div>
+      <div class="rz"><b>04</b><h3>Un solo frente con OX</h3><p>Nosotros comunicamos y producimos; OX Sport Agency negocia y cierra. El material llega listo para esa conversación.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Inversión -->
+<section class="rojo-sec">
+  <div class="in precio">
+    <div class="monto rv"><small class="epic">USD</small>560</div>
+    <div class="col rv">
+      <p class="k">Inversión</p>
+      <h2 class="epic h2">Tres días, <span class="box c">una sola tarifa</span></h2>
+      <p class="lead" style="color:var(--crema)">Cobertura de la rueda de prensa, acompañamiento en medios y un día completo de producción en pista, con equipo portátil, edición y entrega de las piezas.</p>
+      <div><a class="btn c" href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20vi%20la%20propuesta%20para%20Pipe%20Chamorro%20y%20quiero%20coordinar%20las%20fechas.">Coordinar fechas por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in">Pro Motion Sport Marketing · aliado estratégico de OX Sport Agency · promotionec.com</div></footer>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+  var vs=[].slice.call(document.querySelectorAll('.v'));
+  vs.forEach(function(c){
+    var v=c.querySelector('video');
+    c.addEventListener('click',function(){
+      if(v.paused){vs.forEach(function(o){if(o!==c){var ov=o.querySelector('video');ov.pause();ov.controls=false;o.classList.remove('rep')}});v.controls=true;v.play();c.classList.add('rep')}
+    });
+    v.addEventListener('ended',function(){v.controls=false;c.classList.remove('rep')});
+  });
+})();
+</script>
+</body>
+</html>
