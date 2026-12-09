@@ -4303,3 +4303,9 @@ h1.epic,h2.epic,h3.epic{padding-top:.12em}
 .dx-causas{position:relative;margin-top:110px}
 .dx-sint-esp{position:absolute;left:-30px;bottom:calc(100% - 70px);width:300px;transform:rotate(4deg);transform-origin:20% 80%;height:auto;z-index:2;pointer-events:none}
 @media (max-width:900px){.dx-sint-dep{width:120px;margin:-6px 70px 0 0}.dx-causas{margin-top:96px}.dx-sint-esp{width:230px;left:-12px;bottom:calc(100% - 58px)}}
+
+/* Diagnóstico gratis destacado en el menú y en la portada */
+.nav a.nav-dx{color:var(--rojo);font-weight:600;white-space:nowrap}
+.chips .hero-conoce{flex-basis:100%;width:max-content;max-width:100%;margin-top:0;margin-bottom:4px}
+.nav a{padding-left:8px;padding-right:8px}
+.nav a::after{left:8px;right:8px}
