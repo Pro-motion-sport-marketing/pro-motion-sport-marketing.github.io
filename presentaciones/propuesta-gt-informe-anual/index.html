@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Propuesta · Informe anual con evidencia · GT Challenge 2026 · Pro Motion</title>
+<style>
+@font-face{font-family:"GC Epic Pro";src:url(assets/fonts/GCEpicPro-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(assets/fonts/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(assets/fonts/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--rojo:#E52322;--crema:#FFE7C9;--negro:#1C1C1C;--hueso:#FFFAF5;--epic:"GC Epic Pro","Arial Black",Impact,sans-serif;--clash:"Clash Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--clash);font-size:17px;line-height:1.5;letter-spacing:-.01em;color:var(--negro);background:var(--hueso);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}b{font-weight:600}a{color:inherit}
+.sec{padding:72px 22px}.in{max-width:1120px;margin:0 auto}
+.crema{background:var(--crema) url(assets/kit/tx-crema.webp) center/cover;background-blend-mode:multiply}
+.negro{background:var(--negro) url(assets/kit/tx-negro.webp) center/cover;color:var(--crema)}
+.rojo{background:var(--rojo);color:#fff}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;background:var(--negro);color:var(--crema);padding:6px 12px;margin-bottom:18px;clip-path:polygon(0 8%,100% 0,98% 100%,2% 92%)}
+.negro .tag,.rojo .tag{background:var(--crema);color:var(--negro)}
+h1,h2,h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.4vw,76px);max-width:15ch}h2{font-size:clamp(28px,4.2vw,48px);max-width:20ch;margin-bottom:18px}h3{font-size:clamp(24px,3vw,34px)}
+.lead{font-size:clamp(18px,2vw,22px);max-width:60ch;margin-top:22px}
+p{max-width:68ch}.sec p+p{margin-top:12px}
+.logo{height:52px;margin-bottom:46px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+.kp div{background:var(--hueso);color:var(--negro);padding:18px 16px;border:2px solid var(--negro)}
+.kp b{display:block;font-family:var(--epic);font-size:clamp(26px,3.4vw,40px);line-height:1;color:var(--rojo)}
+.kp span{display:block;font-size:14px;line-height:1.35;margin-top:8px}
+.esc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
+.esc div{padding:16px 14px;border:2px solid var(--crema)}
+.esc b{font-family:var(--epic);font-size:44px;line-height:1;display:block}
+.esc strong{display:block;font-weight:600;margin:6px 0 4px}.esc span{font-size:14px;line-height:1.35;display:block;opacity:.85}
+.esc em{font-style:normal;display:block;margin-top:12px;font-family:var(--epic);font-size:22px;color:var(--rojo)}
+.esc .n4,.esc .n5{background:var(--crema);color:var(--negro)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(28,28,28,.18);vertical-align:middle}
+thead th{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--negro)}
+tbody th{font-weight:600;white-space:nowrap}th small{display:block;font-weight:400;font-size:12.5px;opacity:.7}
+td.bar{width:34%;white-space:nowrap}td.bar b{margin-left:8px}
+i.b{display:inline-block;height:14px;background:var(--negro);vertical-align:middle}
+tr.g-0 i.b{background:var(--rojo)}tr.g-1 i.b{background:#8a5a2b}tr.g-3 i.b{background:#9a9a9a}
+td.niv{white-space:nowrap}.nv{display:inline-flex;width:110px;height:14px;vertical-align:middle;margin-right:8px;background:#ddd}
+.nv i{display:block;min-width:3px}.nv .n1{background:#c9c2b8}.nv .n2{background:#e9a15f}.nv .n3{background:#d9742c}.nv .n4{background:#E52322}.nv .n5{background:#7d0f0f}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin-top:14px}.ley i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.tw{overflow-x:auto}
+.ficha{background:#fff;border:2px solid var(--negro);padding:26px 24px;margin-top:26px}
+.ficha .tit{font-size:20px;font-weight:600;margin-top:6px;color:var(--rojo)}
+.ficha .kp{margin:20px 0}.ficha .kp div{background:var(--crema);border:0}.ficha .kp b{font-size:clamp(22px,2.6vw,32px);color:var(--negro)}
+.dos{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.mini{list-style:none;margin-top:14px;font-size:15px}.mini li{padding:7px 0;border-top:1px solid rgba(28,28,28,.15)}
+.evs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev{display:block;text-decoration:none;background:var(--negro);color:var(--crema)}
+.ev img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ev span{display:block;font-size:12.5px;line-height:1.35;padding:8px 10px}.ev b{display:block;color:#fff}
+.ev:hover{outline:3px solid var(--rojo)}
+.lista{list-style:none;counter-reset:n;margin-top:22px;display:grid;gap:14px;max-width:820px}
+.lista li{counter-increment:n;padding-left:56px;position:relative}
+.lista li:before{content:counter(n);position:absolute;left:0;top:-4px;font-family:var(--epic);font-size:38px;line-height:1;color:var(--rojo)}
+.rojo .lista li:before,.negro .lista li:before{color:var(--crema)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+.caja{border:2px solid currentColor;padding:20px}.caja h4{font-family:var(--epic);text-transform:uppercase;font-size:19px;margin-bottom:10px}
+.caja ul{margin-left:18px;font-size:15.5px}.caja li{margin:6px 0}
+.pie{font-size:13.5px;opacity:.8;margin-top:26px}
+.btn{display:inline-block;margin-top:24px;background:var(--negro);color:var(--crema);font-weight:600;text-decoration:none;padding:14px 22px;clip-path:polygon(0 6%,100% 0,98% 100%,2% 94%)}
+@media(max-width:820px){.sec{padding:52px 18px}.kp{grid-template-columns:1fr 1fr}.esc{grid-template-columns:1fr}.dos,.cols{grid-template-columns:1fr}td.bar{width:auto}.nv{width:70px}table{font-size:14px}.ficha{padding:20px 16px}}
+@media(max-width:460px){.evs{grid-template-columns:1fr}}
+
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.tj{background:#fff;border:2px solid var(--negro);padding:22px 20px;color:var(--negro)}
+.tj h4{font-family:var(--epic);text-transform:uppercase;font-size:20px;line-height:1.05;margin-bottom:10px}
+.tj .num{font-family:var(--epic);font-size:40px;line-height:1;color:var(--rojo);display:block;margin-bottom:8px}
+.tj p{font-size:15.5px}.tj ul{margin:10px 0 0 18px;font-size:15px}.tj li{margin:5px 0}
+.tj .nuevo{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--rojo);color:#fff;padding:3px 8px;margin-bottom:10px}
+.tj .base{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--negro);color:var(--crema);padding:3px 8px;margin-bottom:10px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.plan .tj.dest{background:var(--negro);color:var(--crema);border-color:var(--negro)}
+.plan .precio{font-family:var(--epic);font-size:26px;margin-top:14px;display:block;border-top:2px solid currentColor;padding-top:12px}
+.evs4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}.evs4 img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--negro)}
+.pend{background:#fff3a8;color:#1C1C1C;padding:1px 6px}
+@media(max-width:820px){.tres,.plan{grid-template-columns:1fr}.evs4{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header class="sec crema"><div class="in">
+<img class="logo" src="assets/kit/logo-negro.svg" alt="Pro Motion Sport Marketing">
+<span class="tag">Propuesta · Borrador para revisar</span>
+<h1>El año completo, con evidencia</h1>
+<p class="lead">Informe final de la temporada 2026 del GT Challenge de las Américas: qué generó el campeonato, qué recibió cada auspiciante y qué aportó cada piloto, fecha por fecha y con la prueba a un clic.</p>
+<div class="kp">
+<div><b>6</b><span>fechas en cuatro países, leídas con el mismo método</span></div>
+<div><b>1 a 5</b><span>nivel de integración de cada marca en cada pieza</span></div>
+<div><b>3</b><span>miradas: campeonato, auspiciantes y pilotos</span></div>
+<div><b>0</b><span>cifras inventadas: cada número lleva su origen</span></div>
+</div>
+</div></header>
+
+<section class="sec"><div class="in">
+<span class="tag">El punto de partida</span>
+<h2>Hoy sabemos cuánto se vio. Falta saber quién se vio.</h2>
+<p>Los informes de cada fecha ya responden cuánta gente vio el campeonato, qué contenido funcionó y cuánto sumaron las cuentas aliadas. Lo que todavía no responden es la pregunta que hace un auspiciante antes de renovar: <b>¿y mi marca, cuánto apareció y de qué forma?</b></p>
+<p>En la Gran Final lo probamos. Leímos por computadora las 162 publicaciones de la campaña, las propias y las de 40 cuentas aliadas, y calificamos cada aparición de marca.</p>
+<div class="kp">
+<div><b>554</b><span>apariciones de marca encontradas en una sola fecha</span></div>
+<div><b>90%</b><span>fueron exposición pasiva: el logo está, nadie lo nombra</span></div>
+<div><b>11</b><span>llegaron a los niveles 4 y 5, donde la marca participa</span></div>
+<div><b>44%</b><span>de la presencia vino de pilotos, equipos y medios, no de la cuenta oficial</span></div>
+</div>
+<div class="evs4"><img src="media/caracol_0.webp" alt="Playa Caracol Resorts leída en una pieza de la Gran Final" loading="lazy"><img src="media/aerolux_0.webp" alt="AeroLux leída en una pieza de la Gran Final" loading="lazy"><img src="media/repsol_2.webp" alt="Repsol leída en la pista" loading="lazy"><img src="media/pirelli_0.webp" alt="Pirelli leída en una pieza de la Gran Final" loading="lazy"></div>
+<a class="btn" href="../caso-gt-gran-final/">Ver el caso de la Gran Final »</a>
+</div></section>
+
+<section class="sec negro"><div class="in">
+<span class="tag">Qué proponemos</span>
+<h2>Un informe anual con tres miradas</h2>
+<p>El mismo método de la Gran Final aplicado a las seis fechas, unido a todo lo que ya medimos en cada informe.</p>
+<div class="tres">
+<div class="tj"><span class="num">1</span><h4>El campeonato</h4><p>La temporada como un solo recorrido: alcance, audiencia, contenido y medios, comparando fecha con fecha.</p></div>
+<div class="tj"><span class="num">2</span><h4>Los auspiciantes</h4><p>Una ficha por marca: dónde apareció, cuánto, con qué nivel de integración y qué mejorar en 2027.</p></div>
+<div class="tj"><span class="num">3</span><h4>Los pilotos</h4><p>Qué aportó cada piloto al campeonato y a las marcas, comparado dentro de su categoría.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="in">
+<span class="tag">Mirada 1 · El campeonato</span>
+<h2>Seis fechas en una sola lectura</h2>
+<div class="tres">
+<div class="tj"><span class="base">Ya lo tenemos</span><h4>Alcance y audiencia</h4><ul><li>Visualizaciones, alcance e interacciones por fecha</li><li>Quién nos sigue: país, edad, género</li><li>Crecimiento de la comunidad en el año</li></ul></div>
+<div class="tj"><span class="base">Ya lo tenemos</span><h4>Contenido por etapa y por estilo</h4><ul><li>Las cinco o seis etapas de cada campaña</li><li>Familias de contenido: anuncios, pilotos, entradas, cobertura, activaciones</li><li>Qué movió la aguja en cada país</li></ul></div>
+<div class="tj"><span class="base">Ya lo tenemos</span><h4>Medios y taquilla</h4><ul><li>Prensa, radio y televisión de cada fecha</li><li>Transmisión en vivo</li><li>Venta de entradas donde hubo dato</li></ul></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Comparación entre fechas</h4><p>La misma tabla para las seis: qué etapa rinde más, qué estilo conviene repetir y cuál dejar. Hoy cada informe se lee por separado.</p></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Momentos clave</h4><p>Largada, podio, premiación y anuncio de campeones pesan más que una pieza cualquiera. Medimos qué marcas y pilotos estuvieron ahí.</p></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Impacto colaborativo del año</h4><p>Todas las cuentas que publicaron junto al campeonato, ordenadas por lo que aportaron: pilotos, equipos, medios, marcas y autódromos.</p></div>
+</div>
+</div></section>
+
+<section class="sec crema"><div class="in">
+<span class="tag">Mirada 2 · Los auspiciantes</span>
+<h2>La ficha que una marca necesita para renovar</h2>
+<p>Una página por auspiciante, lista para enviarle. Reúne lo que hicimos a mano con Repsol y Apuestería en Puebla y lo que ahora se lee de forma automática.</p>
+<div class="tres">
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Presencia medida</h4><ul><li>Publicaciones donde aparece, por fecha</li><li>Segundos en pantalla en video</li><li>Tamaño: grande, medio o pequeño</li><li>Visualizaciones de esas piezas</li></ul></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Nivel de integración</h4><ul><li>Cada aparición, del 1 al 5</li><li>Cuántas veces solo se vio y cuántas participó</li><li>Sus mejores piezas del año</li></ul></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Por tipo de espacio</h4><ul><li>Gráfica oficial, pista, autos, podio y prensa, indumentaria, transmisión</li><li>Qué espacio le dio más visibilidad</li><li>Qué espacio pagó y casi no se vio</li></ul></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Evidencia a un clic</h4><p>Cada dato abre la publicación original y señala la imagen o el segundo donde está la marca.</p></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Video resumen por marca</h4><p>Un clip corto con sus mejores apariciones del año, para que su equipo lo vea en un minuto.</p></div>
+<div class="tj"><span class="nuevo">Nuevo</span><h4>Qué hacer en 2027</h4><p>Tres o cuatro decisiones concretas por marca: qué pieza pactar, en qué etapa activar, qué espacio agrandar.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="in">
+<span class="tag">Mirada 3 · Los pilotos</span>
+<h2>Quién aportó más, cada uno en su categoría</h2>
+<p>Un piloto de GTS y uno de GTS Junior no se comparan entre sí. Por eso cada piloto se mide contra los de su grupo.</p>
+<div class="cols">
+<div class="caja"><h4>Cómo los agrupamos</h4><ul>
+<li><b>Por categoría:</b> GTS, GTS Light, Turbo, GTS Junior y Super V8.</li>
+<li><b>Por tipo:</b> local o visitante en cada fecha, toda la temporada o fechas sueltas, con equipo propio o invitado.</li>
+<li><b>Por etapa:</b> qué hizo antes, durante y después de cada carrera.</li>
+</ul></div>
+<div class="caja"><h4>Qué medimos de cada uno</h4><ul>
+<li>Publicaciones propias junto al campeonato y sus reproducciones.</li>
+<li>Presencia en el contenido oficial: presentaciones, entrevistas, cobertura.</li>
+<li>Marcas que llevó a pantalla en su auto y su overol.</li>
+<li>Resultado deportivo: podios, poles, campeonato.</li>
+<li>Prensa que generó en su país.</li>
+</ul></div>
+</div>
+<p style="margin-top:22px">El resultado es una tabla por categoría y una ficha por piloto que cada uno puede mostrar a sus propios auspiciantes. Para el campeonato es un argumento más para que un piloto vuelva a inscribirse: correr aquí le deja algo que puede enseñar.</p>
+</div></section>
+
+<section class="sec rojo"><div class="in">
+<span class="tag">El valor</span>
+<h2>Qué gana el campeonato con esto</h2>
+<div class="cols">
+<div class="caja"><h4>Lo que se puede contar</h4><ul>
+<li>Visualizaciones, alcance y segundos en pantalla por marca, por fecha y en el año.</li>
+<li>Porcentaje de la campaña donde aparece cada auspiciante.</li>
+<li>Alcance que aportaron los aliados sin costo de pauta.</li>
+<li><b>En dinero, con sus propias cifras:</b> si nos comparten cuánto pagó cada auspiciante, calculamos cuánto le costó cada mil visualizaciones con su marca y cada pieza de nivel 4 o 5, y lo comparamos entre marcas y entre fechas.</li>
+<li>Con el costo real de pauta del campeonato, cuánto habría costado comprar el alcance que llegó gratis por colaboraciones.</li>
+</ul></div>
+<div class="caja"><h4>Lo que no tiene precio</h4><ul>
+<li><b>Confianza:</b> el auspiciante ve su marca con sus propios ojos, no un número suelto.</li>
+<li><b>Renovaciones mejor conversadas:</b> se llega a la reunión con lo que funcionó y lo que se va a corregir.</li>
+<li><b>Venta 2027:</b> un tarifario basado en lo que cada espacio realmente mostró.</li>
+<li><b>Pilotos más comprometidos:</b> reciben algo útil para sus propios patrocinadores.</li>
+<li><b>Memoria del campeonato:</b> el archivo ordenado del año, comparable con 2027.</li>
+</ul></div>
+</div>
+<p class="pie">No ponemos un valor en dólares a la exposición por nuestra cuenta. No existe una tarifa pública confiable para la región, y una cifra inflada le resta credibilidad al informe frente al auspiciante.</p>
+</div></section>
+
+<section class="sec"><div class="in">
+<span class="tag">Cómo se hace</span>
+<h2>Cinco pasos, uno revisado a mano</h2>
+<ol class="lista">
+<li><b>Reunir.</b> Todas las publicaciones del año, propias y en colaboración, más las métricas que ya tenemos de cada fecha.</li>
+<li><b>Leer.</b> La computadora revisa cada imagen y un cuadro por segundo de cada video, y anota qué marca aparece, dónde y de qué tamaño.</li>
+<li><b>Calificar.</b> Cada aparición recibe su nivel del 1 al 5 y su tipo de espacio.</li>
+<li><b>Revisar a mano.</b> Los niveles altos y una muestra de las detecciones se comprueban uno por uno. En la Gran Final, 59 de 60 estaban correctas.</li>
+<li><b>Entregar.</b> Informe web, fichas por marca y por piloto, y una sesión para presentarlo.</li>
+</ol>
+<div class="cols">
+<div class="caja"><h4>Qué necesitamos del campeonato</h4><ul>
+<li>Lista de auspiciantes de cada fecha y qué espacios tenía cada uno.</li>
+<li>Lista de pilotos por categoría y resultados oficiales.</li>
+<li>Los archivos de las transmisiones, si se quiere incluirlas.</li>
+<li>Montos de auspicio y de pauta, solo si quieren el cálculo en dinero.</li>
+</ul></div>
+<div class="caja"><h4>Límites que decimos de entrada</h4><ul>
+<li>Los conteos son un piso: un logo sin letras o muy pequeño puede no leerse.</li>
+<li>No se analiza lo que se dice en el audio, salvo que se pida.</li>
+<li>Historias de Instagram ya vencidas no se pueden recuperar.</li>
+<li>Solo se mide material propio o publicado abiertamente.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="sec crema"><div class="in">
+<span class="tag">Alcances</span>
+<h2>Tres formas de hacerlo</h2>
+<div class="plan">
+<div class="tj"><h4>Esencial</h4><p>El año en redes, con las marcas medidas.</p><ul><li>Informe anual del campeonato</li><li>Tabla de todas las marcas, seis fechas</li><li>Ficha de cada auspiciante oficial</li><li>Evidencia enlazada</li></ul><span class="precio"><span class="pend">Inversión por definir</span></span></div>
+<div class="tj dest"><h4>Completo</h4><p>Lo anterior, más pilotos y espacios.</p><ul><li>Todo lo del Esencial</li><li>Tabla y ficha de pilotos por categoría</li><li>Lectura por tipo de espacio</li><li>Momentos clave</li><li>Recomendaciones 2027 por marca</li></ul><span class="precio"><span class="pend">Inversión por definir</span></span></div>
+<div class="tj"><h4>Total</h4><p>Lo anterior, más pantalla y venta.</p><ul><li>Todo lo del Completo</li><li>Transmisiones en vivo de las seis fechas</li><li>Video resumen por marca</li><li>Cálculo en dinero con sus cifras</li><li>Base para el tarifario 2027</li></ul><span class="precio"><span class="pend">Inversión por definir</span></span></div>
+</div>
+<p class="pie"><span class="pend">Plazo por definir.</span> La Gran Final ya está hecha; faltan las cinco fechas anteriores.</p>
+<a class="btn" href="https://wa.me/593984678812">Conversar la propuesta »</a>
+</div></section>
+</body></html>
