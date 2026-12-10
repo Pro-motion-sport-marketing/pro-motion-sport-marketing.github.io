@@ -12,6 +12,8 @@
 // Base de datos D1 (binding DB, "promotion-diagnosticos"): guarda cada diagnóstico terminado.
 // - /api/dx/guardar        → registra un diagnóstico (anónimo) y luego el contacto, si la persona lo deja y acepta.
 // - /api/admin/diagnosticos → lista para Daniel (pide ADMIN_CLAVE).
+// - /api/payphone/NotificacionPago → Notificación Externa de Payphone: registra cada pago aprobado (tabla pagos_payphone en D1).
+// - /api/admin/pagos                → lista de esos avisos para Daniel (pide ADMIN_CLAVE).
 // Mientras PAYPHONE_TOKEN no exista, la guía sigue abierta y el carrito cotiza por WhatsApp.
 
 import CATALOGO from '../assets/catalogo.json';
@@ -30,6 +32,8 @@ export default {
       if (url.pathname === '/api/admin/acceso' && req.method === 'POST') return await accesoManual(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
+      if (RUTA_AVISO.test(url.pathname) && req.method === 'POST') return await avisoPayphone(req, env);
+      if (url.pathname === '/api/admin/pagos' && req.method === 'POST') return await pagosLista(req, env);
       if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado' }, 404);
       if (url.pathname === GUIA || url.pathname === GUIA + 'index.html') return await guia(req, env, url);
     } catch (e) {
@@ -217,6 +221,45 @@ async function claveOk(env, clave) {
   const a = await firma(env, 'admin:' + String(clave || '')), b = await firma(env, 'admin:' + env.ADMIN_CLAVE);
   let d = a.length ^ b.length; for (let i = 0; i < Math.min(a.length, b.length); i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
+}
+
+// ---------- Notificación Externa de Payphone (webhook) ----------
+// Payphone llama aquí por POST cada vez que aprueba un pago (botón, cajita o cobro automático de una suscripción).
+// Se responde siempre con { Response, ErrorCode } según su catálogo. El aviso solo se REGISTRA: no abre accesos por sí solo.
+const RUTA_AVISO = /^\/api\/payphone\/notificacionpago(\/notificacionpago)?\/?$/i;
+const aviso = (ok, codigo) => json({ Response: ok, ErrorCode: codigo });
+async function tablaPagos(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS pagos_payphone (transaccion INTEGER PRIMARY KEY, recibido TEXT NOT NULL, client_tx TEXT, monto INTEGER, estado INTEGER, tienda TEXT, correo TEXT, telefono TEXT, documento TEXT, referencia TEXT, tarjeta TEXT, crudo TEXT)').run();
+}
+async function avisoPayphone(req, env) {
+  try {
+    const crudo = await req.text();
+    let b; try { b = JSON.parse(crudo); } catch { return aviso(false, '111'); }
+    if (!b || typeof b !== 'object' || crudo.length > 20000) return aviso(false, '111');
+    const tx = Number(b.TransactionId), ctx = txt(b.ClientTransactionId, 80), monto = Number(b.Amount), estado = Number(b.StatusCode);
+    if (!Number.isInteger(tx) || tx <= 0 || !ctx || !Number.isFinite(monto) || !Number.isFinite(estado)) return aviso(false, '444');
+    const tienda = txt(b.StoreId, 80);
+    if (!tienda || (env.PAYPHONE_STORE_ID && tienda.toLowerCase() !== String(env.PAYPHONE_STORE_ID).toLowerCase())) return aviso(false, '666');
+    if (!env.DB) return aviso(false, '222');
+    await tablaPagos(env);
+    const ya = await env.DB.prepare('SELECT transaccion FROM pagos_payphone WHERE transaccion=?').bind(tx).first();
+    if (ya) return aviso(false, '333');
+    await env.DB.prepare('INSERT INTO pagos_payphone (transaccion, recibido, client_tx, monto, estado, tienda, correo, telefono, documento, referencia, tarjeta, crudo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(tx, new Date().toISOString(), ctx, Math.round(monto), Math.round(estado), tienda, txt(b.Email, 120).toLowerCase(), txt(b.PhoneNumber, 30), txt(b.Document, 30), txt(b.Reference, 120), txt(b.CardBrand, 80), crudo.slice(0, 6000)).run();
+    return aviso(true, '000');
+  } catch (e) {
+    console.log('aviso payphone', e && e.message);
+    return aviso(false, '222');
+  }
+}
+async function pagosLista(req, env) {
+  if (!env.ADMIN_CLAVE || !(env.ACCESO_SECRET || env.PAYPHONE_TOKEN)) return json({ error: 'Falta configurar ADMIN_CLAVE en Cloudflare.' }, 503);
+  if (!env.DB) return json({ error: 'Base de datos no disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await tablaPagos(env);
+  const filas = await env.DB.prepare('SELECT transaccion, recibido, client_tx, monto, estado, correo, telefono, referencia, tarjeta FROM pagos_payphone ORDER BY recibido DESC LIMIT 1000').all();
+  return json({ filas: filas.results || [] });
 }
 
 // ---------- Diagnosticador: registro de resultados ----------
