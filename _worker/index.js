@@ -14,9 +14,17 @@
 // - /api/admin/diagnosticos → lista para Daniel (pide ADMIN_CLAVE).
 // - /api/payphone/NotificacionPago → Notificación Externa de Payphone: registra cada pago aprobado (tabla pagos_payphone en D1).
 // - /api/admin/pagos                → lista de esos avisos para Daniel (pide ADMIN_CLAVE).
+// Suscripciones (Cajita de Pagos de Payphone, app "Pro Motion Suscripciones"):
+//   PAYPHONE_CAJA_TOKEN    Token de esa app (la cajita lo usa en el navegador: es distinto del token del carrito a propósito)
+//   PAYPHONE_CAJA_STORE_ID Opcional: si falta se usa PAYPHONE_STORE_ID
+// - /api/suscripcion/estado    → si el cobro está activo y cuántos cupos de fundador quedan.
+// - /api/suscripcion/iniciar   → valida plan, datos y cupos; registra el intento y entrega lo que necesita la cajita.
+// - /api/suscripcion/confirmar → confirma el primer cobro con Payphone y activa la suscripción (tabla suscriptores en D1).
+// - /api/admin/suscriptores    → lista para Daniel; /api/admin/suscriptor → cortesías y cambios de estado.
 // Mientras PAYPHONE_TOKEN no exista, la guía sigue abierta y el carrito cotiza por WhatsApp.
 
 import CATALOGO from '../assets/catalogo.json';
+import PLANES from '../assets/planes.json';
 
 const PP = 'https://pay.payphonetodoesposible.com/api/button';
 const GUIA = '/guias/de-deportista-a-oferta-comercial/';
@@ -34,6 +42,11 @@ export default {
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
       if (RUTA_AVISO.test(url.pathname) && req.method === 'POST') return await avisoPayphone(req, env);
       if (url.pathname === '/api/admin/pagos' && req.method === 'POST') return await pagosLista(req, env);
+      if (url.pathname === '/api/suscripcion/estado' && req.method === 'GET') return await susEstado(env);
+      if (url.pathname === '/api/suscripcion/iniciar' && req.method === 'POST') return await susIniciar(req, env);
+      if (url.pathname === '/api/suscripcion/confirmar' && req.method === 'POST') return await susConfirmar(req, env);
+      if (url.pathname === '/api/admin/suscriptores' && req.method === 'POST') return await susLista(req, env);
+      if (url.pathname === '/api/admin/suscriptor' && req.method === 'POST') return await susAdmin(req, env);
       if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado' }, 404);
       if (url.pathname === GUIA || url.pathname === GUIA + 'index.html') return await guia(req, env, url);
     } catch (e) {
@@ -260,6 +273,151 @@ async function pagosLista(req, env) {
   await tablaPagos(env);
   const filas = await env.DB.prepare('SELECT transaccion, recibido, client_tx, monto, estado, correo, telefono, referencia, tarjeta FROM pagos_payphone ORDER BY recibido DESC LIMIT 1000').all();
   return json({ filas: filas.results || [] });
+}
+
+// ---------- Suscripciones (Cajita de Pagos + planes de Payphone Business) ----------
+// El primer pago activa la suscripción en Payphone; los cobros siguientes los hace Payphone y llegan por la Notificación Externa.
+// Aquí se guarda quién se suscribió y a qué plan. El acceso a la comunidad lo entrega Daniel a mano (le llega un correo).
+const CAJA = 'https://paymentbox.payphonetodoesposible.com/api/confirm';
+const AVISO_A = 'info@promotionec.com';
+const SUS_ESTADOS = ['iniciado', 'activo', 'no_pagado', 'cortesia', 'baja'];
+const susToken = (env) => env.PAYPHONE_CAJA_TOKEN;
+const susTienda = (env) => env.PAYPHONE_CAJA_STORE_ID || env.PAYPHONE_STORE_ID;
+const susPlan = (k) => (typeof k === 'string' && k[0] !== '_' && PLANES[k] && PLANES[k].planId ? PLANES[k] : null);
+async function tablaSus(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS suscriptores (id TEXT PRIMARY KEY, creado TEXT NOT NULL, actualizado TEXT, plan TEXT NOT NULL, estado TEXT NOT NULL, nombre TEXT, correo TEXT, telefono TEXT, monto INTEGER, transaccion INTEGER, autorizacion TEXT, tarjeta TEXT, origen TEXT, nota TEXT, vence TEXT, acepto TEXT, crudo TEXT)').run();
+}
+// Cupos de fundador: cuentan las suscripciones activas y los intentos de pago de los últimos 12 minutos (la cajita dura 10).
+async function susFundador(env) {
+  const out = {};
+  for (const k of Object.keys(PLANES)) {
+    const p = susPlan(k); if (!p || !p.cupos) continue;
+    const hace = new Date(Date.now() - 12 * 60e3).toISOString();
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM suscriptores WHERE plan=? AND (estado IN ('activo','baja') OR (estado='iniciado' AND creado>?))").bind(k, hace).first();
+    out[k] = { cupos: p.cupos, quedan: Math.max(0, p.cupos - ((r && r.n) || 0)) };
+  }
+  return out;
+}
+async function susEstado(env) {
+  const activo = !!(susToken(env) && susTienda(env) && env.DB);
+  let fundador = {};
+  if (env.DB) { try { await tablaSus(env); fundador = await susFundador(env); } catch (e) { console.log('sus estado', e && e.message); } }
+  return json({ activo, fundador });
+}
+async function susIniciar(req, env) {
+  if (!susToken(env) || !susTienda(env) || !env.DB) return json({ error: 'El cobro de suscripciones todavía no está activo.' }, 503);
+  let b; try { b = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  const clave = txt(b.plan, 40), plan = susPlan(clave);
+  if (!plan) return json({ error: 'Ese plan no existe.' }, 400);
+  const nombre = sinHtml(b.nombre, 80), correo = txt(b.correo, 120).toLowerCase();
+  let tel = txt(b.telefono, 30).replace(/[^\d+]/g, '');
+  if (/^0\d{9}$/.test(tel)) tel = '+593' + tel.slice(1);
+  if (nombre.length < 3) return json({ error: 'Escribe tu nombre y apellido.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return json({ error: 'Revisa tu correo.' }, 400);
+  if (!/^\+\d{8,15}$/.test(tel)) return json({ error: 'Escribe tu WhatsApp con el código de país, por ejemplo +593 98 000 0000.' }, 400);
+  if (b.acepta !== true) return json({ error: 'Para continuar debes aceptar los términos y la política de cancelación.' }, 400);
+  await tablaSus(env);
+  // Freno contra abuso: pocos intentos por correo y un tope general por hora.
+  const hora = new Date(Date.now() - 36e5).toISOString();
+  const fr = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM suscriptores WHERE correo=? AND creado>?) AS mismo, (SELECT COUNT(*) FROM suscriptores WHERE creado>?) AS todos').bind(correo, hora, hora).first();
+  if (fr && (fr.mismo >= 6 || fr.todos >= 200)) return json({ error: 'Hubo demasiados intentos. Espera unos minutos o escríbenos por WhatsApp.' }, 429);
+  const ya = await env.DB.prepare("SELECT plan FROM suscriptores WHERE correo=? AND estado IN ('activo','cortesia') LIMIT 1").bind(correo).first();
+  if (ya) return json({ error: 'Ese correo ya tiene una suscripción activa. Si quieres cambiar de plan, escríbenos por WhatsApp.' }, 409);
+  if (plan.cupos) {
+    const f = (await susFundador(env))[clave];
+    if (!f || f.quedan <= 0) return json({ error: 'Los cupos de fundador se agotaron.', agotado: true }, 409);
+  }
+  const id = 'PMS-' + Date.now().toString(36) + '-' + b64url(crypto.getRandomValues(new Uint8Array(6)).buffer).replace(/[^A-Za-z0-9]/g, 'x');
+  const ahora = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO suscriptores (id, creado, actualizado, plan, estado, nombre, correo, telefono, monto, origen, acepto) VALUES (?,?,?,?,'iniciado',?,?,?,?,'web',?)")
+    .bind(id, ahora, ahora, clave, nombre, correo, tel, centavos(plan.usd), ahora).run();
+  // El token de la cajita viaja al navegador porque así funciona la Cajita de Pagos; por eso es el de una app aparte.
+  return json({ token: susToken(env), storeId: susTienda(env), clientTransactionId: id, planId: plan.planId, reference: plan.nombre.slice(0, 100), email: correo, phoneNumber: tel });
+}
+async function susConfirmar(req, env) {
+  if (!susToken(env) || !env.DB) return json({ error: 'El cobro de suscripciones todavía no está activo.' }, 503);
+  let b; try { b = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  const id = parseInt(b.id, 10), txid = String(b.clientTransactionId || '');
+  if (!id || !/^PMS-[\w-]{6,50}$/.test(txid)) return json({ error: 'Datos de transacción inválidos' }, 400);
+  await tablaSus(env);
+  const fila = await env.DB.prepare('SELECT * FROM suscriptores WHERE id=?').bind(txid).first();
+  if (!fila) return json({ estado: 'error', mensaje: 'No encontramos ese intento de suscripción.' }, 404);
+  const plan = susPlan(fila.plan) || { nombre: fila.plan, usd: (fila.monto || 0) / 100 };
+  const vista = (f) => ({ estado: f.estado === 'activo' ? 'aprobado' : 'cancelado', plan: plan.nombre, frecuencia: plan.frecuencia || null, monto: (f.monto || 0) / 100, transaccion: f.transaccion || null, autorizacion: f.autorizacion || null, tarjeta: f.tarjeta || null, nombre: f.nombre });
+  if (fila.estado !== 'iniciado') return json(vista(fila));
+  const r = await fetch(CAJA, { method: 'POST', headers: { Authorization: 'Bearer ' + susToken(env), 'Content-Type': 'application/json' }, body: JSON.stringify({ id, clientTxId: txid }) });
+  const t = await r.json().catch(() => ({}));
+  if (!r.ok || t.clientTransactionId !== txid) return json({ estado: 'error', mensaje: t.message || 'No pudimos confirmar el pago.' }, 502);
+  const ok = t.statusCode === 3, ahora = new Date().toISOString();
+  const cobrado = Number.isFinite(Number(t.amount)) ? Math.round(Number(t.amount)) : fila.monto;
+  const nota = ok && cobrado !== fila.monto ? 'Revisar: Payphone cobró ' + (cobrado / 100).toFixed(2) + ' y el plan dice ' + ((fila.monto || 0) / 100).toFixed(2) : null;
+  const tarjeta = t.cardBrand ? txt(t.cardBrand + ' ' + (t.lastDigits || ''), 80) : null;
+  // Solo cambia si sigue en «iniciado»: dos pestañas confirmando a la vez no duplican correos.
+  const up = await env.DB.prepare("UPDATE suscriptores SET estado=?, actualizado=?, monto=?, transaccion=?, autorizacion=?, tarjeta=?, nota=?, crudo=? WHERE id=? AND estado='iniciado'")
+    .bind(ok ? 'activo' : 'no_pagado', ahora, cobrado, Number(t.transactionId) || id, txt(t.authorizationCode, 40) || null, tarjeta, nota, JSON.stringify(t).slice(0, 6000), txid).run();
+  const nueva = await env.DB.prepare('SELECT * FROM suscriptores WHERE id=?').bind(txid).first();
+  if (ok && up.meta && up.meta.changes) await susCorreos(env, nueva, plan);
+  const salida = vista(nueva); if (!ok) salida.mensaje = t.message || null;
+  return json(salida);
+}
+async function susCorreos(env, f, plan) {
+  if (!env.EMAIL) return;
+  const R = '#E61E32', N = '#121212', C = '#FFEEDE', F = "'Helvetica Neue',Arial,Helvetica,sans-serif";
+  const nombre = (f.nombre || '').split(' ')[0], usd = 'USD ' + ((f.monto || 0) / 100).toFixed(2), cada = plan.frecuencia === 'anual' ? 'cada año' : 'cada mes';
+  const marco = (cuerpo) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe6d9;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFAF5"><tr><td style="background:${N};padding:22px 28px"><img src="https://promotionec.com/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr><tr><td style="padding:26px 28px;font-size:15px;line-height:1.55;color:${N}">${cuerpo}</td></tr></table></td></tr></table></body></html>`;
+  const waTxt = encodeURIComponent(`Hola Daniel, soy ${f.nombre}. Acabo de suscribirme a ${plan.nombre}. Transacción ${f.transaccion}.`);
+  try {
+    await env.EMAIL.send({ from: REMITENTE, replyTo: REMITENTE.email, to: f.correo, subject: 'Tu suscripción a Pro Motion está activa',
+      html: marco(`<p style="margin:0 0 12px;font-size:22px;font-weight:800">Hola${nombre ? ' ' + esc(nombre) : ''}, ya estás dentro.</p>
+<p style="margin:0 0 12px">Recibimos tu pago y tu suscripción quedó activa.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;background:${C};width:100%"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6"><b>Plan:</b> ${esc(plan.nombre)}<br><b>Valor:</b> ${usd}, impuestos incluidos, ${cada}<br><b>Transacción:</b> ${esc(f.transaccion)}</td></tr></table>
+<p style="margin:0 0 12px"><b>Qué sigue.</b> Te escribimos al WhatsApp que nos dejaste para darte tu acceso. Si quieres adelantarte, escríbenos tú.</p>
+<p style="margin:0 0 18px"><a href="https://wa.me/593984678812?text=${waTxt}" style="display:inline-block;background:${R};color:#fff;text-decoration:none;font-weight:700;padding:13px 20px">Escribir por WhatsApp »</a></p>
+<p style="margin:0 0 10px;font-size:13.5px;color:#6f665c">El cobro se repite ${cada} en la tarjeta con la que pagaste, hasta que canceles. Para cancelar, responde a este correo o escríbenos por WhatsApp antes de tu próxima fecha de cobro. <a href="https://promotionec.com/suscripcion/terminos/" style="color:#6f665c">Términos y política de cancelación</a>.</p>`),
+      text: `Hola${nombre ? ' ' + nombre : ''}, ya estás dentro.\n\nRecibimos tu pago y tu suscripción quedó activa.\nPlan: ${plan.nombre}\nValor: ${usd}, impuestos incluidos, ${cada}\nTransacción: ${f.transaccion}\n\nQué sigue: te escribimos al WhatsApp que nos dejaste para darte tu acceso. Si quieres adelantarte: https://wa.me/593984678812\n\nEl cobro se repite ${cada} en la tarjeta con la que pagaste, hasta que canceles. Para cancelar, responde a este correo o escríbenos por WhatsApp antes de tu próxima fecha de cobro.\nTérminos: https://promotionec.com/suscripcion/terminos/` });
+  } catch (e) { console.log('correo sus cliente', e && e.message); }
+  try {
+    const tel = String(f.telefono || '').replace(/\D/g, '');
+    await env.EMAIL.send({ from: REMITENTE, replyTo: f.correo, to: AVISO_A, subject: `Nueva suscripción: ${plan.nombre} · ${f.nombre}`.slice(0, 140),
+      html: marco(`<p style="margin:0 0 12px;font-size:20px;font-weight:800">Nueva suscripción pagada</p><p style="margin:0 0 14px;line-height:1.7"><b>Plan:</b> ${esc(plan.nombre)}<br><b>Valor:</b> ${usd}<br><b>Nombre:</b> ${esc(f.nombre)}<br><b>Correo:</b> ${esc(f.correo)}<br><b>WhatsApp:</b> <a href="https://wa.me/${tel}" style="color:${R}">${esc(f.telefono)}</a><br><b>Transacción:</b> ${esc(f.transaccion)}${f.nota ? `<br><b>Nota:</b> ${esc(f.nota)}` : ''}</p><p style="margin:0">Falta darle su acceso. Lista completa: <a href="https://promotionec.com/admin/suscriptores/" style="color:${R}">promotionec.com/admin/suscriptores</a></p>`),
+      text: `Nueva suscripción pagada\nPlan: ${plan.nombre}\nValor: ${usd}\nNombre: ${f.nombre}\nCorreo: ${f.correo}\nWhatsApp: ${f.telefono}\nTransacción: ${f.transaccion}${f.nota ? '\nNota: ' + f.nota : ''}\n\nFalta darle su acceso. Lista: https://promotionec.com/admin/suscriptores/` });
+  } catch (e) { console.log('correo sus aviso', e && e.message); }
+}
+async function susAdminOk(req, env) {
+  if (!env.ADMIN_CLAVE || !(env.ACCESO_SECRET || env.PAYPHONE_TOKEN)) return { r: json({ error: 'Falta configurar ADMIN_CLAVE en Cloudflare.' }, 503) };
+  if (!env.DB) return { r: json({ error: 'Base de datos no disponible' }, 503) };
+  let body; try { body = await req.json(); } catch { return { r: json({ error: 'JSON inválido' }, 400) }; }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return { r: json({ error: 'Clave incorrecta' }, 401) }; }
+  await tablaSus(env);
+  return { body };
+}
+async function susLista(req, env) {
+  const a = await susAdminOk(req, env); if (a.r) return a.r;
+  await tablaPagos(env);
+  const filas = await env.DB.prepare("SELECT id, creado, actualizado, plan, estado, nombre, correo, telefono, monto, transaccion, tarjeta, origen, nota, vence FROM suscriptores WHERE estado<>'iniciado' OR creado>? ORDER BY creado DESC LIMIT 2000").bind(new Date(Date.now() - 864e5).toISOString()).all();
+  const pagos = await env.DB.prepare('SELECT transaccion, recibido, client_tx, monto, correo, referencia, tarjeta FROM pagos_payphone ORDER BY recibido DESC LIMIT 300').all();
+  const planes = Object.keys(PLANES).filter(susPlan).map((k) => ({ clave: k, nombre: PLANES[k].nombre, usd: PLANES[k].usd }));
+  return json({ filas: filas.results || [], pagos: pagos.results || [], fundador: await susFundador(env), planes, cobroActivo: !!(susToken(env) && susTienda(env)) });
+}
+async function susAdmin(req, env) {
+  const a = await susAdminOk(req, env); if (a.r) return a.r;
+  const b = a.body, ahora = new Date().toISOString();
+  if (b.accion === 'cortesia') {
+    const clave = txt(b.plan, 40), plan = susPlan(clave), nombre = sinHtml(b.nombre, 80), correo = txt(b.correo, 120).toLowerCase();
+    if (!plan || nombre.length < 2) return json({ error: 'Falta el nombre o el plan.' }, 400);
+    const vence = /^\d{4}-\d{2}-\d{2}$/.test(b.vence || '') ? b.vence : null;
+    const id = 'PMC-' + Date.now().toString(36);
+    await env.DB.prepare("INSERT INTO suscriptores (id, creado, actualizado, plan, estado, nombre, correo, telefono, monto, origen, nota, vence) VALUES (?,?,?,?,'cortesia',?,?,?,0,'cortesia',?,?)")
+      .bind(id, ahora, ahora, clave, nombre, correo || null, txt(b.telefono, 30) || null, sinHtml(b.nota, 300) || null, vence).run();
+    return json({ ok: true, id });
+  }
+  if (b.accion === 'estado') {
+    const id = txt(b.id, 60), estado = txt(b.estado, 20);
+    if (!SUS_ESTADOS.includes(estado) || estado === 'iniciado') return json({ error: 'Estado no válido.' }, 400);
+    const r = await env.DB.prepare('UPDATE suscriptores SET estado=?, actualizado=?, nota=COALESCE(?, nota) WHERE id=?').bind(estado, ahora, sinHtml(b.nota, 300) || null, id).run();
+    return json({ ok: !!(r.meta && r.meta.changes) });
+  }
+  return json({ error: 'Acción no válida.' }, 400);
 }
 
 // ---------- Diagnosticador: registro de resultados ----------

@@ -1,0 +1,45 @@
+{
+ "comunidad-mensual": {
+  "planId": "944fe899-093e-4a67-b501-02e4a57c6459",
+  "nombre": "Pro Motion Comunidad mensual",
+  "usd": 14,
+  "frecuencia": "mensual"
+ },
+ "comunidad-anual-fundador": {
+  "planId": "1849d6bd-9bc3-46fc-807e-1948c01553d2",
+  "nombre": "Pro Motion Comunidad anual fundador",
+  "usd": 99,
+  "frecuencia": "anual",
+  "cupos": 10
+ },
+ "comunidad-anual": {
+  "planId": "13886cd9-7bb5-4b98-8b77-25d048e2f63f",
+  "nombre": "Pro Motion Comunidad anual",
+  "usd": 139,
+  "frecuencia": "anual"
+ },
+ "perfil-mensual": {
+  "planId": "c745a161-ed7c-4c17-b6d6-8038ba6fbdb2",
+  "nombre": "Pro Motion Perfil mensual",
+  "usd": 45,
+  "frecuencia": "mensual"
+ },
+ "perfil-anual": {
+  "planId": "43b08b7a-47f4-4c69-a386-93000f9da093",
+  "nombre": "Pro Motion Perfil anual",
+  "usd": 449,
+  "frecuencia": "anual"
+ },
+ "medida-mensual": {
+  "planId": "6510230c-2380-491b-ad80-4fd3471d1978",
+  "nombre": "Pro Motion A medida mensual",
+  "usd": 89,
+  "frecuencia": "mensual"
+ },
+ "medida-anual": {
+  "planId": "0c5817ad-d8ea-4a98-839a-a71c5268b13e",
+  "nombre": "Pro Motion A medida anual",
+  "usd": 899,
+  "frecuencia": "anual"
+ }
+}
