@@ -252,7 +252,8 @@ async function avisoPayphone(req, env) {
     const tx = Number(b.TransactionId), ctx = txt(b.ClientTransactionId, 80), monto = Number(b.Amount), estado = Number(b.StatusCode);
     if (!Number.isInteger(tx) || tx <= 0 || !ctx || !Number.isFinite(monto) || !Number.isFinite(estado)) return aviso(false, '444');
     const tienda = txt(b.StoreId, 80);
-    if (!tienda || (env.PAYPHONE_STORE_ID && tienda.toLowerCase() !== String(env.PAYPHONE_STORE_ID).toLowerCase())) return aviso(false, '666');
+    const tiendas = [env.PAYPHONE_STORE_ID, env.PAYPHONE_CAJA_STORE_ID].filter(Boolean).map((x) => String(x).toLowerCase());
+    if (!tienda || (tiendas.length && !tiendas.includes(tienda.toLowerCase()))) return aviso(false, '666');
     if (!env.DB) return aviso(false, '222');
     await tablaPagos(env);
     const ya = await env.DB.prepare('SELECT transaccion FROM pagos_payphone WHERE transaccion=?').bind(tx).first();
