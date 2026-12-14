@@ -420,7 +420,9 @@ function vistaPrevia(html) {
   const fin = html.indexOf('<footer>');
   if (ini < 0 || fin < 0) return html;
   const muro = html.match(/<template id="muro-pago">([\s\S]*?)<\/template>/);
-  return html.slice(0, ini) + (muro ? muro[1] : '') + html.slice(fin);
+  const resumen = html.match(/<template id="resumen-guia">([\s\S]*?)<\/template>/);
+  const conResumen = (t) => resumen ? t.replace('<!-- RESUMEN-GUIA: el Worker pone aquí el resumen de compra a quien no tiene acceso -->', resumen[1]) : t;
+  return conResumen(html.slice(0, ini)) + (muro ? muro[1] : '') + html.slice(fin);
 }
 
 // ---------- Acceso manual (pagos por transferencia) ----------
