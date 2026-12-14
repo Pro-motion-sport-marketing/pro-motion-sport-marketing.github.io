@@ -465,6 +465,7 @@ async function avisoPayphone(req, env) {
     if (ya) return aviso(false, '333');
     await env.DB.prepare('INSERT INTO pagos_payphone (transaccion, recibido, client_tx, monto, estado, tienda, correo, telefono, documento, referencia, tarjeta, crudo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(tx, new Date().toISOString(), ctx, Math.round(monto), Math.round(estado), tienda, txt(b.Email, 120).toLowerCase(), txt(b.PhoneNumber, 30), txt(b.Document, 30), txt(b.Reference, 120), txt(b.CardBrand, 80), crudo.slice(0, 6000)).run();
+    if (Math.round(estado) === 3) { try { await facturarAviso(env, b, tx, ctx, Math.round(monto)); } catch (e) { console.log('factura aviso', e && e.message); } }
     return aviso(true, '000');
   } catch (e) {
     console.log('aviso payphone', e && e.message);
@@ -492,6 +493,7 @@ const susTienda = (env) => env.PAYPHONE_CAJA_STORE_ID || env.PAYPHONE_STORE_ID;
 const susPlan = (k) => (typeof k === 'string' && k[0] !== '_' && PLANES[k] && PLANES[k].planId ? PLANES[k] : null);
 async function tablaSus(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS suscriptores (id TEXT PRIMARY KEY, creado TEXT NOT NULL, actualizado TEXT, plan TEXT NOT NULL, estado TEXT NOT NULL, nombre TEXT, correo TEXT, telefono TEXT, monto INTEGER, transaccion INTEGER, autorizacion TEXT, tarjeta TEXT, origen TEXT, nota TEXT, vence TEXT, acepto TEXT, crudo TEXT)').run();
+  try { await env.DB.prepare('ALTER TABLE suscriptores ADD COLUMN factura TEXT').run(); } catch (e) { /* ya existe */ }
 }
 // Cupos de fundador: cuentan las suscripciones activas y los intentos de pago de los últimos 12 minutos (la cajita dura 10).
 async function susFundador(env) {
@@ -522,6 +524,11 @@ async function susIniciar(req, env) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return json({ error: 'Revisa tu correo.' }, 400);
   if (!/^\+\d{8,15}$/.test(tel)) return json({ error: 'Escribe tu WhatsApp con el código de país, por ejemplo +593 98 000 0000.' }, 400);
   if (b.acepta !== true) return json({ error: 'Para continuar debes aceptar los términos y la política de cancelación.' }, 400);
+  const bf = b.factura && typeof b.factura === 'object' ? b.factura : {};
+  const fExt = bf.pais === 'EXT';
+  const fac = limpiarFactura({ nombre, correo, telefono: tel, id: bf.id, direccion: bf.direccion, pais: fExt ? 'Exterior' : 'Ecuador' }, fExt);
+  if (!fac) return json({ error: fExt ? 'Escribe tu identificación y tu dirección para la factura.' : 'Revisa tu cédula (10 dígitos) o RUC (13 dígitos) y tu dirección.' }, 400);
+  fac.ext = fExt;
   await tablaSus(env);
   // Freno contra abuso: pocos intentos por correo y un tope general por hora.
   const hora = new Date(Date.now() - 36e5).toISOString();
@@ -535,8 +542,8 @@ async function susIniciar(req, env) {
   }
   const id = 'PMS-' + Date.now().toString(36) + '-' + b64url(crypto.getRandomValues(new Uint8Array(6)).buffer).replace(/[^A-Za-z0-9]/g, 'x');
   const ahora = new Date().toISOString();
-  await env.DB.prepare("INSERT INTO suscriptores (id, creado, actualizado, plan, estado, nombre, correo, telefono, monto, origen, acepto) VALUES (?,?,?,?,'iniciado',?,?,?,?,'web',?)")
-    .bind(id, ahora, ahora, clave, nombre, correo, tel, centavos(plan.usd), ahora).run();
+  await env.DB.prepare("INSERT INTO suscriptores (id, creado, actualizado, plan, estado, nombre, correo, telefono, monto, origen, acepto, factura) VALUES (?,?,?,?,'iniciado',?,?,?,?,'web',?,?)")
+    .bind(id, ahora, ahora, clave, nombre, correo, tel, centavos(plan.usd), ahora, JSON.stringify(fac)).run();
   // El token de la cajita viaja al navegador porque así funciona la Cajita de Pagos; por eso es el de una app aparte.
   return json({ token: susToken(env), storeId: susTienda(env), clientTransactionId: id, planId: plan.planId, reference: plan.nombre.slice(0, 100), email: correo, phoneNumber: tel });
 }
@@ -562,9 +569,55 @@ async function susConfirmar(req, env) {
   const up = await env.DB.prepare("UPDATE suscriptores SET estado=?, actualizado=?, monto=?, transaccion=?, autorizacion=?, tarjeta=?, nota=?, crudo=? WHERE id=? AND estado='iniciado'")
     .bind(ok ? 'activo' : 'no_pagado', ahora, cobrado, Number(t.transactionId) || id, txt(t.authorizationCode, 40) || null, tarjeta, nota, JSON.stringify(t).slice(0, 6000), txid).run();
   const nueva = await env.DB.prepare('SELECT * FROM suscriptores WHERE id=?').bind(txid).first();
-  if (ok && up.meta && up.meta.changes) await susCorreos(env, nueva, plan);
+  if (ok && up.meta && up.meta.changes) {
+    await susCorreos(env, nueva, plan);
+    try { await facturarSus(env, nueva, Number(t.transactionId) || id, cobrado, t, false); } catch (e) { console.log('factura sus', e && e.message); }
+  }
   const salida = vista(nueva); if (!ok) salida.mensaje = t.message || null;
   return json(salida);
+}
+// ---------- Facturas de suscripciones ----------
+// El primer cobro se factura al confirmar; las renovaciones (cobros automáticos de Payphone) al llegar la Notificación Externa.
+// Cada cobro se factura una sola vez: la referencia en Factuplan es «SUS-<transacción Payphone>».
+const FP_SUS = { comunidad: 'PM-SUS-COM', perfil: 'PM-SUS-PER', medida: 'PM-SUS-MED' };
+async function facturarSus(env, fila, tx, monto, t, renovacion) {
+  if (!env.DB || !fila || !monto) return;
+  const ref = 'SUS-' + tx;
+  await tablaFacturas(env);
+  if (await env.DB.prepare('SELECT txid FROM facturas WHERE txid=?').bind(ref).first()) return;
+  const plan = susPlan(fila.plan) || { nombre: fila.plan };
+  let d = {}; try { d = JSON.parse(fila.factura || '{}'); } catch (e) {}
+  const ext = !!d.ext;
+  const nombre = plan.nombre + (renovacion ? ' (renovación)' : '');
+  const item = { id: 'sus', n: nombre, q: 1, base: (ext ? monto : Math.round(monto / (1 + IVA))) / 100 };
+  const codigo = FP_SUS[String(fila.plan).split('-')[0]] || 'PM-SUS';
+  let fx;
+  if (!env.FACTUPLAN_API_KEY || !d.id) fx = { ok: false, error: d.id ? 'falta FACTUPLAN_API_KEY' : 'la suscripción no tiene datos de factura' };
+  else {
+    try { fx = await emitirFactura(env, ref, { total: monto }, d, [{ ...item, id: codigo }], ext, t || {}); }
+    catch (e) { fx = { ok: false, error: String(e && e.message || e).slice(0, 400) }; }
+  }
+  if (!env.EMAIL) return;
+  const usd = 'USD ' + (monto / 100).toFixed(2);
+  const cab = fx.ok ? `Factura emitida automáticamente en Factuplan, número ${fx.numero || 'en proceso'}. No hay que hacer nada.` : `EMITIR FACTURA A MANO en Factuplan · ${fx.error}`;
+  const texto = `${cab}\n\n${renovacion ? 'Renovación automática' : 'Primer pago'} de suscripción\nPlan: ${nombre}\nValor cobrado: ${usd}${ext ? ' (exterior, IVA 0 %)' : ' (IVA 15 % incluido)'}\n\n` +
+    `Nombre o razón social: ${d.nombre || fila.nombre}\nIdentificación: ${d.id || '-'}\nDirección: ${d.direccion || '-'}\nCorreo: ${fila.correo}\nTeléfono: ${fila.telefono}\n\nTransacción Payphone: ${tx}\nSuscripción: ${fila.id}`;
+  try { await env.EMAIL.send({ from: REMITENTE, replyTo: fila.correo || REMITENTE.email, to: AVISO_A, subject: `${fx.ok ? 'Suscripción facturada' : 'Emitir factura suscripción'}: ${d.nombre || fila.nombre} · ${usd}`.slice(0, 140), text: texto }); }
+  catch (e) { console.log('correo factura sus', e && e.message); }
+}
+// Notificación Externa aprobada: factura renovaciones de suscripción y pagos del carrito que no pasaron por la página de respuesta.
+async function facturarAviso(env, b, tx, ctx, monto) {
+  const t = { transactionId: tx, authorizationCode: b.AuthorizationCode, cardType: b.CardType, cardBrand: b.CardBrand };
+  if (/^PMG?-/.test(ctx)) return avisoFactura(env, ctx, t);
+  await tablaSus(env);
+  let fila = /^PMS-/.test(ctx) ? await env.DB.prepare('SELECT * FROM suscriptores WHERE id=?').bind(ctx).first() : null;
+  const renovacion = !fila;
+  if (!fila) {
+    const correo = txt(b.Email, 120).toLowerCase();
+    // Solo si el correo y el valor coinciden con una suscripción: otros cobros (p. ej. enlaces de pago sueltos) no se facturan aquí.
+    if (correo) fila = await env.DB.prepare("SELECT * FROM suscriptores WHERE correo=? AND monto=? AND estado IN ('activo','no_pagado') ORDER BY creado DESC LIMIT 1").bind(correo, monto).first();
+  }
+  if (fila) await facturarSus(env, fila, tx, monto, t, renovacion);
 }
 async function susCorreos(env, f, plan) {
   if (!env.EMAIL) return;

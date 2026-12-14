@@ -92,9 +92,12 @@
 
           <div class="sus-paso">2 · Tus datos</div>
           <form class="adm-f" id="sus-f" novalidate>
-            <label>Nombre y apellido<input type="text" id="sus-nombre" autocomplete="name" maxlength="80" required></label>
+            <label>Nombre y apellido <small>(o razón social para la factura)</small><input type="text" id="sus-nombre" autocomplete="name" maxlength="80" required></label>
             <label>Correo<input type="email" id="sus-correo" autocomplete="email" maxlength="120" required></label>
             <label>WhatsApp <small>(con código de país)</small><input type="tel" id="sus-tel" autocomplete="tel" maxlength="20" placeholder="+593 98 000 0000" required></label>
+            <label>¿Desde dónde te suscribes?<select id="sus-pais"><option value="EC">Ecuador</option><option value="EXT">Otro país</option></select></label>
+            <label><span id="sus-id-l">Cédula o RUC <small>(para tu factura electrónica)</small></span><input type="text" id="sus-id" inputmode="numeric" autocomplete="off" maxlength="20" required></label>
+            <label><span id="sus-dir-l">Dirección</span><input type="text" id="sus-dir" autocomplete="street-address" maxlength="160" required></label>
             <label class="sus-ok"><input type="checkbox" id="sus-acepta" required><span>Leí y acepto los <a href="../suscripcion/terminos/" target="_blank" rel="noopener">términos y la política de cancelación</a> y la <a href="../privacidad/" target="_blank" rel="noopener">política de privacidad</a>. Entiendo que el cobro se repite automáticamente hasta que yo cancele.</span></label>
             <button class="btn rojo" type="submit">Continuar al pago »</button>
             <p class="adm-aviso" id="sus-aviso" aria-live="polite"></p>
@@ -159,6 +162,9 @@
       s.onerror = no; document.head.appendChild(s);
     });
   }
+  $('sus-pais').addEventListener('change', function(){ var ext = this.value === 'EXT';
+    $('sus-id-l').innerHTML = ext ? 'Pasaporte o identificación fiscal' : 'Cédula o RUC <small>(para tu factura electrónica)</small>';
+    $('sus-id').setAttribute('inputmode', ext ? 'text' : 'numeric'); $('sus-dir-l').textContent = ext ? 'País, ciudad y dirección' : 'Dirección'; });
   var av = $('sus-aviso'), enviando = false;
   $('sus-f').addEventListener('submit', function(ev){
     ev.preventDefault(); if (enviando) return;
@@ -166,9 +172,13 @@
     if (nombre.length < 3) { av.textContent = 'Escribe tu nombre y apellido.'; $('sus-nombre').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { av.textContent = 'Revisa tu correo.'; $('sus-correo').focus(); return; }
     if (tel.replace(/\D/g, '').length < 9) { av.textContent = 'Escribe tu WhatsApp con el código de país.'; $('sus-tel').focus(); return; }
+    var ext = $('sus-pais').value === 'EXT', doc = $('sus-id').value.trim(), dir = $('sus-dir').value.trim();
+    if (!ext && !/^\d{10}(\d{3})?$/.test(doc.replace(/\D/g, ''))) { av.textContent = 'Revisa tu cédula (10 dígitos) o RUC (13 dígitos).'; $('sus-id').focus(); return; }
+    if (ext && doc.length < 3) { av.textContent = 'Escribe tu pasaporte o identificación fiscal.'; $('sus-id').focus(); return; }
+    if (dir.length < 3) { av.textContent = ext ? 'Escribe tu país, ciudad y dirección.' : 'Escribe tu dirección.'; $('sus-dir').focus(); return; }
     if (!$('sus-acepta').checked) { av.textContent = 'Para continuar debes aceptar los términos.'; return; }
     enviando = true; av.textContent = 'Preparando el pago…';
-    fetch('/api/suscripcion/iniciar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({plan: clave(), nombre: nombre, correo: correo, telefono: tel, acepta: true})})
+    fetch('/api/suscripcion/iniciar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({plan: clave(), nombre: nombre, correo: correo, telefono: tel, acepta: true, factura: {pais: ext ? 'EXT' : 'EC', id: doc, direccion: dir}})})
       .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
       .then(function(x){
         if (!x.ok) { enviando = false; av.textContent = x.d.error || 'No pudimos preparar el pago.';
