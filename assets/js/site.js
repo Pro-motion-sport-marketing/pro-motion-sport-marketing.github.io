@@ -2071,7 +2071,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
       (ec ? '' : '\nPaís: ' + (f.pais || '')) + '\nDirección: ' + (f.direccion || '') + '\nCorreo: ' + (f.correo || '') + '\nTeléfono: ' + (f.telefono || '');
   }
   var st = document.createElement('style');
-  st.textContent = '.carro-pais,.carro-fac{display:grid;gap:8px;margin:0 0 16px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+  st.textContent = '.carro-total{gap:14px}.carro-total span{max-width:60%;line-height:1.3}.carro-total b{white-space:nowrap}.carro-pais,.carro-fac{display:grid;gap:8px;margin:0 0 16px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
     '.carro-pais-b button{font:inherit;font-weight:600;padding:10px 8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
     '.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}.carro-pais small{font-size:12.5px;opacity:.8;line-height:1.4}' +
     '.carro-fac label{display:grid;gap:3px;font-size:12.5px;font-weight:600}.carro-fac input{font:inherit;font-weight:400;font-size:15px;padding:9px 10px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#151515;border-radius:0;width:100%;box-sizing:border-box}';
