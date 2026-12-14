@@ -110,11 +110,14 @@ async function crear(req, env, url) {
   const ext = body.pais === 'EXT';
   const factura = limpiarFactura(body.factura, ext);
   if (!factura) return json({ error: 'Faltan o no son válidos los datos para la factura.' }, 400);
-  const baseDe = (p) => centavos(ext && p.exterior ? p.exterior : p.precio);
+  // Ecuador: precio final redondo = base × 1,15 hacia arriba al múltiplo de 5; la base y el IVA se sacan de ese precio.
+  const pvp = (p) => Math.ceil(Math.round(centavos(p.precio) * (1 + IVA)) / 500 - 1e-9) * 500;
+  const baseDe = (p) => ext ? centavos(p.exterior || p.precio) : Math.round(pvp(p) / (1 + IVA));
+  const ivaDe = (p) => ext ? 0 : pvp(p) - baseDe(p);
   const base = lineas.reduce((s, l) => s + baseDe(l.p) * l.q, 0);
   const conIva = ext ? 0 : base;
   const sinIva = ext ? base : 0;
-  const impuesto = Math.round(conIva * IVA);
+  const impuesto = lineas.reduce((s, l) => s + ivaDe(l.p) * l.q, 0);
   const total = conIva + sinIva + impuesto;
   const tieneGuia = lineas.some((l) => l.p.id === PRODUCTO_GUIA);
   const rnd = b64url(crypto.getRandomValues(new Uint8Array(6)));
@@ -139,8 +142,8 @@ async function crear(req, env, url) {
     order: {
       lineItems: lineas.map((l) => ({
         productName: l.p.n, unitPrice: baseDe(l.p), quantity: l.q,
-        totalAmount: baseDe(l.p) * l.q + (ext ? 0 : Math.round(baseDe(l.p) * l.q * IVA)),
-        taxAmount: ext ? 0 : Math.round(baseDe(l.p) * l.q * IVA), productDescription: l.p.d || l.p.tipo,
+        totalAmount: (baseDe(l.p) + ivaDe(l.p)) * l.q,
+        taxAmount: ivaDe(l.p) * l.q, productDescription: l.p.d || l.p.tipo,
       })),
     },
   };
@@ -162,7 +165,7 @@ async function crear(req, env, url) {
   return json({
     txid, total: total / 100,
     url: res.payWithCard, urlApp: res.payWithPayPhone,
-    items: lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: (baseDe(l.p) * (ext ? 1 : 1 + IVA)) / 100 })),
+    items: lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: (baseDe(l.p) + ivaDe(l.p)) / 100 })),
   });
 }
 

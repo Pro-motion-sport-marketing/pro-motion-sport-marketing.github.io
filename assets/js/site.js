@@ -19,7 +19,7 @@
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   }
   /* Lectura a fondo: lo que se lee al cruzar respuestas, el plan paso a paso y el porqué del siguiente paso. */
-  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 69, IVA incluido (primeros 10 proyectos)'];
+  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 70, IVA incluido (primeros 10 proyectos)'];
   var DX_AUD_FIN = ' Recibes tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, el nivel de <b>integración de marcas</b> del 0 al 5, las <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>, porque no todas las marcas tienen sentido para tu proyecto.';
   var DX_AUD_INI = 'Las dudas del empresario que viste arriba son las preguntas que se hace una marca antes de decidir. Si sientes que necesitas ayuda para responderlas, te recomendamos empezar por la <b>Auditoría ProMatch</b>, antes de invertir cientos de dólares en una propuesta, en servicios mensuales o en producción de foto y video sin saber todavía para qué te van a servir. Ahí revisamos tu contenido real e identificamos tus primeras propuestas de valor: ';
   var DX_AUD_P = DX_AUD_INI + 'no solo según lo que busca hoy una marca auspiciante, sino según lo que tú puedes ofrecer desde tu personalidad, tu estilo y tu frecuencia de comunicación, tu disciplina y el tipo de deportista que eres, incluidas las capacidades que tienes y que hoy no se ven.' + DX_AUD_FIN;
@@ -38,7 +38,7 @@
   function dxInc() { return '<div class="dx-inc"><span class="lbl">¿Y el incentivo tributario?</span><p>' + DX_INC + '</p><p><b>El incentivo acelera una decisión. No la reemplaza.</b></p></div>'; }
   function dxBrecha(D, nom) { var k = Object.keys(D).sort(function (x, y) { return D[y] - D[x]; }), a = k[0], b = k[k.length - 1], n = D[a] - D[b], N = function (x) { return (nom ? nom[x] : x).toLowerCase(); };
     return ['Tu punto más fuerte es ' + N(a) + ' (' + D[a] + ') y el más débil, ' + N(b) + ' (' + D[b] + ')', n >= 30 ? 'Hay ' + n + ' puntos de distancia entre ambos. Conviene apoyarte en lo primero para resolver lo segundo: es más rápido que empezar de cero.' : 'Solo hay ' + n + ' puntos entre ambos: el proyecto está parejo, así que avanzar depende de subir todo un escalón y no de arreglar un solo frente.']; }
-  /* Precio y aviso según el país: Ecuador = USD 69 con IVA e incentivo tributario; otros países = USD 70 sin IVA (el carrito cobra ese valor al elegir «Otro país»), sin incentivo. */
+  /* Precio y aviso según el país: Ecuador = USD 70 con IVA e incentivo tributario; otros países = USD 70 sin IVA (el carrito cobra ese valor al elegir «Otro país»), sin incentivo. */
   function dxEc(p) { return !p || p === 'Ecuador'; }
   function dxAud(ec) { return [DX_AUD[0], DX_AUD[1], ec ? DX_AUD[2] : 'USD 70 (primeros 10 proyectos)']; }
   function dxPais(res, pais, quien) {
@@ -2044,7 +2044,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   /* País y facturación. Los precios del catálogo son la base: en Ecuador se cobran con 15 % de IVA incluido;
      desde otro país se cobra la base (o p.exterior) sin IVA ecuatoriano y se factura con IVA 0 %. */
   function pais() { try { return localStorage.getItem('pm_pais') === 'EXT' ? 'EXT' : 'EC'; } catch (e) { return 'EC'; } }
-  function cobro(p, n) { var b = n != null ? n : p.precio; return pais() === 'EC' ? Math.round(b * 115) / 100 : (n == null && p.exterior ? p.exterior : b); }
+  function cobro(p, n) { var b = n != null ? n : p.precio; return pais() === 'EC' ? Math.ceil(Math.round(b * 115) / 500 - 1e-9) * 5 : (n == null && p.exterior ? p.exterior : b); }
   function fac() { try { return JSON.parse(localStorage.getItem('pm_factura')) || {}; } catch (e) { return {}; } }
   var CAMPOS = [['nombre', 'Nombre o razón social', 'name'], ['id', '', 'off'], ['pais', 'País', 'country-name'], ['direccion', '', 'street-address'], ['correo', 'Correo para la factura', 'email'], ['telefono', 'Teléfono', 'tel']];
   function formFactura() {
