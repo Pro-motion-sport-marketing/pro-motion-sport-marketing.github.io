@@ -2170,6 +2170,8 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !caja.hidden) cerrar(); });
   window.addEventListener('storage', function (e) { if (e.key === KEY) pintar(); });
   pintar();
+  /* ?comprar=<id> (p. ej. desde el muro de pago de la guía): agrega el producto y abre el carrito con los datos de factura. */
+  (function () { var qc = new URLSearchParams(location.search).get('comprar'); if (qc && CAT[qc] && CAT[qc].precio) { agregar(qc); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} } })();
 
   /* ---------- Página de respuesta de Payphone ---------- */
   var res = document.getElementById('pago-res'); if (!res) return;

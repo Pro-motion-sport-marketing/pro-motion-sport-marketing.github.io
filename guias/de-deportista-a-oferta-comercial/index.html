@@ -1262,14 +1262,15 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
     <div class="muro-caja rv d1">
       <span class="muro-candado" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg></span>
       <div class="kicker">Capítulos 2 a 4</div>
-      <div class="muro-precio"><small>USD</small>15</div>
+      <div class="muro-precio"><small>USD</small>20</div>
+      <p class="muro-nota" style="margin-top:-6px">IVA incluido. Desde otro país: USD 15.</p>
       <ul>
         <li>Pago único, sin suscripción</li>
         <li>Capítulos 2, 3 y 4 + cierre, con ejercicios interactivos</li>
         <li>Acceso permanente con tu enlace personal</li>
       </ul>
       <button class="btn rojo" type="button" id="btn-desbloquear">Desbloquear capítulo 2 <span class="chev">»</span></button>
-      <a class="btn muro-transf" href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20quiero%20pagar%20por%20transferencia%20los%20cap%C3%ADtulos%202%20a%204%20de%20la%20gu%C3%ADa%20%22De%20deportista%20a%20oferta%20comercial%22%20(USD%2015).%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%3F" target="_blank" rel="noopener">Pagar por transferencia</a>
+      <a class="btn muro-transf" href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20quiero%20pagar%20por%20transferencia%20los%20cap%C3%ADtulos%202%20a%204%20de%20la%20gu%C3%ADa%20%22De%20deportista%20a%20oferta%20comercial%22%20(USD%2020).%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%3F" target="_blank" rel="noopener">Pagar por transferencia</a>
       <p class="muro-aviso" id="muro-aviso" aria-live="polite"></p>
       <p class="muro-nota">Tarjeta de crédito o débito con Payphone, o transferencia coordinada por WhatsApp. Si ya pagaste en otro dispositivo, abre el enlace personal que recibiste al pagar.</p>
     </div>
@@ -1282,22 +1283,13 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
   var b = document.getElementById('btn-desbloquear');
   if (!b) return;
   var av = document.getElementById('muro-aviso');
-  var WA = 'https://wa.me/593984678812?text=' + encodeURIComponent('Hola Daniel, quiero desbloquear el capítulo 2 en adelante de la guía "De deportista a oferta comercial" (USD 15).');
+  var WA = 'https://wa.me/593984678812?text=' + encodeURIComponent('Hola Daniel, quiero desbloquear el capítulo 2 en adelante de la guía "De deportista a oferta comercial" (USD 20).');
   b.addEventListener('click', function(){
-    b.disabled = true; av.textContent = 'Preparando tu pago seguro…';
-    fetch('/api/pago/crear', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({items:[{id:'guia-oferta', q:1}], volver: location.pathname})})
-      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-      .then(function(x){
-        if (!x.ok || !x.d.url) throw new Error(x.d && x.d.error || 'error');
-        try { localStorage.setItem('pm_pedido', JSON.stringify({txid:x.d.txid, items:x.d.items, total:x.d.total})); } catch(e){}
-        location.href = x.d.url;
-      })
-      .catch(function(){
-        b.disabled = false;
-        av.innerHTML = 'No pudimos abrir el pago en línea. <a href="' + WA + '" target="_blank" rel="noopener" style="color:inherit">Cómprala por WhatsApp »</a>';
-      });
+    // El pago va por el carrito de la web, que pide los datos para la factura electrónica.
+    b.disabled = true; av.textContent = 'Abriendo tu carrito…';
+    location.href = '/guias/?comprar=guia-oferta';
   });
+  window.addEventListener('pageshow', function(){ b.disabled = false; av.textContent = ''; });
 })();
 </script>
 
