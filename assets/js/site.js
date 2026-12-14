@@ -2071,10 +2071,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
       (ec ? '' : '\nPaís: ' + (f.pais || '')) + '\nDirección: ' + (f.direccion || '') + '\nCorreo: ' + (f.correo || '') + '\nTeléfono: ' + (f.telefono || '');
   }
   var st = document.createElement('style');
-  st.textContent = '.carro-total{gap:14px}.carro-total span{max-width:60%;line-height:1.3}.carro-total b{white-space:nowrap}.carro-pais,.carro-fac{display:grid;gap:8px;margin:0 0 16px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
-    '.carro-pais-b button{font:inherit;font-weight:600;padding:10px 8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
-    '.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}.carro-pais small{font-size:12.5px;opacity:.8;line-height:1.4}' +
-    '.carro-fac label{display:grid;gap:3px;font-size:12.5px;font-weight:600}.carro-fac input{font:inherit;font-weight:400;font-size:15px;padding:9px 10px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#151515;border-radius:0;width:100%;box-sizing:border-box}';
+  st.textContent = '#carro .carro-panel{background:#FBF8F3;overflow-y:auto;-webkit-overflow-scrolling:touch}#carro .carro-cab{background:#FBF8F3;position:sticky;top:0;z-index:2}#carro .carro-lista{flex:none;overflow:visible}#carro .carro-pie{flex:none}#carro .carro-pie{background:#fff;color:#151515}#carro .carro-it small,#carro .carro-pr s,#carro .carro-del,#carro .carro-seg,#carro .carro-cot-n,#carro .carro-pais small{color:#3d3d3d;font-weight:500;font-size:14px;line-height:1.45}#carro .carro-tipo{font-size:12.5px;font-weight:700}#carro .carro-total{gap:14px;align-items:center;padding-top:4px}#carro .carro-total span{font-size:17px;font-weight:700;line-height:1.2}#carro .carro-total span small{display:block;font-size:14px;font-weight:500;color:#3d3d3d;margin-top:2px}#carro .carro-total b{white-space:nowrap}.carro-pais,.carro-fac{display:grid;gap:10px;margin:0 0 18px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.carro-pais-b button{font:inherit;font-size:16px;font-weight:700;padding:12px 8px;border:2px solid #151515;background:#fff;color:#151515;cursor:pointer}.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}.carro-fac label{display:grid;gap:5px;font-size:15px;font-weight:600;color:#151515}.carro-fac input{font:inherit;font-weight:500;font-size:16px;padding:12px;border:1.5px solid #8a8a8a;background:#fff;color:#151515;border-radius:4px;width:100%;box-sizing:border-box}.carro-fac input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(227,30,36,.18)}';
   document.head.appendChild(st);
   caja.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.fac; if (!k) return; var f = fac(); f[k] = e.target.value; try { localStorage.setItem('pm_factura', JSON.stringify(f)); } catch (x) {} });
 
@@ -2111,7 +2108,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
     }).join('');
     var h = '';
     pagar = Math.round(pagar * 100) / 100;
-    if (pagar) h += formFactura() + '<div class="carro-total"><span>Total a pagar en línea' + (pais() === 'EC' ? ' · IVA incluido' : ' · sin IVA') + '</span><b>' + usd(pagar) + '</b></div>' +
+    if (pagar) h += formFactura() + '<div class="carro-total"><span>Total a pagar<small>' + (pais() === 'EC' ? 'IVA incluido' : 'Sin IVA ecuatoriano') + '</small></span><b>' + usd(pagar) + '</b></div>' +
       '<button type="button" class="btn rojo carro-pagar" data-pagar>Pagar ' + usd(pagar) + ' con tarjeta »</button>' +
       '<p class="carro-seg">Pago seguro con tarjeta de crédito o débito vía Payphone.</p>' +
       '<a class="btn crema" href="#" data-transferencia>Pagar por transferencia »</a>';
