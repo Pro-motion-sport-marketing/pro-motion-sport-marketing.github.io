@@ -106,9 +106,14 @@ async function crear(req, env, url) {
   }
   if (!lineas.length) return json({ error: 'No hay productos con precio fijo en el carrito.' }, 400);
 
-  // Productos marcados con iva: el precio es la base y se suma el 15 %
-  const conIva = lineas.filter((l) => l.p.iva).reduce((s, l) => s + centavos(l.p.precio) * l.q, 0);
-  const sinIva = lineas.filter((l) => !l.p.iva).reduce((s, l) => s + centavos(l.p.precio) * l.q, 0);
+  // El precio del catálogo es la base. Ecuador: base + 15 % de IVA. Otro país: la base (o p.exterior), IVA 0 %.
+  const ext = body.pais === 'EXT';
+  const factura = limpiarFactura(body.factura, ext);
+  if (!factura) return json({ error: 'Faltan o no son válidos los datos para la factura.' }, 400);
+  const baseDe = (p) => centavos(ext && p.exterior ? p.exterior : p.precio);
+  const base = lineas.reduce((s, l) => s + baseDe(l.p) * l.q, 0);
+  const conIva = ext ? 0 : base;
+  const sinIva = ext ? base : 0;
   const impuesto = Math.round(conIva * IVA);
   const total = conIva + sinIva + impuesto;
   const tieneGuia = lineas.some((l) => l.p.id === PRODUCTO_GUIA);
@@ -133,9 +138,9 @@ async function crear(req, env, url) {
     optionalParameter: lineas.map((l) => l.p.id + (l.q > 1 ? 'x' + l.q : '')).join(',').slice(0, 200),
     order: {
       lineItems: lineas.map((l) => ({
-        productName: l.p.n, unitPrice: centavos(l.p.precio), quantity: l.q,
-        totalAmount: centavos(l.p.precio) * l.q + (l.p.iva ? Math.round(centavos(l.p.precio) * l.q * IVA) : 0),
-        taxAmount: l.p.iva ? Math.round(centavos(l.p.precio) * l.q * IVA) : 0, productDescription: l.p.d || l.p.tipo,
+        productName: l.p.n, unitPrice: baseDe(l.p), quantity: l.q,
+        totalAmount: baseDe(l.p) * l.q + (ext ? 0 : Math.round(baseDe(l.p) * l.q * IVA)),
+        taxAmount: ext ? 0 : Math.round(baseDe(l.p) * l.q * IVA), productDescription: l.p.d || l.p.tipo,
       })),
     },
   };
@@ -146,11 +151,49 @@ async function crear(req, env, url) {
   });
   const res = await r.json().catch(() => ({}));
   if (!r.ok || !res.payWithCard) return json({ error: 'Payphone no aceptó el cobro.', payphone: res }, 502);
+  if (env.DB) {
+    try {
+      await tablaPedidos(env);
+      await env.DB.prepare('INSERT INTO pedidos (txid, creado, pais, factura, items, base, iva, total, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(txid, new Date().toISOString(), ext ? 'EXT' : 'EC', JSON.stringify(factura),
+          JSON.stringify(lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, base: baseDe(l.p) / 100 }))), base, impuesto, total, 'creado').run();
+    } catch (e) { /* el cobro sigue aunque falle el registro */ }
+  }
   return json({
     txid, total: total / 100,
     url: res.payWithCard, urlApp: res.payWithPayPhone,
-    items: lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: l.p.precio })),
+    items: lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: (baseDe(l.p) * (ext ? 1 : 1 + IVA)) / 100 })),
   });
+}
+
+// ---------- Datos de facturación ----------
+function limpiarFactura(f, ext) {
+  if (!f || typeof f !== 'object') return null;
+  const t = (k) => String(f[k] || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
+  const d = { nombre: t('nombre'), id: t('id'), pais: ext ? t('pais') : 'Ecuador', direccion: t('direccion'), correo: t('correo'), telefono: t('telefono') };
+  if (!d.nombre || !d.id || !d.direccion || !d.correo || !d.telefono || !d.pais) return null;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) return null;
+  if (!ext) { d.id = d.id.replace(/\D/g, ''); if (!/^\d{10}(\d{3})?$/.test(d.id)) return null; }
+  return d;
+}
+async function tablaPedidos(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS pedidos (txid TEXT PRIMARY KEY, creado TEXT NOT NULL, pais TEXT, factura TEXT, items TEXT, base INTEGER, iva INTEGER, total INTEGER, estado TEXT, transaccion TEXT, pagado TEXT)').run();
+}
+// Cuando el pago queda aprobado, avisa a info@ con todo lo necesario para emitir la factura (una sola vez por pedido).
+async function avisoFactura(env, txid, t) {
+  if (!env.DB) return;
+  await tablaPedidos(env);
+  const f = await env.DB.prepare('SELECT * FROM pedidos WHERE txid = ?').bind(txid).first();
+  if (!f || f.estado === 'pagado') return;
+  await env.DB.prepare('UPDATE pedidos SET estado = ?, transaccion = ?, pagado = ? WHERE txid = ?').bind('pagado', String(t.transactionId || ''), new Date().toISOString(), txid).run();
+  if (!env.EMAIL) return;
+  const d = JSON.parse(f.factura || '{}'), items = JSON.parse(f.items || '[]'), ext = f.pais === 'EXT';
+  const u = (c) => 'USD ' + (c / 100).toFixed(2);
+  const texto = `Emitir factura · pago aprobado en la web\n\n${ext ? 'CLIENTE DEL EXTERIOR: IVA 0 % (exportación de servicios)' : 'Cliente en Ecuador: IVA 15 %'}\n\n` +
+    `Nombre o razón social: ${d.nombre}\n${ext ? 'Identificación (pasaporte o fiscal)' : 'Cédula o RUC'}: ${d.id}\nPaís: ${d.pais}\nDirección: ${d.direccion}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono}\n\n` +
+    `Detalle:\n${items.map((i) => `• ${i.q > 1 ? i.q + 'x ' : ''}${i.n}: base USD ${(i.base * i.q).toFixed(2)}`).join('\n')}\n\n` +
+    `Subtotal (base): ${u(f.base)}\nIVA: ${u(f.iva)}\nTotal cobrado: ${u(f.total)}\n\nTransacción Payphone: ${t.transactionId || ''} · Autorización: ${t.authorizationCode || ''}\nPedido web: ${txid}`;
+  await env.EMAIL.send({ from: REMITENTE, replyTo: d.correo, to: AVISO_A, subject: `Emitir factura: ${d.nombre} · ${u(f.total)}${ext ? ' · exterior IVA 0 %' : ''}`.slice(0, 140), text: texto });
 }
 
 // ---------- Confirmar cobro ----------
@@ -182,6 +225,7 @@ async function confirmar(req, env) {
     items: String(t.optionalParameter3 || t.optionalParameter || '').split(',').filter(Boolean),
   };
   const headers = {};
+  if (aprobado) { try { await avisoFactura(env, txid, t); } catch (e) { /* no frena la confirmación */ } }
   const precioGuia = centavos((POR_ID[PRODUCTO_GUIA] || {}).precio || 15);
   if (aprobado && txid.startsWith('PMG-') && (t.amount || 0) >= precioGuia) {
     const acceso = await crearAcceso(env, txid);

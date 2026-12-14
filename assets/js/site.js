@@ -19,7 +19,7 @@
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   }
   /* Lectura a fondo: lo que se lee al cruzar respuestas, el plan paso a paso y el porqué del siguiente paso. */
-  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 60 + IVA (primeros 10 proyectos)'];
+  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 69, IVA incluido (primeros 10 proyectos)'];
   var DX_AUD_FIN = ' Recibes tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, el nivel de <b>integración de marcas</b> del 0 al 5, las <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>, porque no todas las marcas tienen sentido para tu proyecto.';
   var DX_AUD_INI = 'Las dudas del empresario que viste arriba son las preguntas que se hace una marca antes de decidir. Si sientes que necesitas ayuda para responderlas, te recomendamos empezar por la <b>Auditoría ProMatch</b>, antes de invertir cientos de dólares en una propuesta, en servicios mensuales o en producción de foto y video sin saber todavía para qué te van a servir. Ahí revisamos tu contenido real e identificamos tus primeras propuestas de valor: ';
   var DX_AUD_P = DX_AUD_INI + 'no solo según lo que busca hoy una marca auspiciante, sino según lo que tú puedes ofrecer desde tu personalidad, tu estilo y tu frecuencia de comunicación, tu disciplina y el tipo de deportista que eres, incluidas las capacidades que tienes y que hoy no se ven.' + DX_AUD_FIN;
@@ -38,7 +38,7 @@
   function dxInc() { return '<div class="dx-inc"><span class="lbl">¿Y el incentivo tributario?</span><p>' + DX_INC + '</p><p><b>El incentivo acelera una decisión. No la reemplaza.</b></p></div>'; }
   function dxBrecha(D, nom) { var k = Object.keys(D).sort(function (x, y) { return D[y] - D[x]; }), a = k[0], b = k[k.length - 1], n = D[a] - D[b], N = function (x) { return (nom ? nom[x] : x).toLowerCase(); };
     return ['Tu punto más fuerte es ' + N(a) + ' (' + D[a] + ') y el más débil, ' + N(b) + ' (' + D[b] + ')', n >= 30 ? 'Hay ' + n + ' puntos de distancia entre ambos. Conviene apoyarte en lo primero para resolver lo segundo: es más rápido que empezar de cero.' : 'Solo hay ' + n + ' puntos entre ambos: el proyecto está parejo, así que avanzar depende de subir todo un escalón y no de arreglar un solo frente.']; }
-  /* Precio y aviso según el país: Ecuador = USD 60 + IVA e incentivo tributario; otros países = USD 70, sin incentivo ni carrito. */
+  /* Precio y aviso según el país: Ecuador = USD 69 con IVA e incentivo tributario; otros países = USD 70 sin IVA (el carrito cobra ese valor al elegir «Otro país»), sin incentivo. */
   function dxEc(p) { return !p || p === 'Ecuador'; }
   function dxAud(ec) { return [DX_AUD[0], DX_AUD[1], ec ? DX_AUD[2] : 'USD 70 (primeros 10 proyectos)']; }
   function dxPais(res, pais, quien) {
@@ -46,11 +46,6 @@
     $$('.dx-inc', res).forEach(function (x) { x.hidden = true; x.innerHTML = ''; });
     $$('.dx-aud-precio b', res).forEach(function (x) { x.textContent = 'USD 70'; });
     $$('.dx-of-c.uno em', res).forEach(function (x) { x.textContent = 'USD 70 (primeros 10 proyectos)'; });
-    $$('[data-carrito="auditoria-promatch"]', res).forEach(function (b) {
-      var n = document.createElement('button'); n.type = 'button'; n.className = 'btn crema'; n.textContent = 'Quiero la Auditoría ProMatch completa';
-      n.onclick = function () { abrirWA('Hola Daniel, hice el diagnóstico de Pro Motion como ' + quien + ' desde ' + pais + ' y quiero la Auditoría ProMatch (USD 70). ¿Cómo hago el pago?'); };
-      b.parentNode.replaceChild(n, b);
-    });
   }
   document.addEventListener('change', function (e) { var t = e.target; if (!t || t.name !== 'pais' || !t.form) return; var n = t.form.querySelector('.dx-inc-n'); if (n) n.hidden = t.value !== 'Ecuador'; });
   function dxSinHtml(t) { return String(t).replace(/<[^>]*>/g, ''); }
@@ -2046,6 +2041,43 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   function usd(n) { return 'USD ' + (Math.round(n * 100) / 100).toLocaleString('es-EC', { minimumFractionDigits: n % 1 ? 2 : 0 }); }
   var caja = document.getElementById('carro'), lista = caja.querySelector('.carro-lista'), pie = caja.querySelector('.carro-pie');
 
+  /* País y facturación. Los precios del catálogo son la base: en Ecuador se cobran con 15 % de IVA incluido;
+     desde otro país se cobra la base (o p.exterior) sin IVA ecuatoriano y se factura con IVA 0 %. */
+  function pais() { try { return localStorage.getItem('pm_pais') === 'EXT' ? 'EXT' : 'EC'; } catch (e) { return 'EC'; } }
+  function cobro(p, n) { var b = n != null ? n : p.precio; return pais() === 'EC' ? Math.round(b * 115) / 100 : (n == null && p.exterior ? p.exterior : b); }
+  function fac() { try { return JSON.parse(localStorage.getItem('pm_factura')) || {}; } catch (e) { return {}; } }
+  var CAMPOS = [['nombre', 'Nombre o razón social', 'name'], ['id', '', 'off'], ['pais', 'País', 'country-name'], ['direccion', '', 'street-address'], ['correo', 'Correo para la factura', 'email'], ['telefono', 'Teléfono', 'tel']];
+  function formFactura() {
+    var ec = pais() === 'EC', f = fac();
+    return '<div class="carro-pais"><span class="carro-tipo">¿Desde dónde compras?</span><div class="carro-pais-b">' +
+      '<button type="button" data-pais="EC" aria-pressed="' + ec + '">Ecuador</button><button type="button" data-pais="EXT" aria-pressed="' + !ec + '">Otro país</button></div>' +
+      '<small>' + (ec ? 'Precios con IVA incluido.' : 'Sin IVA ecuatoriano: te emitimos la factura con IVA 0 % (exportación de servicios).') + '</small></div>' +
+      '<div class="carro-fac"><span class="carro-tipo">Datos para tu factura</span>' + CAMPOS.filter(function (c) { return ec ? c[0] !== 'pais' : true; }).map(function (c) {
+        var l = c[0] === 'id' ? (ec ? 'Cédula o RUC' : 'Pasaporte o identificación fiscal') : c[0] === 'direccion' ? (ec ? 'Dirección' : 'Ciudad y dirección') : c[1];
+        var tipo = c[0] === 'correo' ? 'email' : c[0] === 'telefono' ? 'tel' : 'text';
+        return '<label>' + l + '<input type="' + tipo + '" data-fac="' + c[0] + '" maxlength="120" autocomplete="' + c[2] + '" value="' + esc(f[c[0]] || '') + '"' + (c[0] === 'id' && ec ? ' inputmode="numeric"' : '') + '></label>';
+      }).join('') + '</div>';
+  }
+  function validar() {
+    var ec = pais() === 'EC', f = fac(), falta = CAMPOS.filter(function (c) { return (ec ? c[0] !== 'pais' : true) && !String(f[c[0]] || '').trim(); });
+    if (falta.length) return 'Completa tus datos para la factura.';
+    if (ec && !/^\d{10}(\d{3})?$/.test(String(f.id).replace(/\D/g, ''))) return 'Revisa tu cédula (10 dígitos) o RUC (13 dígitos).';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo)) return 'Revisa el correo para la factura.';
+    return '';
+  }
+  function datosTxt() {
+    var f = fac(), ec = pais() === 'EC';
+    return '\n\nDatos para la factura (' + (ec ? 'Ecuador, con IVA' : 'exterior, IVA 0 %') + '):\nNombre: ' + (f.nombre || '') + '\n' + (ec ? 'Cédula/RUC: ' : 'Identificación: ') + (f.id || '') +
+      (ec ? '' : '\nPaís: ' + (f.pais || '')) + '\nDirección: ' + (f.direccion || '') + '\nCorreo: ' + (f.correo || '') + '\nTeléfono: ' + (f.telefono || '');
+  }
+  var st = document.createElement('style');
+  st.textContent = '.carro-pais,.carro-fac{display:grid;gap:8px;margin:0 0 16px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+    '.carro-pais-b button{font:inherit;font-weight:600;padding:10px 8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}' +
+    '.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}.carro-pais small{font-size:12.5px;opacity:.8;line-height:1.4}' +
+    '.carro-fac label{display:grid;gap:3px;font-size:12.5px;font-weight:600}.carro-fac input{font:inherit;font-weight:400;font-size:15px;padding:9px 10px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#151515;border-radius:0;width:100%;box-sizing:border-box}';
+  document.head.appendChild(st);
+  caja.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.fac; if (!k) return; var f = fac(); f[k] = e.target.value; try { localStorage.setItem('pm_factura', JSON.stringify(f)); } catch (x) {} });
+
   function agregar(id, abrirlo) {
     var c = leer(), it = c.filter(function (x) { return x.id === id; })[0];
     var unico = /^(guia|curso)/.test(id);
@@ -2070,15 +2102,16 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
     var pagar = 0, cotizar = [];
     lista.innerHTML = c.map(function (x) {
       var p = CAT[x.id], fijo = !!p.precio;
-      if (fijo) pagar += p.precio * x.q * (p.iva ? 1.15 : 1); else cotizar.push(p);
-      var precio = fijo ? usd(p.precio * x.q) + (p.iva ? ' + IVA' : '') + (p.normal ? ' <s>' + usd(p.normal * x.q) + '</s>' : '') : (p.desde ? 'Desde USD ' + p.desde : 'A cotizar');
+      if (fijo) pagar += cobro(p) * x.q; else cotizar.push(p);
+      var precio = fijo ? usd(cobro(p) * x.q) + (p.normal ? ' <s>' + usd(cobro(p, p.normal) * x.q) + '</s>' : '') : (p.desde ? 'Desde ' + usd(cobro(p, p.desde)) : 'A cotizar');
       var cant = /^(guia|curso)/.test(x.id) ? '' :
         '<div class="carro-q"><button type="button" data-q="-1" data-id="' + x.id + '" aria-label="Quitar uno">−</button><span>' + x.q + '</span><button type="button" data-q="1" data-id="' + x.id + '" aria-label="Agregar uno">+</button></div>';
       return '<div class="carro-it' + (fijo ? '' : ' cot') + '"><div><span class="carro-tipo">' + esc(p.tipo) + (fijo ? '' : ' · se cotiza') + '</span><b>' + esc(p.n) + '</b>' +
         (p.d ? '<small>' + esc(p.d) + '</small>' : '') + cant + '</div><div class="carro-der"><span class="carro-pr">' + precio + '</span><button type="button" class="carro-del" data-del="' + x.id + '">Quitar</button></div></div>';
     }).join('');
     var h = '';
-    if (pagar) h += '<div class="carro-total"><span>Total a pagar en línea</span><b>' + usd(pagar) + '</b></div>' +
+    pagar = Math.round(pagar * 100) / 100;
+    if (pagar) h += formFactura() + '<div class="carro-total"><span>Total a pagar en línea' + (pais() === 'EC' ? ' · IVA incluido' : ' · sin IVA') + '</span><b>' + usd(pagar) + '</b></div>' +
       '<button type="button" class="btn rojo carro-pagar" data-pagar>Pagar ' + usd(pagar) + ' con tarjeta »</button>' +
       '<p class="carro-seg">Pago seguro con tarjeta de crédito o débito vía Payphone.</p>' +
       '<a class="btn crema" href="#" data-transferencia>Pagar por transferencia »</a>';
@@ -2091,22 +2124,23 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   function mensaje(soloCotizar) {
     var c = leer();
     var lineas = c.filter(function (x) { return !soloCotizar || !CAT[x.id].precio; }).map(function (x) {
-      var p = CAT[x.id]; return '• ' + (x.q > 1 ? x.q + 'x ' : '') + p.n + (p.precio ? ' (USD ' + p.precio * x.q + ')' : '');
+      var p = CAT[x.id]; return '• ' + (x.q > 1 ? x.q + 'x ' : '') + p.n + (p.precio ? ' (' + usd(cobro(p) * x.q) + ')' : '');
     });
     return 'Hola Daniel, quiero cotizar esto desde la web de Pro Motion:\n' + lineas.join('\n');
   }
 
   function msgTransferencia() {
     var c = leer().filter(function (x) { return CAT[x.id].precio; }), tot = 0;
-    var l = c.map(function (x) { var p = CAT[x.id]; tot += p.precio * x.q; return '• ' + (x.q > 1 ? x.q + 'x ' : '') + p.n + ' (USD ' + p.precio * x.q + ')'; });
-    return 'Hola Daniel, quiero pagar por transferencia mi compra en la web de Pro Motion:\n' + l.join('\n') + '\nTotal: USD ' + tot + '\n¿Me envías los datos para transferir?';
+    var l = c.map(function (x) { var p = CAT[x.id], v = cobro(p) * x.q; tot += v; return '• ' + (x.q > 1 ? x.q + 'x ' : '') + p.n + ' (' + usd(v) + ')'; });
+    return 'Hola Daniel, quiero pagar por transferencia mi compra en la web de Pro Motion:\n' + l.join('\n') + '\nTotal: ' + usd(Math.round(tot * 100) / 100) + (pais() === 'EC' ? ' (IVA incluido)' : ' (desde el exterior, sin IVA)') + datosTxt() + '\n\n¿Me envías los datos para transferir?';
   }
 
   function pagar(btn) {
-    var av = pie.querySelector('.carro-aviso'), c = leer();
+    var av = pie.querySelector('.carro-aviso'), c = leer(), err = validar();
+    if (err) { av.textContent = err; var i = pie.querySelector('.carro-fac input'); if (i) pie.querySelector('.carro-fac').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     btn.disabled = true; av.textContent = 'Preparando tu pago seguro…';
     fetch('/api/pago/crear', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: c, volver: location.pathname }) })
+      body: JSON.stringify({ items: c, volver: location.pathname, pais: pais(), factura: fac() }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (!x.ok || !x.d.url) throw new Error(x.d && x.d.error || 'error');
@@ -2120,8 +2154,10 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-carrito],[data-comprar],[data-abrir-carrito],[data-cerrar-carrito],[data-del],[data-q],[data-pagar],[data-cotizar],[data-transferencia]');
+    var t = e.target.closest('[data-carrito],[data-comprar],[data-abrir-carrito],[data-cerrar-carrito],[data-del],[data-q],[data-pagar],[data-cotizar],[data-transferencia],[data-pais]');
     if (!t) return;
+    if (t.dataset.pais) { try { localStorage.setItem('pm_pais', t.dataset.pais); } catch (x) {} pintar(); return; }
+    if (t.hasAttribute('data-transferencia')) { var er = validar(); if (er) { e.preventDefault(); pie.querySelector('.carro-aviso').textContent = er; return; } }
     if (t.dataset.carrito) { e.preventDefault(); agregar(t.dataset.carrito); }
     else if (t.dataset.comprar) { e.preventDefault(); agregar(t.dataset.comprar); }
     else if (t.hasAttribute('data-abrir-carrito')) { e.preventDefault(); abrir(); }

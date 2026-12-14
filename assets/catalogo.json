@@ -12,15 +12,14 @@
   "n": "Auditoría ProMatch · precio de lanzamiento",
   "d": "Commercial Readiness Score, Evidence Confidence Score, integración de marcas, 13 capacidades y sectores compatibles. Primeros 10 proyectos.",
   "precio": 60,
-  "iva": true
+  "exterior": 70
  },
  {
   "id": "promatch-diagnostico",
   "tipo": "Diagnóstico",
   "n": "Diagnóstico ProMatch",
   "d": "Formulario personalizado + análisis de tu punto de partida comercial.",
-  "precio": 50,
-  "iva": true
+  "precio": 50
  },
  {
   "id": "consultoria-1a1",
