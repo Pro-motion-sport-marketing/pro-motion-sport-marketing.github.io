@@ -978,7 +978,7 @@
     ];
     var OF = [
       [['Consultoría 1 a 1', '1 hora para ordenar tu punto de partida y salir con un plan escrito.', 'USD 45', '../servicios/#estrategia'], ['Perfil comercial y media kit', 'Tu trayectoria traducida a un documento que una marca puede evaluar.', 'A cotizar', '../servicios/#perfil']],
-      [['Perfil comercial y media kit', 'Lo que ofreces, a quién y con qué evidencia, listo para presentar.', 'A cotizar', '../servicios/#perfil'], ['Sesión intensiva', '2 horas para definir narrativa, oferta y guion.', 'USD 85', '../servicios/#estrategia']],
+      [['Perfil comercial y media kit', 'Lo que ofreces, a quién y con qué evidencia, listo para presentar.', 'A cotizar', '../servicios/#perfil'], ['Sesión intensiva', '2 horas para definir narrativa, oferta y guion.', 'USD 90', '../servicios/#estrategia']],
       [['Gestión de comunicación digital', 'Estrategia, producción, publicación e informe, mes a mes.', 'Desde USD 300 al mes', '../servicios/#gestion'], ['Informe de resultados para auspiciantes', 'Exposición real de cada marca para renovar con datos.', 'Incluido en la gestión', '../servicios/#informe']]
     ];
     function lista(arr) { arr = arr.map(function (x) { return x.toLowerCase(); }); return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1]; }

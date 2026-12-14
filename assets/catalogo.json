@@ -4,7 +4,8 @@
   "tipo": "Guía",
   "n": "Guía: De deportista a oferta comercial · capítulos 2 a 4",
   "d": "Capítulos 2, 3 y 4 + cierre, con ejercicios interactivos.",
-  "precio": 15
+  "precio": 20,
+  "pvp": 20
  },
  {
   "id": "auditoria-promatch",
@@ -20,14 +21,15 @@
   "tipo": "Formato",
   "n": "Consultoría 1 a 1",
   "d": "1 hora · plan de acción escrito",
-  "precio": 35
+  "precio": 40,
+  "pvp": 45
  },
  {
   "id": "sesion-intensiva",
   "tipo": "Formato",
   "n": "Sesión intensiva",
   "d": "2 horas · narrativa, oferta y guion",
-  "precio": 70
+  "precio": 75
  },
  {
   "id": "workshop-grupal",
@@ -50,7 +52,7 @@
   "tipo": "Curso",
   "n": "Curso: El verdadero valor del deporte",
   "d": "Precio de lanzamiento",
-  "precio": 150,
+  "precio": 160,
   "normal": 200
  },
  {
@@ -66,7 +68,7 @@
   "tipo": "Curso",
   "n": "Curso: Cobertura en tiempo real (early access)",
   "d": "Early access: se paga hoy, se recibe en el lanzamiento",
-  "precio": 250,
+  "precio": 270,
   "normal": 450
  },
  {
@@ -74,7 +76,7 @@
   "tipo": "Curso",
   "n": "Curso: Producción de contenido audiovisual (early access)",
   "d": "Early access: se paga hoy, se recibe en el lanzamiento",
-  "precio": 150,
+  "precio": 160,
   "normal": 350
  },
  {
