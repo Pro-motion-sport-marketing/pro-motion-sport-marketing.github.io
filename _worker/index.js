@@ -8,6 +8,8 @@
 //   PAYPHONE_TOKEN    Token de la app "Pro Motion Web" en Payphone Developer
 //   PAYPHONE_STORE_ID StoreID de la misma app
 //   ADMIN_CLAVE       Contraseña de las páginas privadas /admin/accesos/ y /admin/diagnosticos/
+//   FACTUPLAN_API_KEY        API key de Factuplan (Developer): con ella cada pago aprobado se factura solo (punto 001-002)
+//   FACTUPLAN_WEBHOOK_SECRET Secreto whsec_ del webhook de Factuplan → /api/factuplan/webhook (avisa si el SRI rechaza una factura)
 // Correo (binding EMAIL, Cloudflare Email Service): envía el diagnóstico completo desde info@promotionec.com.
 // Base de datos D1 (binding DB, "promotion-diagnosticos"): guarda cada diagnóstico terminado.
 // - /api/dx/guardar        → registra un diagnóstico (anónimo) y luego el contacto, si la persona lo deja y acepta.
@@ -42,6 +44,7 @@ export default {
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
       if (RUTA_AVISO.test(url.pathname) && req.method === 'POST') return await avisoPayphone(req, env);
       if (url.pathname === '/api/admin/pagos' && req.method === 'POST') return await pagosLista(req, env);
+      if (url.pathname === '/api/factuplan/webhook' && req.method === 'POST') return await webhookFactuplan(req, env);
       if (url.pathname === '/api/suscripcion/estado' && req.method === 'GET') return await susEstado(env);
       if (url.pathname === '/api/suscripcion/iniciar' && req.method === 'POST') return await susIniciar(req, env);
       if (url.pathname === '/api/suscripcion/confirmar' && req.method === 'POST') return await susConfirmar(req, env);
@@ -189,14 +192,123 @@ async function avisoFactura(env, txid, t) {
   const f = await env.DB.prepare('SELECT * FROM pedidos WHERE txid = ?').bind(txid).first();
   if (!f || f.estado === 'pagado') return;
   await env.DB.prepare('UPDATE pedidos SET estado = ?, transaccion = ?, pagado = ? WHERE txid = ?').bind('pagado', String(t.transactionId || ''), new Date().toISOString(), txid).run();
-  if (!env.EMAIL) return;
   const d = JSON.parse(f.factura || '{}'), items = JSON.parse(f.items || '[]'), ext = f.pais === 'EXT';
+  // Factura automática en Factuplan (si hay clave). Si falla, el correo pide emitirla a mano.
+  let fx = null;
+  if (env.FACTUPLAN_API_KEY) {
+    try { fx = await emitirFactura(env, txid, f, d, items, ext, t); } catch (e) { fx = { ok: false, error: String(e && e.message || e).slice(0, 400) }; }
+  }
+  if (!env.EMAIL) return;
   const u = (c) => 'USD ' + (c / 100).toFixed(2);
-  const texto = `Emitir factura · pago aprobado en la web\n\n${ext ? 'CLIENTE DEL EXTERIOR: IVA 0 % (exportación de servicios)' : 'Cliente en Ecuador: IVA 15 %'}\n\n` +
+  const cab = fx && fx.ok
+    ? `Factura emitida automáticamente en Factuplan (punto 001-002), número ${fx.numero || 'en proceso'}. El SRI la autoriza en unos minutos y Factuplan se la envía al cliente. No hay que hacer nada.${fx.total != null && fx.total !== f.total ? `\nTotal de la factura: ${u(fx.total)} (ajuste de 1 centavo por el redondeo del IVA del SRI).` : ''}`
+    : `EMITIR FACTURA A MANO en Factuplan${fx ? ' · la factura automática falló: ' + fx.error : ''}`;
+  const texto = `${cab}\n\n${ext ? 'CLIENTE DEL EXTERIOR: IVA 0 % (exportación de servicios)' : 'Cliente en Ecuador: IVA 15 %'}\n\n` +
     `Nombre o razón social: ${d.nombre}\n${ext ? 'Identificación (pasaporte o fiscal)' : 'Cédula o RUC'}: ${d.id}\nPaís: ${d.pais}\nDirección: ${d.direccion}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono}\n\n` +
     `Detalle:\n${items.map((i) => `• ${i.q > 1 ? i.q + 'x ' : ''}${i.n}: base USD ${(i.base * i.q).toFixed(2)}`).join('\n')}\n\n` +
     `Subtotal (base): ${u(f.base)}\nIVA: ${u(f.iva)}\nTotal cobrado: ${u(f.total)}\n\nTransacción Payphone: ${t.transactionId || ''} · Autorización: ${t.authorizationCode || ''}\nPedido web: ${txid}`;
-  await env.EMAIL.send({ from: REMITENTE, replyTo: d.correo, to: AVISO_A, subject: `Emitir factura: ${d.nombre} · ${u(f.total)}${ext ? ' · exterior IVA 0 %' : ''}`.slice(0, 140), text: texto });
+  await env.EMAIL.send({ from: REMITENTE, replyTo: d.correo, to: AVISO_A, subject: `${fx && fx.ok ? 'Venta web facturada' : 'Emitir factura'}: ${d.nombre} · ${u(f.total)}${ext ? ' · exterior IVA 0 %' : ''}`.slice(0, 140), text: texto });
+}
+
+// ---------- Factuplan (facturación electrónica) ----------
+// Secretos: FACTUPLAN_API_KEY (Developer → API key) y FACTUPLAN_WEBHOOK_SECRET (whsec_ del webhook).
+// Las ventas de la web salen por el punto de emisión 001-002 (el 001-001 queda para el facturador del SRI).
+const FP = 'https://api-rest.factuplan.com.ec/v1';
+const FP_RUC = '0105483572001';
+// Código del producto en Factuplan para cada id del catálogo de la web.
+const FP_CODIGO = {
+  'guia-oferta': 'PM-GUIA-01', 'auditoria-promatch': 'PM-PMX-AUD', 'consultoria-1a1': 'PM-ACA-CONS',
+  'sesion-intensiva': 'PM-ACA-SES', 'curso-valor': 'PM-CUR-VALOR', 'curso-cobertura': 'PM-CUR-COB', 'curso-audiovisual': 'PM-CUR-AV',
+};
+async function fp(env, metodo, ruta, cuerpo) {
+  const r = await fetch(FP + ruta, {
+    method: metodo,
+    headers: { 'x-api-key': env.FACTUPLAN_API_KEY, 'x-taxpayer-ruc': FP_RUC, Accept: 'application/json', ...(cuerpo ? { 'Content-Type': 'application/json' } : {}) },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+  });
+  const res = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Factuplan ${r.status}: ${JSON.stringify(res).slice(0, 300)}`);
+  return res;
+}
+async function tablaFacturas(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS facturas (txid TEXT PRIMARY KEY, creado TEXT NOT NULL, factura_id TEXT, numero TEXT, clave TEXT, estado TEXT, total INTEGER, actualizado TEXT, detalle TEXT)').run();
+}
+// Total según el SRI (tabla 21): IVA sobre la suma de subtotales, redondeado una sola vez.
+const totalSri = (s) => s + Math.round(s * IVA);
+async function emitirFactura(env, txid, f, d, items, ext, t) {
+  const lineas = items.map((i) => ({ code: (FP_CODIGO[i.id] || i.id).slice(0, 25), description: i.n.slice(0, 300), quantity: i.q, base: Math.round(i.base * 100) }));
+  if (!lineas.length) throw new Error('pedido sin productos');
+  let total;
+  if (ext) {
+    total = lineas.reduce((s, l) => s + l.base * l.quantity, 0);
+  } else {
+    // El cliente pagó un precio redondo (p. ej. 80). Con la regla del SRI no siempre existe una base exacta que dé ese total:
+    // se toma la mayor base cuyo total no pase de lo cobrado, y la diferencia va en la última línea.
+    const s0 = lineas.reduce((s, l) => s + l.base * l.quantity, 0);
+    let s = s0 + 3; while (s > 0 && totalSri(s) > f.total) s--;
+    const ult = lineas[lineas.length - 1];
+    ult.objetivo = ult.base * ult.quantity + (s - s0);
+    total = totalSri(s);
+  }
+  const items2 = lineas.map((l) => ({
+    code: l.code, description: l.description, quantity: l.quantity,
+    unitPrice: Math.round(((l.objetivo != null ? l.objetivo / l.quantity : l.base) / 100) * 1e6) / 1e6,
+    ...(ext ? { taxType: 'IVA_0' } : { taxType: 'IVA_RATE', tax: 15 }),
+  }));
+  const id = String(d.id || '').trim();
+  const tipo = ext ? 'EXTERIOR' : (id.length === 13 ? 'RUC' : 'CEDULA');
+  let tel = String(d.telefono || '').replace(/[^\d+]/g, '');
+  if (!ext && /^0\d{8,9}$/.test(tel)) tel = '+593' + tel.slice(1);
+  const cliente = { identificationType: tipo, identification: id.slice(0, 20), legalName: d.nombre.slice(0, 300), email: d.correo,
+    ...(d.direccion ? { address: (d.direccion + (ext && d.pais ? ', ' + d.pais : '')).slice(0, 300) } : {}),
+    ...(/^\+\d{8,15}$/.test(tel) ? { phone: tel } : {}) };
+  const debito = /debit|d[eé]bito/i.test(String(t.cardType || ''));
+  const cuerpo = {
+    establishment: '001', emissionPoint: '002', devReference: txid,
+    customer: cliente, items: items2,
+    payments: [{ method: debito ? '16' : '19', amount: total / 100 }],
+    additionalInfo: { 'Pedido web': txid, ...(t.transactionId ? { 'Transacción Payphone': String(t.transactionId) } : {}) },
+    sendEmail: true,
+  };
+  const res = await fp(env, 'POST', '/developer/invoices', cuerpo);
+  const numero = res.sequential ? '001-002-' + res.sequential : null;
+  if (env.DB) {
+    await tablaFacturas(env);
+    await env.DB.prepare('INSERT OR REPLACE INTO facturas (txid, creado, factura_id, numero, clave, estado, total, actualizado) VALUES (?,?,?,?,?,?,?,?)')
+      .bind(txid, new Date().toISOString(), String(res.id || ''), numero, String(res.accessKey || ''), String(res.status || 'DRAFT'), total, new Date().toISOString()).run();
+  }
+  return { ok: true, numero, total };
+}
+
+// Webhook de Factuplan: invoice.authorized / invoice.rejected / invoice.error. Firma: x-factuplan-signature "t=…,v1=…" (HMAC-SHA256 de "t.cuerpo").
+async function webhookFactuplan(req, env) {
+  if (!env.FACTUPLAN_WEBHOOK_SECRET) return json({ error: 'no-configurado' }, 503);
+  const crudo = await req.text();
+  if (crudo.length > 100000) return json({ error: 'muy grande' }, 413);
+  const cab = req.headers.get('x-factuplan-signature') || '';
+  let ts = 0; const firmas = [];
+  for (const parte of cab.split(',')) {
+    const i = parte.indexOf('='); if (i < 0) continue;
+    const k = parte.slice(0, i).trim(), v = parte.slice(i + 1).trim();
+    if (k === 't') ts = parseInt(v, 10); else if (k === 'v1' && /^[0-9a-f]+$/i.test(v)) firmas.push(v.toLowerCase());
+  }
+  if (!ts || !firmas.length || Math.abs(Date.now() / 1000 - ts) > 300) return json({ error: 'firma inválida' }, 401);
+  const k = await crypto.subtle.importKey('raw', enc.encode(env.FACTUPLAN_WEBHOOK_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const esperado = [...new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(ts + '.' + crudo)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const ok = firmas.some((s) => { if (s.length !== esperado.length) return false; let x = 0; for (let j = 0; j < s.length; j++) x |= s.charCodeAt(j) ^ esperado.charCodeAt(j); return x === 0; });
+  if (!ok) return json({ error: 'firma inválida' }, 401);
+  let ev; try { ev = JSON.parse(crudo); } catch { return json({ error: 'JSON inválido' }, 400); }
+  const dt = ev.data || {}, evento = String(ev.event || '');
+  if (env.DB && dt.devReference) {
+    await tablaFacturas(env);
+    await env.DB.prepare('UPDATE facturas SET estado = ?, numero = COALESCE(?, numero), actualizado = ?, detalle = ? WHERE txid = ?')
+      .bind(evento, dt.documentNumber || null, new Date().toISOString(), crudo.slice(0, 4000), String(dt.devReference)).run();
+  }
+  if (/\.(rejected|error)$/.test(evento) && env.EMAIL && dt.environment !== 'TESTING') {
+    await env.EMAIL.send({ from: REMITENTE, to: AVISO_A, subject: `Factura con problema en el SRI: ${txt(dt.customerName, 60)} · ${txt(dt.documentNumber, 30)}`,
+      text: `Factuplan avisa: ${evento}\n\nCliente: ${txt(dt.customerName, 120)} (${txt(dt.customerIdentification, 20)})\nFactura: ${txt(dt.documentNumber, 30)} · Total USD ${txt(dt.total, 20)}\nPedido web: ${txt(dt.devReference, 100)}\n\nMotivo del SRI:\n${JSON.stringify(dt.reason || null, null, 1).slice(0, 2000)}\n\nRevísala en Factuplan → Facturas: puedes reintentarla o corregir los datos y emitirla de nuevo.` });
+  }
+  return json({ ok: true });
 }
 
 // ---------- Confirmar cobro ----------
