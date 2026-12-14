@@ -1168,17 +1168,9 @@ $('#pmPasos').onclick=e=>{const b=e.target.closest('.pm-p');if(b)pm(+b.dataset.i
   const WAN='593984678812', wl=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
   const idx=[...document.querySelectorAll('.slide')].findIndex(x=>x.id==='s-oferta');
   window.PMgoOferta=()=>go(idx);
-  // Pagar diagnóstico con Payphone
-  const bt=document.getElementById('of-tarjeta'), av=document.getElementById('of-aviso');
-  bt.onclick=()=>{
-    bt.disabled=true; av.textContent='Preparando tu pago seguro…';
-    fetch('/api/pago/crear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:'promatch-diagnostico',q:1}],volver:location.pathname})})
-      .then(r=>r.json().then(d=>({ok:r.ok,d})))
-      .then(x=>{ if(!x.ok||!x.d.url) throw 0;
-        try{localStorage.setItem('pm_pedido',JSON.stringify({txid:x.d.txid,items:x.d.items,total:x.d.total}))}catch(e){}
-        location.href=x.d.url; })
-      .catch(()=>{ bt.disabled=false; av.innerHTML='No pudimos abrir el pago con tarjeta. <a target="_blank" rel="noopener" href="'+document.getElementById('of-transf').href+'">Paga por transferencia »</a>'; });
-  };
+  // Pagar con tarjeta: abre el carrito de la web con la oferta especial (pide los datos de factura y cobra con Payphone)
+  const bt=document.getElementById('of-tarjeta');
+  bt.onclick=()=>{ location.href='/promatch/?comprar=auditoria-andres-medina'; };
   // Pestañas
   const tabs=document.querySelectorAll('.of-tabs .chip'), pan=document.querySelectorAll('.of-panel');
   tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));pan.forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.p))});

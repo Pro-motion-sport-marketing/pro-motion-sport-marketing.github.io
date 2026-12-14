@@ -258,7 +258,7 @@ const FP = 'https://api-rest.factuplan.com.ec/v1';
 const FP_RUC = '0105483572001';
 // Código del producto en Factuplan para cada id del catálogo de la web.
 const FP_CODIGO = {
-  'guia-oferta': 'PM-GUIA-01', 'auditoria-promatch': 'PM-PMX-AUD', 'consultoria-1a1': 'PM-ACA-CONS',
+  'guia-oferta': 'PM-GUIA-01', 'auditoria-promatch': 'PM-PMX-AUD', 'auditoria-andres-medina': 'PM-PMX-AUD', 'consultoria-1a1': 'PM-ACA-CONS',
   'sesion-intensiva': 'PM-ACA-SES', 'curso-valor': 'PM-CUR-VALOR', 'curso-cobertura': 'PM-CUR-COB', 'curso-audiovisual': 'PM-CUR-AV',
 };
 async function fp(env, metodo, ruta, cuerpo) {

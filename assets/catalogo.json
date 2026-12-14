@@ -17,6 +17,15 @@
   "exterior": 70
  },
  {
+  "id": "auditoria-andres-medina",
+  "tipo": "Auditoría",
+  "n": "Auditoría ProMatch · oferta especial",
+  "d": "Precio acordado en tu propuesta",
+  "precio": 50,
+  "pvp": 57.5,
+  "exterior": 50
+ },
+ {
   "id": "consultoria-1a1",
   "tipo": "Formato",
   "n": "Consultoría 1 a 1",
