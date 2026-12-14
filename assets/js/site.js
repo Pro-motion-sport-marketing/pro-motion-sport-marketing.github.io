@@ -19,7 +19,7 @@
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   }
   /* Lectura a fondo: lo que se lee al cruzar respuestas, el plan paso a paso y el porqué del siguiente paso. */
-  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 70, IVA incluido (primeros 10 proyectos)'];
+  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 80, IVA incluido (primeros 10 proyectos)'];
   var DX_AUD_FIN = ' Recibes tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, el nivel de <b>integración de marcas</b> del 0 al 5, las <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>, porque no todas las marcas tienen sentido para tu proyecto.';
   var DX_AUD_INI = 'Las dudas del empresario que viste arriba son las preguntas que se hace una marca antes de decidir. Si sientes que necesitas ayuda para responderlas, te recomendamos empezar por la <b>Auditoría ProMatch</b>, antes de invertir cientos de dólares en una propuesta, en servicios mensuales o en producción de foto y video sin saber todavía para qué te van a servir. Ahí revisamos tu contenido real e identificamos tus primeras propuestas de valor: ';
   var DX_AUD_P = DX_AUD_INI + 'no solo según lo que busca hoy una marca auspiciante, sino según lo que tú puedes ofrecer desde tu personalidad, tu estilo y tu frecuencia de comunicación, tu disciplina y el tipo de deportista que eres, incluidas las capacidades que tienes y que hoy no se ven.' + DX_AUD_FIN;
@@ -38,7 +38,7 @@
   function dxInc() { return '<div class="dx-inc"><span class="lbl">¿Y el incentivo tributario?</span><p>' + DX_INC + '</p><p><b>El incentivo acelera una decisión. No la reemplaza.</b></p></div>'; }
   function dxBrecha(D, nom) { var k = Object.keys(D).sort(function (x, y) { return D[y] - D[x]; }), a = k[0], b = k[k.length - 1], n = D[a] - D[b], N = function (x) { return (nom ? nom[x] : x).toLowerCase(); };
     return ['Tu punto más fuerte es ' + N(a) + ' (' + D[a] + ') y el más débil, ' + N(b) + ' (' + D[b] + ')', n >= 30 ? 'Hay ' + n + ' puntos de distancia entre ambos. Conviene apoyarte en lo primero para resolver lo segundo: es más rápido que empezar de cero.' : 'Solo hay ' + n + ' puntos entre ambos: el proyecto está parejo, así que avanzar depende de subir todo un escalón y no de arreglar un solo frente.']; }
-  /* Precio y aviso según el país: Ecuador = USD 70 con IVA e incentivo tributario; otros países = USD 70 sin IVA (el carrito cobra ese valor al elegir «Otro país»), sin incentivo. */
+  /* Precio y aviso según el país: Ecuador = USD 80 con IVA e incentivo tributario; otros países = USD 70 sin IVA (el carrito cobra ese valor al elegir «Otro país»), sin incentivo. */
   function dxEc(p) { return !p || p === 'Ecuador'; }
   function dxAud(ec) { return [DX_AUD[0], DX_AUD[1], ec ? DX_AUD[2] : 'USD 70 (primeros 10 proyectos)']; }
   function dxPais(res, pais, quien) {
@@ -977,9 +977,9 @@
       ['Etapa 3 · Listo para negociar', 'Tu proyecto ya habla el idioma de las marcas. El siguiente paso es negociar con datos, cumplir lo que prometes y medir para renovar.', 5]
     ];
     var OF = [
-      [['Consultoría 1 a 1', '1 hora para ordenar tu punto de partida y salir con un plan escrito.', 'USD 35', '../servicios/#estrategia'], ['Perfil comercial y media kit', 'Tu trayectoria traducida a un documento que una marca puede evaluar.', 'A cotizar', '../servicios/#perfil']],
-      [['Perfil comercial y media kit', 'Lo que ofreces, a quién y con qué evidencia, listo para presentar.', 'A cotizar', '../servicios/#perfil'], ['Sesión intensiva', '2 horas para definir narrativa, oferta y guion.', 'USD 70', '../servicios/#estrategia']],
-      [['Gestión de comunicación digital', 'Estrategia, producción, publicación e informe, mes a mes.', 'Desde USD 260 al mes', '../servicios/#gestion'], ['Informe de resultados para auspiciantes', 'Exposición real de cada marca para renovar con datos.', 'Incluido en la gestión', '../servicios/#informe']]
+      [['Consultoría 1 a 1', '1 hora para ordenar tu punto de partida y salir con un plan escrito.', 'USD 45', '../servicios/#estrategia'], ['Perfil comercial y media kit', 'Tu trayectoria traducida a un documento que una marca puede evaluar.', 'A cotizar', '../servicios/#perfil']],
+      [['Perfil comercial y media kit', 'Lo que ofreces, a quién y con qué evidencia, listo para presentar.', 'A cotizar', '../servicios/#perfil'], ['Sesión intensiva', '2 horas para definir narrativa, oferta y guion.', 'USD 85', '../servicios/#estrategia']],
+      [['Gestión de comunicación digital', 'Estrategia, producción, publicación e informe, mes a mes.', 'Desde USD 300 al mes', '../servicios/#gestion'], ['Informe de resultados para auspiciantes', 'Exposición real de cada marca para renovar con datos.', 'Incluido en la gestión', '../servicios/#informe']]
     ];
     function lista(arr) { arr = arr.map(function (x) { return x.toLowerCase(); }); return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1]; }
     function lectura() {
@@ -1071,7 +1071,7 @@
         '<span class="lbl">Tus capas de valor</span><ul class="dep-capas">' + L0.capas.map(function (c) { return '<li class="' + (c[2] ? 'on' : '') + '"><b>' + c[0] + '</b><span>' + c[1] + '</span><em>' + (c[2] ? 'Activa' : 'Por desarrollar') + '</em></li>'; }).join('') + '</ul>' +
         dxSig(L0.porque, L0.of, true) +
         '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p><b>Para ejecutar tu plan</b>, habla con un asesor de Pro Motion: revisamos tu diagnóstico contigo y definimos los primeros pasos. <b>Si quieres ir más a fondo</b>, la <b>Auditoría ProMatch</b> revisa tu contenido real y te entrega tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, tu nivel de <b>integración de marcas</b> del 0 al 5, tus <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>. Así no solo sabes en qué punto está tu proyecto comercial deportivo: ganas seguridad y tienes un informe que respalda lo que dices cuando hables con posibles auspiciantes.</p>' +
-        '<div class="dx-aud-precio"><span class="dx-cupo">Lanzamiento · solo 10 proyectos</span><b>USD 60 <small>+ IVA</small></b><span>Precio por tiempo limitado para los primeros 10 proyectos que usen esta herramienta.</span></div>' +
+        '<div class="dx-aud-precio"><span class="dx-cupo">Lanzamiento · solo 10 proyectos</span><b>USD 80 <small>IVA incluido</small></b><span>Precio por tiempo limitado para los primeros 10 proyectos que usen esta herramienta.</span></div>' +
         '<div class="dx-cta-btns"><button type="button" class="btn crema" data-carrito="auditoria-promatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>Quiero la Auditoría ProMatch completa</button><button type="button" class="btn rojo lg" data-dg-wa>Quiero ejecutar mi plan con un asesor <span class="chev">»</span></button></div>' +
         '<a class="dx-mas" href="../promatch/#como-funciona">Ver cómo funciona la Auditoría ProMatch »</a><a class="dx-mas dx-casos" href="../deportistas/#fichas">Quiero ver casos de deportistas con mejor puntaje »</a><button type="button" class="dg-atras" data-dg-otra>Volver a empezar</button></div>' +
         dxInc() + '<p class="dg-nota">Resultado orientativo, calculado solo con tus respuestas. No garantiza auspicios: mide qué tan preparada está tu propuesta comercial y qué le falta, no cuánto vale tu deporte ni tu trayectoria.</p></div>';
@@ -1088,7 +1088,7 @@
           '\n\n*Capas de valor activas*\n' + (L0.capas.filter(function (c) { return c[2]; }).map(function (c) { return '• ' + c[0]; }).join('\n') || '• Ninguna todavía') +
           '\n\n*Riesgos*\n' + (L0.R.map(function (x) { return '• ' + x[0]; }).join('\n') || '• Sin riesgos fuertes') +
           '\n\n*Prioridades a 90 días*\n' + L0.prios.map(function (p, i) { return (i + 1) + '. ' + p[0]; }).join('\n') +
-          '\n\n*Siguiente paso sugerido*\n• Auditoría ProMatch (' + (dxEc(uno('pais')) ? 'USD 60 + IVA' : 'USD 70') + ')\n' + L0.of.map(function (o) { return '• Después: ' + o[0] + ' (' + o[2] + ')'; }).join('\n') +
+          '\n\n*Siguiente paso sugerido*\n• Auditoría ProMatch (' + (dxEc(uno('pais')) ? 'USD 80, IVA incluido' : 'USD 70') + ')\n' + L0.of.map(function (o) { return '• Después: ' + o[0] + ' (' + o[2] + ')'; }).join('\n') +
           '\n\n*Mi perfil*' + L('Disciplina', uno('deporte')) + L('Ciudad', uno('ciudad')) + L('País', uno('pais')) + L('Edad', uno('edad')) + L('Etapa', uno('etapa')) + L('Competencias al año', uno('comp')) + L('Alcance', uno('alcance')) + L('Logro reciente', uno('logro')) +
           '\n\n*Mi comunidad*' + L('Tamaño', uno('tam')) + L('Quiénes', conOtro('quien')) + L('Dónde', uno('donde')) + L('Red principal', uno('red')) + L('Publico', uno('frec')) + L('Fuera de redes', conOtro('off')) +
           '\n\n*Lo que ofrezco*' + L('Perfil comercial', uno('dossier')) + L('Auspicios', uno('ausp')) + L('Contenido', uno('prod')) + L('A cámara', uno('cam')) + L('Valores', conOtro('valores')) +
@@ -1203,7 +1203,7 @@
           dxPlan(plan) +
           dxSig(porque, ofL, !esMarca) +
           '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p>' + AUD + '</p>' +
-          '<div class="dx-aud-precio"><span class="dx-cupo">Lanzamiento · solo 10 proyectos</span><b>USD 60 <small>+ IVA</small></b><span>Precio por tiempo limitado para los primeros 10 proyectos que usen esta herramienta.</span></div>' +
+          '<div class="dx-aud-precio"><span class="dx-cupo">Lanzamiento · solo 10 proyectos</span><b>USD 80 <small>IVA incluido</small></b><span>Precio por tiempo limitado para los primeros 10 proyectos que usen esta herramienta.</span></div>' +
           '<div class="dx-cta-btns">' + '<button type="button" class="btn crema" data-carrito="auditoria-promatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>Quiero la Auditoría ProMatch completa</button>' +
           '<button type="button" class="btn rojo lg" data-dx-wa>Quiero ejecutar mi plan con un asesor <span class="chev">»</span></button></div>' +
           '<a class="dx-mas" href="../promatch/#como-funciona">Ver cómo funciona la Auditoría ProMatch »</a>' +
@@ -2044,7 +2044,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
   /* País y facturación. Los precios del catálogo son la base: en Ecuador se cobran con 15 % de IVA incluido;
      desde otro país se cobra la base (o p.exterior) sin IVA ecuatoriano y se factura con IVA 0 %. */
   function pais() { try { return localStorage.getItem('pm_pais') === 'EXT' ? 'EXT' : 'EC'; } catch (e) { return 'EC'; } }
-  function cobro(p, n) { var b = n != null ? n : p.precio; return pais() === 'EC' ? Math.ceil(Math.round(b * 115) / 500 - 1e-9) * 5 : (n == null && p.exterior ? p.exterior : b); }
+  function cobro(p, n) { if (n == null && p.pvp && pais() === 'EC') return p.pvp; var b = n != null ? n : p.precio; return pais() === 'EC' ? Math.ceil(Math.round(b * 115) / 500 - 1e-9) * 5 : (n == null && p.exterior ? p.exterior : b); }
   function fac() { try { return JSON.parse(localStorage.getItem('pm_factura')) || {}; } catch (e) { return {}; } }
   var CAMPOS = [['nombre', 'Nombre o razón social', 'name'], ['id', '', 'off'], ['pais', 'País', 'country-name'], ['direccion', '', 'street-address'], ['correo', 'Correo para la factura', 'email'], ['telefono', 'Teléfono', 'tel']];
   function formFactura() {
@@ -2208,7 +2208,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
       if (otros.length || (!d.guia && !ids.length)) {
         var a = res.querySelector('.pago-agenda'); a.hidden = false;
         var nombres = otros.map(function (x) { return CAT[x] ? CAT[x].n : x; }).join(', ') || (d.referencia || 'mi compra');
-        var esCurso = otros.some(function (x) { return /^curso/.test(x); }), esPM = otros.indexOf('promatch-diagnostico') >= 0;
+        var esCurso = otros.some(function (x) { return /^curso/.test(x); }), esPM = otros.indexOf('auditoria-promatch') >= 0;
         a.querySelector('.lead').textContent = esPM
           ? 'Siguiente paso: llena tu formulario ProMatch y envíame por WhatsApp las capturas de tu audiencia. En 4 días hábiles desde que los recibo, te entrego tu propuesta personalizada con el diagnóstico y el plan de acción para tu primera etapa.'
           : esCurso

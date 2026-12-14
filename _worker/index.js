@@ -111,7 +111,7 @@ async function crear(req, env, url) {
   const factura = limpiarFactura(body.factura, ext);
   if (!factura) return json({ error: 'Faltan o no son válidos los datos para la factura.' }, 400);
   // Ecuador: precio final redondo = base × 1,15 hacia arriba al múltiplo de 5; la base y el IVA se sacan de ese precio.
-  const pvp = (p) => Math.ceil(Math.round(centavos(p.precio) * (1 + IVA)) / 500 - 1e-9) * 500;
+  const pvp = (p) => p.pvp ? centavos(p.pvp) : Math.ceil(Math.round(centavos(p.precio) * (1 + IVA)) / 500 - 1e-9) * 500;
   const baseDe = (p) => ext ? centavos(p.exterior || p.precio) : Math.round(pvp(p) / (1 + IVA));
   const ivaDe = (p) => ext ? 0 : pvp(p) - baseDe(p);
   const base = lineas.reduce((s, l) => s + baseDe(l.p) * l.q, 0);
