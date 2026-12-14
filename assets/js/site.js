@@ -2071,7 +2071,7 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
       (ec ? '' : '\nPaís: ' + (f.pais || '')) + '\nDirección: ' + (f.direccion || '') + '\nCorreo: ' + (f.correo || '') + '\nTeléfono: ' + (f.telefono || '');
   }
   var st = document.createElement('style');
-  st.textContent = '#carro .carro-panel{background:#FBF8F3;overflow-y:auto;-webkit-overflow-scrolling:touch}#carro .carro-cab{background:#FBF8F3;position:sticky;top:0;z-index:2}#carro .carro-lista{flex:none;overflow:visible}#carro .carro-pie{flex:none}#carro .carro-pie{background:#fff;color:#151515}#carro .carro-it small,#carro .carro-pr s,#carro .carro-del,#carro .carro-seg,#carro .carro-cot-n,#carro .carro-pais small{color:#3d3d3d;font-weight:500;font-size:14px;line-height:1.45}#carro .carro-tipo{font-size:12.5px;font-weight:700}#carro .carro-total{gap:14px;align-items:center;padding-top:4px}#carro .carro-total span{font-size:17px;font-weight:700;line-height:1.2}#carro .carro-total span small{display:block;font-size:14px;font-weight:500;color:#3d3d3d;margin-top:2px}#carro .carro-total b{white-space:nowrap}.carro-pais,.carro-fac{display:grid;gap:10px;margin:0 0 18px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.carro-pais-b button{font:inherit;font-size:16px;font-weight:700;padding:12px 8px;border:2px solid #151515;background:#fff;color:#151515;cursor:pointer}.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}.carro-fac label{display:grid;gap:5px;font-size:15px;font-weight:600;color:#151515}.carro-fac input{font:inherit;font-weight:500;font-size:16px;padding:12px;border:1.5px solid #8a8a8a;background:#fff;color:#151515;border-radius:4px;width:100%;box-sizing:border-box}.carro-fac input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(227,30,36,.18)}';
+  st.textContent = '#carro .carro-panel{background:#FBF8F3;overflow-y:auto;-webkit-overflow-scrolling:touch}#carro .carro-cab{background:#FBF8F3;position:sticky;top:0;z-index:2}#carro .carro-lista{flex:none;overflow:visible}#carro .carro-pie{flex:none}#carro .carro-pie{background:#fff;color:#151515}#carro .carro-it small,#carro .carro-pr s,#carro .carro-del,#carro .carro-seg,#carro .carro-cot-n,#carro .carro-pais small{color:#3d3d3d;font-weight:500;font-size:14px;line-height:1.45}#carro .carro-tipo{font-size:12.5px;font-weight:700}#carro .carro-total{gap:14px;align-items:center;padding-top:4px}#carro .carro-total span{font-size:17px;font-weight:700;line-height:1.2}#carro .carro-total span small{display:block;font-size:14px;font-weight:500;color:#3d3d3d;margin-top:2px}#carro .carro-total b{white-space:nowrap}.carro-pais,.carro-fac{display:grid;gap:10px;margin:0 0 18px}.carro-pais-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.carro-pais-b button{font:inherit;font-size:16px;font-weight:700;padding:12px 8px;border:2px solid #151515;background:#fff;color:#151515;cursor:pointer}.carro-pais-b button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}.carro-fac label{display:grid;gap:5px;font-size:15px;font-weight:600;color:#151515}.carro-fac input{font:inherit;font-weight:500;font-size:16px;padding:12px;border:1.5px solid #8a8a8a;background:#fff;color:#151515;border-radius:4px;width:100%;box-sizing:border-box}.carro-fac input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(227,30,36,.18)}.carro-pp{display:grid;gap:12px;padding:6px 0 24px}.carro-pp-t{margin:0;font-size:16px;color:#151515}.carro-pp-n{margin:0;font-size:13.5px;color:#3d3d3d}#pp-carro{min-height:120px;background:#fff}';
   document.head.appendChild(st);
   caja.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.fac; if (!k) return; var f = fac(); f[k] = e.target.value; try { localStorage.setItem('pm_factura', JSON.stringify(f)); } catch (x) {} });
 
@@ -2132,27 +2132,54 @@ document.querySelectorAll('.ev-tabs').forEach(function(t){t.addEventListener('cl
     return 'Hola Daniel, quiero pagar por transferencia mi compra en la web de Pro Motion:\n' + l.join('\n') + '\nTotal: ' + usd(Math.round(tot * 100) / 100) + (pais() === 'EC' ? ' (IVA incluido)' : ' (desde el exterior, sin IVA)') + datosTxt() + '\n\n¿Me envías los datos para transferir?';
   }
 
-  function pagar(btn) {
-    var av = pie.querySelector('.carro-aviso'), c = leer(), err = validar();
-    if (err) { av.textContent = err; var i = pie.querySelector('.carro-fac input'); if (i) pie.querySelector('.carro-fac').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    btn.disabled = true; av.textContent = 'Preparando tu pago seguro…';
-    fetch('/api/pago/crear', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: c, volver: location.pathname, pais: pais(), factura: fac() }) })
+  function cargarCajita() {
+    return new Promise(function (ok, no) {
+      if (window.PPaymentButtonBox) return ok();
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css'; document.head.appendChild(l);
+      var s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.js';
+      s.onload = function () { var n = 0, t = setInterval(function () { if (window.PPaymentButtonBox) { clearInterval(t); ok(); } else if (++n > 80) { clearInterval(t); no(); } }, 50); };
+      s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  function crearPago(modo) {
+    return fetch('/api/pago/crear', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: leer(), volver: location.pathname, pais: pais(), factura: fac(), modo: modo }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (!x.ok || !x.d.url) throw new Error(x.d && x.d.error || 'error');
+        if (!x.ok || !(x.d.url || x.d.cajita)) throw new Error(x.d && x.d.error || 'error');
         try { localStorage.setItem('pm_pedido', JSON.stringify({ txid: x.d.txid, items: x.d.items, total: x.d.total })); } catch (e) {}
-        location.href = x.d.url;
-      })
-      .catch(function () {
-        btn.disabled = false;
-        av.innerHTML = 'El pago en línea no está disponible en este momento. <a href="' + waLink(mensaje(false)) + '" target="_blank" rel="noopener">Compra por WhatsApp »</a>';
+        return x.d;
       });
+  }
+  // Paga fuera de la web (página de Payphone): solo si la cajita no se pudo abrir.
+  function pagarFuera() { return crearPago('enlace').then(function (d) { location.href = d.url; }); }
+
+  function pagar(btn) {
+    var av = pie.querySelector('.carro-aviso'), err = validar();
+    if (err) { av.textContent = err; var i = pie.querySelector('.carro-fac input'); if (i) pie.querySelector('.carro-fac').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    btn.disabled = true; av.textContent = 'Preparando tu pago seguro…';
+    function fallo() {
+      btn.disabled = false;
+      av.innerHTML = 'El pago en línea no está disponible en este momento. <a href="' + waLink(mensaje(false)) + '" target="_blank" rel="noopener">Compra por WhatsApp »</a>';
+    }
+    crearPago('cajita').then(function (d) {
+      if (!d.cajita) { location.href = d.url; return; }
+      return cargarCajita().then(function () {
+        lista.innerHTML = '<div class="carro-pp"><span class="carro-tipo">Pago seguro con tarjeta</span>' +
+          '<p class="carro-pp-t">Total a pagar: <b>' + usd(d.total) + '</b>' + (pais() === 'EC' ? ' · IVA incluido' : '') + '</p>' +
+          '<div id="pp-carro"></div><p class="carro-pp-n">Tienes 10 minutos para completar el pago. Los datos de tu tarjeta los procesa Payphone.</p>' +
+          '<a class="link" href="#" data-volver-carro>« Volver al carrito</a></div>';
+        pie.innerHTML = '';
+        new window.PPaymentButtonBox(d.cajita).render('pp-carro');
+        lista.scrollTop = 0;
+      }, function () { return pagarFuera(); });
+    }).catch(fallo);
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-carrito],[data-comprar],[data-abrir-carrito],[data-cerrar-carrito],[data-del],[data-q],[data-pagar],[data-cotizar],[data-transferencia],[data-pais]');
+    var t = e.target.closest('[data-volver-carro],[data-carrito],[data-comprar],[data-abrir-carrito],[data-cerrar-carrito],[data-del],[data-q],[data-pagar],[data-cotizar],[data-transferencia],[data-pais]');
     if (!t) return;
+    if (t.hasAttribute('data-volver-carro')) { e.preventDefault(); pintar(); return; }
     if (t.dataset.pais) { try { localStorage.setItem('pm_pais', t.dataset.pais); } catch (x) {} pintar(); return; }
     if (t.hasAttribute('data-transferencia')) { var er = validar(); if (er) { e.preventDefault(); pie.querySelector('.carro-aviso').textContent = er; return; } }
     if (t.dataset.carrito) { e.preventDefault(); agregar(t.dataset.carrito); }

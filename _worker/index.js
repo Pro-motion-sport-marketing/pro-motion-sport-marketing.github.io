@@ -155,6 +155,32 @@ async function crear(req, env, url) {
       })),
     },
   };
+  const guardarPedido = async () => {
+    if (!env.DB) return;
+    try {
+      await tablaPedidos(env);
+      await env.DB.prepare('INSERT INTO pedidos (txid, creado, pais, factura, items, base, iva, total, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(txid, new Date().toISOString(), ext ? 'EXT' : 'EC', JSON.stringify(factura),
+          JSON.stringify(lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, base: baseDe(l.p) / 100 }))), base, impuesto, total, 'creado').run();
+    } catch (e) { /* el cobro sigue aunque falle el registro */ }
+  };
+  const itemsSalida = lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: (baseDe(l.p) + ivaDe(l.p)) / 100 }));
+  // Cajita de Pagos: el cliente paga con tarjeta dentro de promotionec.com (app "Pro Motion Suscripciones" de Payphone).
+  if (body.modo === 'cajita' && susToken(env) && susTienda(env)) {
+    await guardarPedido();
+    const tel = !ext ? telPayphone(factura.telefono, false) : null;
+    return json({
+      txid, total: total / 100, items: itemsSalida,
+      cajita: {
+        token: susToken(env), storeId: susTienda(env), clientTransactionId: txid,
+        amount: total, amountWithoutTax: sinIva, ...(conIva ? { amountWithTax: conIva, tax: impuesto } : {}),
+        currency: 'USD', reference: referencia, lang: 'es', defaultMethod: 'card', timeZone: -5,
+        optionalParameter: datos.optionalParameter, email: factura.correo,
+        ...(tel ? { phoneNumber: tel } : {}),
+        ...(!ext && /^\d{10}$/.test(factura.id) ? { documentId: factura.id, identificationType: 1 } : {}),
+      },
+    });
+  }
   const preparar = async (d) => {
     const r = await fetch(PP + '/Prepare', {
       method: 'POST',
@@ -170,14 +196,7 @@ async function crear(req, env, url) {
     ({ r, res } = await preparar(sinDatos));
   }
   if (!r.ok || !res.payWithCard) return json({ error: 'Payphone no aceptó el cobro.', payphone: res }, 502);
-  if (env.DB) {
-    try {
-      await tablaPedidos(env);
-      await env.DB.prepare('INSERT INTO pedidos (txid, creado, pais, factura, items, base, iva, total, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(txid, new Date().toISOString(), ext ? 'EXT' : 'EC', JSON.stringify(factura),
-          JSON.stringify(lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, base: baseDe(l.p) / 100 }))), base, impuesto, total, 'creado').run();
-    } catch (e) { /* el cobro sigue aunque falle el registro */ }
-  }
+  await guardarPedido();
   return json({
     txid, total: total / 100,
     url: res.payWithCard, urlApp: res.payWithPayPhone,
@@ -340,12 +359,17 @@ async function confirmar(req, env) {
   const id = parseInt(body.id, 10), txid = String(body.clientTransactionId || '');
   if (!id || !/^PMG?-[\w-]{4,60}$/.test(txid)) return json({ error: 'Datos de transacción inválidos' }, 400);
 
-  const r = await fetch(PP + '/V2/Confirm', {
+  let r = await fetch(PP + '/V2/Confirm', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.PAYPHONE_TOKEN, 'Content-Type': 'application/json' },
     body: JSON.stringify({ id, clientTxId: txid }),
   });
-  const t = await r.json().catch(() => ({}));
+  let t = await r.json().catch(() => ({}));
+  // Pagos hechos con la Cajita (dentro de la web) se confirman con la app de la cajita.
+  if ((!r.ok || t.clientTransactionId !== txid) && susToken(env)) {
+    r = await fetch(CAJA, { method: 'POST', headers: { Authorization: 'Bearer ' + susToken(env), 'Content-Type': 'application/json' }, body: JSON.stringify({ id, clientTxId: txid }) });
+    t = await r.json().catch(() => ({}));
+  }
   if (!r.ok || t.clientTransactionId !== txid) return json({ estado: 'error', mensaje: t.message || 'No pudimos confirmar el pago.' }, 502);
 
   const aprobado = t.statusCode === 3;
