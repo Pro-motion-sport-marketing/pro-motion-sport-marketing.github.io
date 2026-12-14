@@ -142,6 +142,11 @@ async function crear(req, env, url) {
     timeZone: -5,
     lang: 'es',
     optionalParameter: lineas.map((l) => l.p.id + (l.q > 1 ? 'x' + l.q : '')).join(',').slice(0, 200),
+    // Los datos que el cliente ya escribió en el carrito: Payphone solo pide los que no recibe.
+    email: factura.correo,
+    ...(telPayphone(factura.telefono, ext) ? { phoneNumber: telPayphone(factura.telefono, ext) } : {}),
+    // Payphone pide la cédula del titular de la tarjeta: solo se envía si es una cédula (10 dígitos), no un RUC.
+    ...(!ext && /^\d{10}$/.test(factura.id) ? { documentId: factura.id } : {}),
     order: {
       lineItems: lineas.map((l) => ({
         productName: l.p.n, unitPrice: baseDe(l.p), quantity: l.q,
@@ -170,6 +175,15 @@ async function crear(req, env, url) {
     url: res.payWithCard, urlApp: res.payWithPayPhone,
     items: lineas.map((l) => ({ id: l.p.id, n: l.p.n, q: l.q, precio: (baseDe(l.p) + ivaDe(l.p)) / 100 })),
   });
+}
+
+// Teléfono en el formato de Payphone: + código de país + número (ej. +593984111222). Si no se puede deducir, no se envía.
+function telPayphone(t, ext) {
+  let n = String(t || '').replace(/[^\d+]/g, '');
+  if (!ext && /^0\d{8,9}$/.test(n)) n = '+593' + n.slice(1);
+  else if (!ext && /^593\d{8,9}$/.test(n)) n = '+' + n;
+  else if (/^00\d{8,15}$/.test(n)) n = '+' + n.slice(2);
+  return /^\+\d{9,15}$/.test(n) ? n : null;
 }
 
 // ---------- Datos de facturación ----------
