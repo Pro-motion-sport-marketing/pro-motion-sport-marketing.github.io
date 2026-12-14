@@ -155,12 +155,20 @@ async function crear(req, env, url) {
       })),
     },
   };
-  const r = await fetch(PP + '/Prepare', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.PAYPHONE_TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify(datos),
-  });
-  const res = await r.json().catch(() => ({}));
+  const preparar = async (d) => {
+    const r = await fetch(PP + '/Prepare', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.PAYPHONE_TOKEN, 'Content-Type': 'application/json' },
+      body: JSON.stringify(d),
+    });
+    return { r, res: await r.json().catch(() => ({})) };
+  };
+  let { r, res } = await preparar(datos);
+  // Si Payphone no acepta el teléfono, el correo o la cédula del carrito (p. ej. números de otros países), se cobra sin ellos y Payphone los pide.
+  if (!res.payWithCard && res.errorCode === 800) {
+    const { email, phoneNumber, documentId, ...sinDatos } = datos;
+    ({ r, res } = await preparar(sinDatos));
+  }
   if (!r.ok || !res.payWithCard) return json({ error: 'Payphone no aceptó el cobro.', payphone: res }, 502);
   if (env.DB) {
     try {
