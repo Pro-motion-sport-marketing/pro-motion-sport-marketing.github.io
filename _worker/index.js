@@ -40,6 +40,7 @@ export default {
       if (url.pathname === '/api/pago/crear' && req.method === 'POST') return await crear(req, env, url);
       if (url.pathname === '/api/pago/confirmar' && req.method === 'POST') return await confirmar(req, env);
       if (url.pathname === '/api/admin/acceso' && req.method === 'POST') return await accesoManual(req, env);
+      if (url.pathname === '/api/admin/acceso-liberar' && req.method === 'POST') return await accesoLiberar(req, env);
       if (url.pathname === '/api/clic' && req.method === 'POST') return await clic(req, env);
       if (url.pathname === '/api/admin/clics' && req.method === 'POST') return await clicsLista(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
@@ -405,19 +406,62 @@ async function guia(req, env, url) {
 
   const q = url.searchParams.get('acceso');
   if (q && (await accesoValido(env, q))) {
-    return new Response(null, { status: 302, headers: { location: GUIA, 'set-cookie': COOKIE_GUIA(q), 'cache-control': 'no-store' } });
+    const r = new Headers({ location: GUIA, 'cache-control': 'no-store' });
+    r.append('set-cookie', COOKIE_GUIA(q));
+    if (!cookie(req, 'pm_disp')) r.append('set-cookie', COOKIE_DISP(crypto.randomUUID()));
+    return new Response(null, { status: 302, headers: r });
   }
   const html = await res.text();
   const h = new Headers(res.headers);
   h.set('cache-control', 'private, no-store');
   h.delete('content-length'); h.delete('etag');
-  if (await accesoValido(env, cookie(req, 'pm_guia'))) return new Response(html, { status: 200, headers: h });
+  const tok = cookie(req, 'pm_guia');
+  if (await accesoValido(env, tok)) {
+    let disp = cookie(req, 'pm_disp');
+    if (!/^[\w-]{20,60}$/.test(disp || '')) { disp = crypto.randomUUID(); h.append('set-cookie', COOKIE_DISP(disp)); }
+    if (await dispositivoOk(env, tok, disp)) return new Response(html, { status: 200, headers: h });
+    return new Response(vistaPrevia(html, AVISO_DISP), { status: 200, headers: h });
+  }
   return new Response(vistaPrevia(html), { status: 200, headers: h });
+}
+
+// Límite de dispositivos por compra: el enlace solo abre la guía completa en los primeros MAX_DISP aparatos.
+// Cada aparato se reconoce por su cookie pm_disp. Del cuarto en adelante se ve el capítulo gratis con un aviso.
+const MAX_DISP = 3;
+const COOKIE_DISP = (v) => `pm_disp=${v}; Path=/; Max-Age=315360000; Secure; HttpOnly; SameSite=Lax`;
+const AVISO_DISP = '<div style="background:#1C1C1C;color:#FFE7C9;padding:22px 20px;margin:30px auto;max-width:720px;border-left:6px solid #E52322;font-size:17px;line-height:1.45"><b style="display:block;font-size:20px;margin-bottom:6px">Este acceso ya está en uso en otros dispositivos.</b>Cada compra de la guía se puede abrir hasta en ' + MAX_DISP + ' dispositivos. Si la compraste tú y cambiaste de celular o de navegador, escríbenos por WhatsApp al <a href="https://wa.me/593984678812?text=' + encodeURIComponent('Hola, compré la guía De deportista a oferta comercial y necesito liberar mi acceso en un nuevo dispositivo.') + '" style="color:#FF5A4E;font-weight:700">+593 98 467 8812</a> y lo liberamos.</div>';
+const baseAcceso = (tok) => tok.slice(0, tok.lastIndexOf('.'));
+async function tablaDisp(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS guia_disp (acceso TEXT NOT NULL, disp TEXT NOT NULL, fecha TEXT NOT NULL, PRIMARY KEY (acceso, disp))').run();
+}
+async function dispositivoOk(env, tok, disp) {
+  if (!env.DB) return true;
+  try {
+    await tablaDisp(env);
+    const base = baseAcceso(tok);
+    if (await env.DB.prepare('SELECT 1 FROM guia_disp WHERE acceso=? AND disp=?').bind(base, disp).first()) return true;
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM guia_disp WHERE acceso=?').bind(base).first();
+    if ((n && n.n) >= MAX_DISP) return false;
+    await env.DB.prepare('INSERT OR IGNORE INTO guia_disp (acceso, disp, fecha) VALUES (?,?,?)').bind(base, disp, new Date().toISOString()).run();
+    return true;
+  } catch (e) { return true; } // si la base falla, no se le niega la guía a quien pagó
+}
+// Daniel libera los dispositivos de una compra (cliente que cambió de celular). Recibe el enlace de acceso del cliente.
+async function accesoLiberar(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  let tok = String(body.acceso || '').trim();
+  const m = tok.match(/[?&]acceso=([^&#\s]+)/); if (m) tok = decodeURIComponent(m[1]);
+  if (!(await accesoValido(env, tok))) return json({ error: 'Ese enlace de acceso no es válido.' }, 400);
+  await tablaDisp(env);
+  const r = await env.DB.prepare('DELETE FROM guia_disp WHERE acceso=?').bind(baseAcceso(tok)).run();
+  return json({ liberados: (r.meta && r.meta.changes) || 0 });
 }
 
 // El capítulo 1 es gratis. Lo que va desde la marca "PAGO: INICIO" hasta el pie (capítulos 2+) solo se envía con acceso pagado;
 // sin acceso, en su lugar va el muro de pago.
-function vistaPrevia(html) {
+function vistaPrevia(html, aviso = '') {
   const ini = html.indexOf('<!-- PAGO: INICIO');
   const fin = html.indexOf('<footer>');
   if (ini < 0 || fin < 0) return html;
@@ -427,7 +471,7 @@ function vistaPrevia(html) {
   for (const m of html.matchAll(/<template id="compra-([\w-]+)">([\s\S]*?)<\/template>/g)) tpl[m[1]] = m[2];
   const compra = (t) => t.replace(/<!--C:([\w-]+)-->([\s\S]*?)<!--\/C-->/g, (x, n, def) => (n in tpl ? tpl[n] : def));
   const barra = tpl.barra || '';
-  return compra(html.slice(0, ini)) + (muro ? muro[1] : '') + html.slice(fin).replace('</body>', barra + '</body>');
+  return compra(html.slice(0, ini)) + aviso + (muro ? muro[1] : '') + html.slice(fin).replace('</body>', barra + '</body>');
 }
 
 // ---------- Conteo de clics en botones de compra de las guías ----------

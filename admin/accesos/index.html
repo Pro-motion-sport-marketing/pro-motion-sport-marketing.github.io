@@ -49,6 +49,13 @@
         <div class="pago-copiar"><input type="text" readonly id="adm-url" aria-label="Enlace de acceso"><button type="button" class="btn" id="adm-copiar">Copiar</button></div>
         <a class="btn crema" id="adm-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp »</a>
       </div>
+      <div class="adm-f" style="margin-top:44px">
+        <h2 class="epic" style="font-size:26px">Liberar dispositivos</h2>
+        <p>Cada compra abre la guía completa hasta en 3 dispositivos. Si un cliente cambió de celular, pídele su enlace de acceso, pégalo aquí y libéralo: podrá volver a abrirla en sus aparatos.</p>
+        <label>Enlace de acceso del cliente<input type="text" id="lib-acceso" placeholder="https://promotionec.com/guias/...?acceso=..."></label>
+        <button class="btn rojo" type="button" id="lib-btn">Liberar dispositivos »</button>
+        <p class="adm-aviso" id="lib-aviso" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -68,11 +75,18 @@
         var url = location.origin + x.d.url;
         document.getElementById('adm-url').value = url;
         document.getElementById('adm-res').hidden = false;
-        var msg = '¡Hola' + (nota ? ' ' + nota.split(' ')[0] : '') + '! Gracias por tu pago. Aquí tienes tu acceso a los capítulos 2 a 4 de la guía "De deportista a oferta comercial". Guarda este enlace: con él la abres en cualquier celular o computador.\n' + url;
+        var msg = '¡Hola' + (nota ? ' ' + nota.split(' ')[0] : '') + '! Gracias por tu pago. Aquí tienes tu acceso a los capítulos 2 a 4 de la guía "De deportista a oferta comercial". Guarda este enlace: Puedes abrirla hasta en 3 dispositivos (celular, computadora o tablet).\n' + url;
         document.getElementById('adm-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
       })
       .catch(function(){ av.textContent = 'Error de conexión.'; });
   });
+  document.getElementById('lib-btn').onclick = function(){
+    var la = document.getElementById('lib-aviso'); la.textContent = 'Liberando…';
+    fetch('/api/admin/acceso-liberar', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({clave:c.value, acceso:document.getElementById('lib-acceso').value})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(x){ la.textContent = x.ok ? 'Listo: se liberaron ' + x.d.liberados + ' dispositivo(s). El cliente ya puede abrir la guía de nuevo.' : (x.d.error || 'No se pudo liberar.'); })
+      .catch(function(){ la.textContent = 'Error de conexión.'; });
+  };
   document.getElementById('adm-copiar').onclick = function(){
     var i = document.getElementById('adm-url'); i.select();
     (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function(){ document.execCommand('copy'); });
