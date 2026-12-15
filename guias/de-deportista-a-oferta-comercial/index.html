@@ -642,7 +642,7 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 .btn.negro-c{background:var(--negro);color:var(--crema)}
 .nota-compra{display:block;margin:34px auto 0;max-width:720px;padding:16px 20px;background:var(--negro);color:var(--crema);text-decoration:none;font-size:clamp(15px,1.8vw,18px);line-height:1.4;border-left:4px solid var(--rojo)}
 .nota-compra b{color:var(--rojo-vivo,var(--rojo))}.nota-compra:hover{background:#000}
-.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--negro);color:var(--crema);font-size:15px;line-height:1.25;transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--negro);color:var(--crema);font-size:15px;line-height:1.25;transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -6px 18px rgba(0,0,0,.18);border-top:3px solid var(--rojo)}
 .barra-compra.on{transform:none}
 .barra-compra b{color:var(--crema)}
 .barra-compra .btn{font-size:16px;padding:12px 16px 10px;flex:none}
@@ -1297,7 +1297,7 @@ body.barra-on .wa-flot{bottom:84px}
 <template id="compra-nota2"><a class="nota-compra rv" data-clic="nota-negociar" href="/guias/?comprar=guia-oferta"><b>Para negociar necesitas ofertas concretas.</b> El capítulo 2 te enseña a armar las tuyas. Guía completa · USD 20 »</a></template>
 <template id="compra-barra">
 <div class="barra-compra" id="barra-compra" aria-hidden="true">
-  <span><b>Guía completa</b> · 4 capítulos · USD 20</span>
+  <span><b>Guía completa</b> · USD 20</span>
   <a class="btn rojo" data-clic="barra" href="/guias/?comprar=guia-oferta" tabindex="-1">Comprar <span class="chev">»</span></a>
 </div>
 <script>
