@@ -545,7 +545,13 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 .peldanos button span{font-family:var(--epic);font-size:22px;color:var(--rojo);width:28px}
 .peldanos button b{font-family:var(--epic);text-transform:uppercase;font-size:18px}
 .peldanos button.ok{background:var(--negro);color:var(--crema)}
-.peldanos button:nth-child(1){margin-right:40%}.peldanos button:nth-child(2){margin-right:30%}.peldanos button:nth-child(3){margin-right:20%}.peldanos button:nth-child(4){margin-right:10%}
+.peldanos button:nth-of-type(1){margin-right:40%}.peldanos button:nth-of-type(2){margin-right:30%}.peldanos button:nth-of-type(3){margin-right:20%}.peldanos button:nth-of-type(4){margin-right:10%}
+.peldanos button small{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;white-space:nowrap}
+.peldanos button.contrato small{color:var(--rojo);opacity:1}.peldanos button.contrato.ok small{color:var(--rojo-vivo)}
+.esc-corte{display:flex;align-items:center;gap:10px;margin:6px 10% 6px 0;font-family:var(--epic);text-transform:uppercase;font-size:12px;letter-spacing:.08em;color:var(--rojo)}
+.esc-corte::before,.esc-corte::after{content:"";flex:1;border-top:2px dashed var(--rojo)}
+@media (max-width:600px){.peldanos button small{display:none}.esc-corte{margin-right:0}}
+.esc-nota{margin-top:20px;font-size:17px;line-height:1.4;border-left:4px solid var(--rojo);padding:4px 0 4px 14px;max-width:640px}
 .esc-vis{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center}
 .esc-vis img{width:min(70%,220px);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
 .esc-txt{margin-top:14px;background:var(--crema);padding:16px 18px;font-size:17px;min-height:80px;color:var(--negro)}
@@ -1217,17 +1223,19 @@ h2.epic,h3.epic,.traductor .epic{text-wrap:balance}
     <div class="panel rv" style="background:#fff8ef">
       <div class="kicker">Sube la escalera</div>
       <div class="q">Así se construye un auspicio que dura</div>
-      <p class="hint">Toca cada peldaño, de abajo hacia arriba.</p>
+      <p class="hint">Los tres primeros peldaños son <b>colaboración, no contrato</b>. Toca cada uno, de abajo hacia arriba.</p>
       <div class="escalera">
         <div><div class="peldanos" id="peldanos">
-          <button type="button"><span>1</span><b>Prueba</b></button>
-          <button type="button"><span>2</span><b>Resultado</b></button>
-          <button type="button"><span>3</span><b>Credibilidad</b></button>
-          <button type="button"><span>4</span><b>Auspicio pagado</b></button>
-          <button type="button"><span>5</span><b>Renovación</b></button>
+          <button type="button"><span>1</span><b>Prueba</b><small>Colaboración</small></button>
+          <button type="button"><span>2</span><b>Resultado</b><small>Colaboración</small></button>
+          <button type="button"><span>3</span><b>Credibilidad</b><small>Colaboración</small></button>
+          <div class="esc-corte">Aquí empieza el contrato</div>
+          <button type="button" class="contrato"><span>4</span><b>Auspicio pagado</b><small>Contrato</small></button>
+          <button type="button" class="contrato"><span>5</span><b>Renovación</b><small>Contrato</small></button>
         </div><div class="esc-txt" id="esc-txt">Empieza por el primer peldaño.</div></div>
         <div class="esc-vis"><img id="esc-img" src="../../assets/img/espid_climb.webp?v=3" alt="Espid subiendo" width="604" height="900"></div>
       </div>
+      <p class="esc-nota"><b>¿Nunca has colaborado con una marca?</b> Tu primer paso siempre es el peldaño 1: mostrar que sabes activar y comunicar junto a una marca comercial, antes de intentar saltar directo a un auspicio deportivo.</p>
     </div>
 
     <div class="confianza">
@@ -1623,7 +1631,7 @@ document.addEventListener('click', function(e){
   });
 
   // Escalera
-  var ESC = ['Una prueba bien elegida: algo concreto, corto y medible.', 'Entregas resultados reales y los muestras con números.', 'La marca confía, y otras marcas empiezan a verte distinto.', 'La conversación ya no es un favor: es un acuerdo con presupuesto.', 'La relación se sostiene porque los dos ganan. Eso es un auspicio sostenible.'];
+  var ESC = ['Una colaboración concreta, corta y medible con una marca. Todavía sin contrato: demuestras que sabes activar y comunicar junto a ella.', 'Entregas resultados reales de esa colaboración y los muestras con números.', 'La marca confía en cómo trabajas, y otras marcas empiezan a verte como alguien capaz de activarlas.', 'Recién aquí hay contrato: la conversación ya no es un favor, es un acuerdo con presupuesto.', 'La relación se sostiene porque los dos ganan. Eso es un auspicio sostenible.'];
   var pel = document.querySelectorAll('#peldanos button'), et = document.getElementById('esc-txt'), ei = document.getElementById('esc-img');
   pel.forEach(function(b, i){ b.addEventListener('click', function(){
     pel.forEach(function(x, j){ x.classList.toggle('ok', j <= i); });
