@@ -41,6 +41,11 @@ export default {
       if (url.pathname === '/api/pago/confirmar' && req.method === 'POST') return await confirmar(req, env);
       if (url.pathname === '/api/admin/acceso' && req.method === 'POST') return await accesoManual(req, env);
       if (url.pathname === '/api/admin/acceso-liberar' && req.method === 'POST') return await accesoLiberar(req, env);
+      if (url.pathname === '/api/admin/contactos' && req.method === 'POST') return await contactosLista(req, env);
+      if (url.pathname === '/api/cuenta/enlace' && req.method === 'POST') return await cuentaEnlace(req, env);
+      if (url.pathname === '/api/cuenta/compras' && req.method === 'POST') return await cuentaCompras(req, env);
+      if (url.pathname === '/api/cuenta/salir' && req.method === 'POST') return cuentaSalir();
+      if (url.pathname === '/api/baja' && req.method === 'GET') return await baja(env, url);
       if (url.pathname === '/api/clic' && req.method === 'POST') return await clic(req, env);
       if (url.pathname === '/api/admin/clics' && req.method === 'POST') return await clicsLista(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
@@ -55,6 +60,7 @@ export default {
       if (url.pathname === '/api/admin/suscriptor' && req.method === 'POST') return await susAdmin(req, env);
       if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado' }, 404);
       if (url.pathname === GUIA || url.pathname === GUIA + 'index.html') return await guia(req, env, url);
+      if (url.pathname === '/mis-compras/' && url.searchParams.get('t')) return await cuentaEntrar(env, url);
     } catch (e) {
       return json({ error: 'Error interno', detalle: String(e && e.message || e) }, 500);
     }
@@ -224,6 +230,7 @@ function limpiarFactura(f, ext) {
   if (!d.nombre || !d.id || !d.direccion || !d.correo || !d.telefono || !d.pais) return null;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) return null;
   if (!ext) { d.id = d.id.replace(/\D/g, ''); if (!/^\d{10}(\d{3})?$/.test(d.id)) return null; }
+  d.novedades = f.novedades === '1' || f.novedades === true; // casilla del carrito: permiso para enviarle novedades
   return d;
 }
 async function tablaPedidos(env) {
@@ -242,6 +249,8 @@ async function avisoFactura(env, txid, t) {
   if (env.FACTUPLAN_API_KEY) {
     try { fx = await emitirFactura(env, txid, f, d, items, ext, t); } catch (e) { fx = { ok: false, error: String(e && e.message || e).slice(0, 400) }; }
   }
+  try { await guardarContacto(env, d, 'compra-web', d.novedades === true); } catch (e) { console.log('contacto', e && e.message); }
+  try { await correoCompra(env, txid, f, d, items, ext); } catch (e) { console.log('correo compra', e && e.message); }
   if (!env.EMAIL) return;
   const u = (c) => 'USD ' + (c / 100).toFixed(2);
   const cab = fx && fx.ok
@@ -905,4 +914,178 @@ ${tag('profundizar')}
     (d.perfil === 'marca' || !D.ec ? '' : '\n\n¿Y el incentivo tributario?\n' + INC) +
     `\n\n¿Quieres profundizarlo? En la Auditoría ProMatch revisamos tu contenido real y te entregamos un informe con evidencia: para que sepas dónde está tu proyecto, ganes seguridad y tengas con qué respaldarte ante posibles auspiciantes.\nEscríbenos: https://wa.me/593984678812\nAuditoría ProMatch: https://promotionec.com/promatch/#como-funciona\nCasos de deportistas con mejor puntaje: https://promotionec.com/deportistas/#fichas\n\nResultado orientativo, calculado solo con tus respuestas. No garantiza auspicios.\nSi no quieres que te escribamos, responde a este mensaje. Privacidad: https://promotionec.com/privacidad/`;
   return { asunto: `Tu diagnóstico Pro Motion: ${d.total}/100 · ${d.nivel}`.slice(0, 140), html, texto };
+}
+
+// ---------- Contactos, correo de compra y "Mis compras" ----------
+// Ley Orgánica de Protección de Datos Personales (Ecuador): solo se envían novedades a quien marcó la casilla
+// (consentimiento libre, específico e informado) y todo correo de novedades lleva su enlace de baja.
+const WEB = 'https://promotionec.com';
+const WA_NUM = '593984678812';
+const waUrl = (t) => 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t);
+function b64dec(s) {
+  s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+  return new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+}
+function igual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const normCorreo = (c) => String(c || '').trim().toLowerCase().slice(0, 160);
+const correoOk = (c) => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c);
+
+async function tablaContactos(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS contactos (correo TEXT PRIMARY KEY, nombre TEXT, telefono TEXT, pais TEXT, origen TEXT, novedades INTEGER NOT NULL DEFAULT 0, consentimiento TEXT, baja TEXT, creado TEXT NOT NULL, actualizado TEXT NOT NULL)').run();
+}
+async function guardarContacto(env, d, origen, novedades) {
+  const correo = normCorreo(d.correo); if (!env.DB || !correoOk(correo)) return;
+  const ahora = new Date().toISOString();
+  await tablaContactos(env);
+  await env.DB.prepare(`INSERT INTO contactos (correo, nombre, telefono, pais, origen, novedades, consentimiento, creado, actualizado) VALUES (?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(correo) DO UPDATE SET nombre = excluded.nombre, telefono = excluded.telefono, pais = excluded.pais, actualizado = excluded.actualizado,
+      novedades = CASE WHEN excluded.novedades = 1 THEN 1 ELSE contactos.novedades END,
+      consentimiento = CASE WHEN excluded.novedades = 1 THEN excluded.consentimiento ELSE contactos.consentimiento END,
+      baja = CASE WHEN excluded.novedades = 1 THEN NULL ELSE contactos.baja END`)
+    .bind(correo, String(d.nombre || '').slice(0, 160), String(d.telefono || '').slice(0, 40), String(d.pais || '').slice(0, 60), origen,
+      novedades ? 1 : 0, novedades ? ahora + ' · casilla del carrito' : null, ahora, ahora).run();
+}
+async function enlaceBaja(env, correo) {
+  const c = b64url(enc.encode(normCorreo(correo)));
+  return WEB + '/api/baja?c=' + c + '&s=' + (await firma(env, 'baja:' + c));
+}
+// Enlace de baja: un clic y deja de recibir novedades (no hace falta escribirnos).
+async function baja(env, url) {
+  const c = url.searchParams.get('c') || '', s = url.searchParams.get('s') || '';
+  const pagina = (t, p) => new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Novedades · Pro Motion</title></head><body style="margin:0;background:#FFFAF5;font-family:'Helvetica Neue',Arial,sans-serif;color:#121212"><div style="max-width:560px;margin:12vh auto;padding:0 22px"><p style="font-size:26px;font-weight:800;margin:0 0 12px">${t}</p><p style="font-size:17px;line-height:1.5;margin:0 0 22px">${p}</p><a href="${WEB}/" style="display:inline-block;background:#E61E32;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px">Ir a promotionec.com »</a></div></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  if (!c || !igual(s, await firma(env, 'baja:' + c))) return pagina('Este enlace no es válido.', 'Si quieres dejar de recibir correos, responde cualquier correo nuestro o escríbenos a info@promotionec.com y lo hacemos.');
+  let correo = ''; try { correo = b64dec(c); } catch (e) { /* enlace dañado */ }
+  if (env.DB && correoOk(correo)) {
+    await tablaContactos(env);
+    await env.DB.prepare('UPDATE contactos SET novedades = 0, baja = ?, actualizado = ? WHERE correo = ?').bind(new Date().toISOString(), new Date().toISOString(), correo).run();
+  }
+  return pagina('Listo, ya no recibirás novedades.', 'Seguirás recibiendo solo los correos necesarios de tus compras (acceso, facturas y avisos de tu cuenta). Si cambias de opinión, marca la casilla de novedades en tu próxima compra.');
+}
+
+// Precio que ve el comprador según su país (misma regla que el carrito).
+function precioPara(id, ext) {
+  const p = POR_ID[id]; if (!p || !p.precio) return '';
+  const v = ext ? (p.exterior || p.precio) : (p.pvp || Math.ceil(Math.round(p.precio * 115) / 500 - 1e-9) * 5);
+  return 'USD ' + v + (ext ? '' : ', IVA incluido');
+}
+const CAMINOS = [
+  { id: 'auditoria-promatch', si: 'Necesito cerrar un auspicio puntual', n: 'Auditoría ProMatch', d: 'Medimos qué tan preparado está tu proyecto para una marca, qué evidencia te falta y con qué sectores encajas.', url: '/promatch/?comprar=auditoria-promatch' },
+  { id: 'consultoria-1a1', si: 'Quiero planificar mi temporada o mi año de competencias', n: 'Consultoría 1 a 1', d: 'Una hora conmigo para ordenar tu año y un plan de acción escrito para ejecutarlo.', url: '/academy/?comprar=consultoria-1a1' },
+  { id: 'curso-audiovisual', si: 'Quiero contenido que las marcas quieran ver', n: 'Curso de producción de contenido audiovisual (preventa)', d: 'Aprende a producirlo tú. Si prefieres que lo hagamos nosotros, escríbenos y lo producimos contigo.', url: '/academy/cursos/?comprar=curso-audiovisual' },
+];
+
+// Correo al comprador cuando el pago queda aprobado (una sola vez, desde avisoFactura).
+async function correoCompra(env, txid, f, d, items, ext) {
+  if (!env.EMAIL || !correoOk(normCorreo(d.correo))) return;
+  const R = '#E61E32', N = '#121212', C = '#FFEEDE', G = '#6f665c', F = "'Helvetica Neue',Arial,Helvetica,sans-serif";
+  const nombre = String(d.nombre || '').trim().split(' ')[0];
+  const ids = items.map((i) => i.id);
+  const conGuia = ids.includes(PRODUCTO_GUIA) && txid.startsWith('PMG-');
+  const urlGuia = conGuia ? WEB + GUIA + '?acceso=' + encodeURIComponent(await crearAcceso(env, txid)) : '';
+  const otros = items.filter((i) => i.id !== PRODUCTO_GUIA);
+  const caminos = conGuia ? CAMINOS.filter((c) => !ids.includes(c.id)) : [];
+  const total = 'USD ' + ((f.total || 0) / 100).toFixed(2);
+  const btn = (href, t, bg, col) => `<a href="${href}" style="display:inline-block;background:${bg};color:${col};text-decoration:none;font-weight:700;padding:13px 20px;margin:0 8px 8px 0">${t}</a>`;
+  const waCaso = waUrl(`Hola Daniel, soy ${d.nombre || ''}. ${conGuia ? 'Compré la guía De deportista a oferta comercial' : 'Hice una compra en la web'} y quiero conversar sobre mi caso.`);
+  const waDuda = waUrl(`Hola, tengo una duda con mi compra en promotionec.com (pedido ${txid}).`);
+  const bajaUrl = d.novedades ? await enlaceBaja(env, d.correo) : '';
+  const lista = items.map((i) => `${i.q > 1 ? i.q + ' × ' : ''}${esc(i.n)}`).join('<br>');
+
+  let h = `<p style="margin:0 0 12px;font-size:23px;font-weight:800;line-height:1.2">${conGuia ? `Hola${nombre ? ' ' + esc(nombre) : ''}, tu guía está lista.` : `Hola${nombre ? ' ' + esc(nombre) : ''}, recibimos tu compra.`}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:${C};width:100%"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6">${lista}<br><b>Total pagado:</b> ${total}</td></tr></table>`;
+  if (conGuia) h += `<p style="margin:0 0 14px">${btn(urlGuia, 'Abrir mi guía »', R, '#fff')}</p>
+<p style="margin:0 0 18px;font-size:14px;color:${G}">Tu acceso es personal y funciona hasta en 3 dispositivos (celular, computadora o tablet). Si cambias de celular, entra a <a href="${WEB}/mis-compras/" style="color:${G}">promotionec.com/mis-compras</a> con este correo.</p>`;
+  if (otros.length) h += `<p style="margin:0 0 18px"><b>Qué sigue${conGuia ? ' con ' + otros.map((i) => esc(i.n)).join(', ') : ''}:</b> te escribimos por WhatsApp para coordinar. Si quieres adelantarte, escríbenos tú.</p>`;
+  if (caminos.length) {
+    h += `<p style="margin:26px 0 8px;font-size:19px;font-weight:800">Esta guía es tu punto de partida.</p>
+<p style="margin:0 0 16px">Te ayuda a ordenar tu valor y a entender cómo piensa una marca. Pero una propuesta que de verdad cierre un auspicio necesita tu caso real: tus números, tu calendario y las marcas correctas. Si quieres llegar ahí, este es el siguiente paso según lo que necesites ahora:</p>`;
+    h += caminos.map((c) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px;width:100%;border-left:4px solid ${R};background:#fff"><tr><td style="padding:12px 14px;font-size:14.5px;line-height:1.5"><span style="color:${R};font-weight:700">“${c.si}”</span><br><b>${c.n}</b> · ${precioPara(c.id, ext)}<br>${c.d}<br><a href="${WEB}${c.url}" style="color:${R};font-weight:700">Ver y comprar »</a></td></tr></table>`).join('');
+  }
+  h += `<p style="margin:24px 0 10px;font-weight:700">¿Prefieres conversarlo primero?</p>
+<p style="margin:0 0 18px">${btn(waCaso, 'Conversemos tu caso »', N, '#fff')}${btn(waDuda, 'Tengo una duda con mi compra', C, N)}</p>
+<p style="margin:18px 0 0;font-size:12.5px;line-height:1.5;color:${G}">Tu factura electrónica te llega en un correo aparte. Recibes este mensaje por tu compra en promotionec.com (pedido ${esc(txid)}). Tus compras: <a href="${WEB}/mis-compras/" style="color:${G}">promotionec.com/mis-compras</a> · <a href="${WEB}/privacidad/" style="color:${G}">Política de privacidad</a>.${bajaUrl ? ` Aceptaste recibir novedades de Pro Motion: <a href="${bajaUrl}" style="color:${G}">darme de baja</a>.` : ''}</p>`;
+
+  const marco = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe6d9;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFAF5"><tr><td style="background:${N};padding:22px 28px"><img src="${WEB}/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr><tr><td style="padding:26px 28px;font-size:15px;line-height:1.55;color:${N}">${h}</td></tr></table></td></tr></table></body></html>`;
+  const texto = (conGuia ? `Hola${nombre ? ' ' + nombre : ''}, tu guía está lista.\n\nAbrir mi guía: ${urlGuia}\nTu acceso es personal y funciona hasta en 3 dispositivos. Si cambias de celular, entra a ${WEB}/mis-compras/ con este correo.\n\n` : `Hola${nombre ? ' ' + nombre : ''}, recibimos tu compra.\n\n`) +
+    `Compraste:\n${items.map((i) => '• ' + (i.q > 1 ? i.q + ' × ' : '') + i.n).join('\n')}\nTotal pagado: ${total}\n\n` +
+    (otros.length ? 'Qué sigue: te escribimos por WhatsApp para coordinar.\n\n' : '') +
+    (caminos.length ? 'Esta guía es tu punto de partida. Una propuesta que de verdad cierre un auspicio necesita tu caso real: tus números, tu calendario y las marcas correctas. El siguiente paso según lo que necesites:\n\n' + caminos.map((c) => `“${c.si}”\n${c.n} · ${precioPara(c.id, ext)}\n${c.d}\n${WEB}${c.url}\n`).join('\n') + '\n' : '') +
+    `Conversemos tu caso: ${waCaso}\nDuda con tu compra: ${waDuda}\n\nTu factura electrónica te llega en un correo aparte. Tus compras: ${WEB}/mis-compras/\nPolítica de privacidad: ${WEB}/privacidad/` +
+    (bajaUrl ? `\nDarme de baja de novedades: ${bajaUrl}` : '');
+  await env.EMAIL.send({ from: REMITENTE, replyTo: REMITENTE.email, to: normCorreo(d.correo),
+    subject: conGuia ? 'Tu guía está lista: De deportista a oferta comercial' : 'Recibimos tu compra en Pro Motion', html: marco, text: texto });
+}
+
+// "Mis compras": se entra con el correo de la compra, sin contraseña. Llega un enlace que vale 30 minutos;
+// al abrirlo queda una sesión de 180 días en ese navegador.
+const COOKIE_CUENTA = (v, edad) => `pm_cuenta=${v}; Path=/; Max-Age=${edad}; Secure; HttpOnly; SameSite=Lax`;
+async function tokenCuenta(env, tipo, correo, segundos) {
+  const base = ['c1', tipo, b64url(enc.encode(correo)), Math.floor(Date.now() / 1000) + segundos].join('.');
+  return base + '.' + (await firma(env, base));
+}
+async function leerCuenta(env, tok, tipo) {
+  const p = String(tok || '').split('.');
+  if (p.length !== 5 || p[0] !== 'c1' || p[1] !== tipo) return null;
+  const base = p.slice(0, 4).join('.');
+  if (!igual(p[4], await firma(env, base))) return null;
+  if (+p[3] < Math.floor(Date.now() / 1000)) return null;
+  try { const c = b64dec(p[2]); return correoOk(c) ? c : null; } catch (e) { return null; }
+}
+async function comprasDe(env, correo) {
+  await tablaPedidos(env);
+  const r = await env.DB.prepare("SELECT txid, pagado, items, total, pais FROM pedidos WHERE estado = 'pagado' AND lower(json_extract(factura, '$.correo')) = ? ORDER BY pagado DESC LIMIT 60").bind(correo).all();
+  return r.results || [];
+}
+async function cuentaEnlace(req, env) {
+  if (!env.DB || !env.EMAIL) return json({ error: 'No disponible' }, 503);
+  let b; try { b = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  const correo = normCorreo(b.correo);
+  if (!correoOk(correo)) return json({ error: 'Revisa tu correo: parece incompleto.' }, 400);
+  const listo = json({ ok: true }); // misma respuesta haya o no compras: no revela quién compró
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS cuenta_envios (correo TEXT NOT NULL, fecha TEXT NOT NULL)').run();
+  const hora = new Date(Date.now() - 36e5).toISOString();
+  const n = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM cuenta_envios WHERE correo = ? AND fecha > ?) AS mismo, (SELECT COUNT(*) FROM cuenta_envios WHERE fecha > ?) AS todos').bind(correo, hora, hora).first();
+  if (n && (n.mismo >= 3 || n.todos >= 120)) return listo;
+  if (!(await comprasDe(env, correo)).length) return listo;
+  await env.DB.prepare('INSERT INTO cuenta_envios (correo, fecha) VALUES (?, ?)').bind(correo, new Date().toISOString()).run();
+  const url = WEB + '/mis-compras/?t=' + encodeURIComponent(await tokenCuenta(env, 'l', correo, 1800));
+  const R = '#E61E32', N = '#121212', F = "'Helvetica Neue',Arial,Helvetica,sans-serif";
+  try {
+    await env.EMAIL.send({ from: REMITENTE, replyTo: REMITENTE.email, to: correo, subject: 'Tu enlace para entrar a Mis compras',
+      html: `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe6d9;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFAF5"><tr><td style="background:${N};padding:22px 28px"><img src="${WEB}/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr><tr><td style="padding:26px 28px;font-size:15px;line-height:1.55;color:${N}"><p style="margin:0 0 12px;font-size:22px;font-weight:800">Entra a tus compras</p><p style="margin:0 0 18px">Toca el botón para ver tus compras y abrir tus guías. El enlace vale 30 minutos.</p><p style="margin:0 0 18px"><a href="${url}" style="display:inline-block;background:${R};color:#fff;text-decoration:none;font-weight:700;padding:13px 20px">Entrar a Mis compras »</a></p><p style="margin:0;font-size:13px;color:#6f665c">Si no lo pediste tú, ignora este correo: nadie puede entrar sin abrirlo.</p></td></tr></table></td></tr></table></body></html>`,
+      text: `Entra a tus compras: ${url}\n\nEl enlace vale 30 minutos. Si no lo pediste tú, ignora este correo.` });
+  } catch (e) { console.log('correo cuenta', e && e.message); }
+  return listo;
+}
+async function cuentaEntrar(env, url) {
+  const correo = await leerCuenta(env, url.searchParams.get('t'), 'l');
+  if (!correo) return new Response(null, { status: 302, headers: { location: '/mis-compras/?vencido=1', 'cache-control': 'no-store' } });
+  const ses = await tokenCuenta(env, 's', correo, 180 * 86400);
+  return new Response(null, { status: 302, headers: { location: '/mis-compras/', 'set-cookie': COOKIE_CUENTA(ses, 180 * 86400), 'cache-control': 'no-store' } });
+}
+async function cuentaCompras(req, env) {
+  if (!env.DB) return json({ error: 'No disponible' }, 503);
+  const correo = await leerCuenta(env, cookie(req, 'pm_cuenta'), 's');
+  if (!correo) return json({ error: 'sin-sesion' }, 401);
+  const filas = await comprasDe(env, correo);
+  const compras = [];
+  for (const f of filas) {
+    const items = JSON.parse(f.items || '[]');
+    const guia = f.txid.startsWith('PMG-') && items.some((i) => i.id === PRODUCTO_GUIA) ? GUIA + '?acceso=' + encodeURIComponent(await crearAcceso(env, f.txid)) : null;
+    compras.push({ fecha: f.pagado, total: (f.total || 0) / 100, items: items.map((i) => (i.q > 1 ? i.q + ' × ' : '') + i.n), guia });
+  }
+  return json({ correo, compras });
+}
+const cuentaSalir = () => json({ ok: true }, 200, { 'set-cookie': COOKIE_CUENTA('', 0) });
+async function contactosLista(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await tablaContactos(env);
+  const r = await env.DB.prepare('SELECT correo, nombre, telefono, pais, origen, novedades, consentimiento, baja, creado FROM contactos ORDER BY creado DESC').all();
+  return json({ contactos: r.results || [] });
 }
