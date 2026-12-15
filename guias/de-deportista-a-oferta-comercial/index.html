@@ -52,7 +52,7 @@ section{position:relative}
 
 /* Óvalo de brocha (vector del PSD) */
 .elipse{position:relative;display:inline-grid;place-items:center;padding:.9em 1.4em 1em;color:var(--crema);font-family:var(--epic);font-weight:800;text-transform:uppercase;line-height:.95;text-align:center;isolation:isolate}
-.elipse::before{content:"";position:absolute;inset:-6% -4%;background:url(../../assets/brand/elipse.webp) center/100% 100% no-repeat;z-index:-1}
+.elipse::before{content:"";position:absolute;inset:-22% -10% -16%;background:url(../../assets/brand/elipse.webp) center/100% 100% no-repeat;z-index:-1;transform:rotate(-8deg)}
 
 /* Globo de brocha negro */
 .globo{position:relative;background:var(--negro);color:var(--crema);padding:14px 20px;border-radius:46% 54% 50% 50%/56% 48% 52% 44%;font-size:16px;line-height:1.25;text-align:center;letter-spacing:-.02em;max-width:230px}
@@ -649,6 +649,19 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 @media(min-width:900px){.barra-compra{left:50%;right:auto;bottom:18px;transform:translate(-50%,160%);border-radius:4px;padding:10px 12px 10px 20px;gap:22px}.barra-compra.on{transform:translate(-50%,0)}}
 body.barra-on .wa-flot{bottom:84px}
 @media(min-width:900px){body.barra-on .wa-flot{bottom:16px}}
+/* Ajustes celular y tablet (15 dic 2026) */
+h2.epic,h3.epic,.traductor .epic{text-wrap:balance}
+.cx h2{max-width:24ch}
+.ofertas-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){
+  .ofertas-tabs{grid-template-columns:1fr;gap:6px}.ofertas-tabs button{grid-template-columns:44px 1fr;align-items:center;padding:10px 12px}.ofertas-tabs button b{font-size:15px}.ofertas-tabs button span{font-size:24px}
+  .prueba .f span{font-size:15px}
+  .cx h2{max-width:none}
+  .lado .epic{font-size:21px}.lado{padding:18px 12px 0}
+  .versus .remate .box{font-size:clamp(22px,7vw,30px)}
+}
+@media (min-width:600px) and (max-width:1100px){.grito-escena{max-width:640px;margin-left:auto;margin-right:auto}}
+@media (max-width:760px){.cta-zona{--ph:170px}.cta-zona .btn{font-size:17px;padding:16px 16px 14px}}
 .muro-aviso{font-size:15px;margin-top:12px;color:var(--rojo);min-height:1em}
 .muro-candado{position:absolute;right:-14px;top:-18px;width:62px;height:62px;border-radius:50%;background:var(--negro);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .muro-candado svg{width:28px;height:28px;fill:var(--crema)}
@@ -813,7 +826,7 @@ body.barra-on .wa-flot{bottom:84px}
 <!-- 7. PEDIR VS NEGOCIAR -->
 <section class="versus">
   <div class="wrap">
-    <div class="kicker rv">Desliza y compara</div>
+    <div class="kicker rv">Compara</div>
     <h2 class="epic rv">Pedir vs.<br>negociar</h2>
     <p class="lead rv">Mueve la barra roja: de un lado está el deportista que pide. Del otro, el que llega con una propuesta.</p>
     <div class="comp rv" id="comp">
@@ -947,7 +960,7 @@ body.barra-on .wa-flot{bottom:84px}
 <section class="cierre">
   <div class="wrap">
     <div class="kicker rv" style="color:var(--rojo-vivo)">Tu siguiente paso</div>
-    <h2 class="epic rv">Identificaste<br>tu valor.<br><em>Ahora hay que<br>convertirlo en oferta.</em></h2>
+    <h2 class="epic rv">Identificaste tu valor.<br><em>Ahora, conviértelo en oferta.</em></h2>
     <p class="lead rv">En Pro Motion ordenamos ese valor en una <b style="color:var(--crema)">propuesta comercial estructurada</b> que una marca pueda entender, evaluar y justificar:</p>
     <ol class="ruta">
       <li class="rv"><div><b>Oferta de competición</b><span>Narrativa coherente y mapa de activación.</span></div></li>
@@ -1346,6 +1359,20 @@ body.barra-on .wa-flot{bottom:84px}
 </section>
 </template>
 <script>
+// Títulos: máximo 3 líneas en cualquier pantalla (reduce la letra solo si hace falta)
+(function(){
+  function lineas(h){ var r=document.createRange(); r.selectNodeContents(h); var t={}; [].forEach.call(r.getClientRects(),function(x){ if(x.width>2) t[Math.round(x.top/4)]=1; }); return Object.keys(t).length; }
+  function ajustar(){
+    document.querySelectorAll('h2.epic,h3.epic').forEach(function(h){
+      if (h.closest('template')) return;
+      h.style.fontSize=''; if (!h.getClientRects().length) return;
+      var fs=parseFloat(getComputedStyle(h).fontSize), min=Math.max(22, fs*0.55), n=0;
+      while (lineas(h)>3 && fs>min && n++<30){ fs-=1.5; h.style.fontSize=fs+'px'; }
+    });
+  }
+  var t; addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(ajustar,150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar); else addEventListener('load',ajustar);
+})();
 // Cuenta los clics en los botones de compra (data-clic) para saber cuál funciona.
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('[data-clic]'); if (!a) return;
@@ -1488,9 +1515,11 @@ document.addEventListener('click', function(e){
   // Ordenar el caos
   var orden = document.getElementById('c2-orden'), fichas = [].slice.call(orden.querySelectorAll('.c2-ficha')), btn = document.getElementById('c2-btn'), res = document.getElementById('c2-res');
   var caos = [[2,4,-6],[50,0,5],[8,40,3],[46,30,-4],[18,66,-2],[52,62,6]];
+  var caosMovil = [[0,1,-4],[51,0,4],[2,35,3],[50,33,-3],[0,69,-2],[51,67,4]];
   function desordenar(){
-    orden.classList.remove('ok'); orden.style.minHeight = '';
-    fichas.forEach(function(f,i){ var c = caos[i]; f.style.left = c[0] + '%'; f.style.top = c[1] + '%'; f.style.width = ''; f.style.transform = 'rotate(' + c[2] + 'deg)'; });
+    var movil = innerWidth < 560;
+    orden.classList.remove('ok'); orden.style.minHeight = movil ? '600px' : '';
+    fichas.forEach(function(f,i){ var c = (movil ? caosMovil : caos)[i]; f.style.left = c[0] + '%'; f.style.top = c[1] + '%'; f.style.width = movil ? '48%' : ''; f.style.transform = 'rotate(' + c[2] + 'deg)'; });
     res.innerHTML = ''; btn.firstChild.nodeValue = 'Convertir en propuesta ';
   }
   function ordenar(){
