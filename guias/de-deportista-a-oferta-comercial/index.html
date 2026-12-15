@@ -639,6 +639,16 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 .muro-caja .btn.muro-transf{margin-top:10px;background:transparent;color:var(--negro);border:2px solid var(--negro);font-size:16px}
 .muro-nota{font-size:13px;opacity:.7;margin-top:14px;line-height:1.4}
 .resumen{background:var(--negro)}.resumen h2{font-size:clamp(34px,4.6vw,64px);text-wrap:balance}.resumen h2 em{color:var(--rojo)}.resumen .kicker{color:var(--rojo)}.resumen .muro-caps li{background:rgba(255,255,255,.06);border-left-color:var(--rojo)}.resumen .muro-caps li::before{color:var(--rojo)}.resumen .muro-caps .gratis{background:var(--rojo)}.resumen .muro-caps{counter-reset:c 0}.resumen .muro-caps li b{font-weight:700}.muro-caps .gratis{background:var(--negro);color:var(--crema);opacity:1;font-size:12px;font-weight:700;padding:2px 8px;letter-spacing:.04em;text-transform:uppercase}.resumen .muro-caja .btn.muro-transf{margin-top:10px}
+.btn.negro-c{background:var(--negro);color:var(--crema)}
+.nota-compra{display:block;margin:34px auto 0;max-width:720px;padding:16px 20px;background:var(--negro);color:var(--crema);text-decoration:none;font-size:clamp(15px,1.8vw,18px);line-height:1.4;border-left:4px solid var(--rojo)}
+.nota-compra b{color:var(--rojo-vivo,var(--rojo))}.nota-compra:hover{background:#000}
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--negro);color:var(--crema);font-size:15px;line-height:1.25;transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.barra-compra.on{transform:none}
+.barra-compra b{color:var(--crema)}
+.barra-compra .btn{font-size:16px;padding:12px 16px 10px;flex:none}
+@media(min-width:900px){.barra-compra{left:50%;right:auto;bottom:18px;transform:translate(-50%,160%);border-radius:4px;padding:10px 12px 10px 20px;gap:22px}.barra-compra.on{transform:translate(-50%,0)}}
+body.barra-on .wa-flot{bottom:84px}
+@media(min-width:900px){body.barra-on .wa-flot{bottom:16px}}
 .muro-aviso{font-size:15px;margin-top:12px;color:var(--rojo);min-height:1em}
 .muro-candado{position:absolute;right:-14px;top:-18px;width:62px;height:62px;border-radius:50%;background:var(--negro);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .muro-candado svg{width:28px;height:28px;fill:var(--crema)}
@@ -670,14 +680,15 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
         <div class="reserva" aria-hidden="true"></div>
         <p>Guía de transformación para convertir un <b>deportista</b> en un <b>proyecto deportivo atractivo</b> para marcas auspiciantes.</p>
         <div class="acciones">
-          <a class="btn rojo" href="#leer">Empezar a leer <span class="chev">»</span></a>
+          <a class="btn rojo" href="#leer">Empezar a leer <span class="chev">»</span></a><!--C:portada--><!--/C-->
         </div>
       </div>
-    <div class="elipse sello">Guía<br>gratis</div>
+    <div class="elipse sello"><!--C:sello-->Guía<br>completa<!--/C--></div>
     </div></div>
   </div>
   <div class="flechas" aria-hidden="true">»</div>
 </header>
+<!--C:resumen--><!--/C-->
 
 <!-- 2. INTRODUCCIÓN -->
 <section class="intro" id="leer">
@@ -707,6 +718,7 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
       <div class="tr-fila"><div class="tr-a">“Gané el campeonato nacional.”</div><div class="tr-b">Un momento de alta visibilidad para activar una marca.</div></div>
       <div class="tr-fila"><div class="tr-a">“Tengo una comunidad que me sigue.”</div><div class="tr-b">Personas reales a las que una marca puede llegar con experiencias.</div></div>
     </div>
+    <!--C:nota1--><!--/C-->
   </div>
 </section>
 
@@ -823,10 +835,10 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
       <span class="box crema b2 rv d1">Un auspicio se negocia</span>
       <p class="rv d2">cuando tu propuesta tiene sentido para el negocio de la marca.</p>
     </div>
+    <!--C:nota2--><!--/C-->
   </div>
 </section>
 
-<!-- RESUMEN-GUIA: el Worker pone aquí el resumen de compra a quien no tiene acceso -->
 
 <!-- 8. CAPÍTULO 1 -->
 <section class="cap" id="capitulo-1">
@@ -1248,14 +1260,14 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 
 <a class="wa-flot" id="wa-flot" href="#" data-wa="flotante" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
 
-<template id="resumen-guia">
-<!-- RESUMEN DE LA GUÍA COMPLETA: va justo después de la introducción, solo a quien no tiene acceso -->
+<template id="compra-resumen">
+<!-- RESUMEN DE LA GUÍA COMPLETA: va justo después de la portada, solo a quien no tiene acceso -->
 <section class="muro resumen" id="guia-completa">
   <div class="wrap">
     <div>
       <div class="kicker rv">La guía completa</div>
       <h2 class="epic rv">Cuatro capítulos,<br><em>una oferta.</em></h2>
-      <p class="lead rv">Terminas con una propuesta que una marca puede evaluar, aprobar y renovar. Cada capítulo trae ejercicios interactivos para que lo hagas sobre tu propio caso.</p>
+      <p class="lead rv">Terminas con <b>tu propuesta de 3 ofertas, lista para enviarle a una marca</b>. Cada capítulo trae ejercicios para hacerlo sobre tu propio caso.</p>
       <ol class="muro-caps">
         <li class="rv"><b>Identificar tu valor</b> <span class="gratis">Gratis</span><span>· qué perdería una marca si tú no existieras, sin copiar el valor de otros</span></li>
         <li class="rv d1"><b>Ordenar la propuesta</b> <span>· tu trayectoria convertida en 3 ofertas: competición, comunidad e incentivo tributario</span></li>
@@ -1272,11 +1284,32 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
         <li>Pagas con tarjeta aquí mismo, sin salir de la web</li>
         <li>Acceso permanente con tu enlace personal</li>
       </ul>
-      <a class="btn rojo" href="/guias/?comprar=guia-oferta">Comprar la guía completa <span class="chev">»</span></a>
-      <a class="btn muro-transf" href="#capitulo-1">Leer primero el capítulo 1 gratis</a>
+      <a class="btn rojo" data-clic="resumen" href="/guias/?comprar=guia-oferta">Comprar la guía completa <span class="chev">»</span></a>
+      <a class="btn muro-transf" href="#leer">Primero leer gratis</a>
     </div>
   </div>
 </section>
+</template>
+
+<template id="compra-sello">Capítulo 1<br>gratis</template>
+<template id="compra-portada"><a class="btn negro-c" data-clic="portada" href="/guias/?comprar=guia-oferta">Guía completa · USD 20 <span class="chev">»</span></a></template>
+<template id="compra-nota1"><a class="nota-compra rv" data-clic="nota-traductor" href="/guias/?comprar=guia-oferta"><b>En el capítulo 2</b> conviertes estas frases en tus 3 ofertas para una marca. Guía completa · USD 20 »</a></template>
+<template id="compra-nota2"><a class="nota-compra rv" data-clic="nota-negociar" href="/guias/?comprar=guia-oferta"><b>Para negociar necesitas ofertas concretas.</b> El capítulo 2 te enseña a armar las tuyas. Guía completa · USD 20 »</a></template>
+<template id="compra-barra">
+<div class="barra-compra" id="barra-compra" aria-hidden="true">
+  <span><b>Guía completa</b> · 4 capítulos · USD 20</span>
+  <a class="btn rojo" data-clic="barra" href="/guias/?comprar=guia-oferta" tabindex="-1">Comprar <span class="chev">»</span></a>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('barra-compra'); if(!b) return;
+  document.body.classList.add('con-barra');
+  var tapan=[document.getElementById('guia-completa'),document.getElementById('completa')].filter(Boolean), vis=new Set();
+  function upd(){ var on = scrollY > innerHeight*0.9 && vis.size===0; b.classList.toggle('on',on); b.setAttribute('aria-hidden',on?'false':'true'); b.querySelector('a').tabIndex = on?0:-1; document.body.classList.toggle('barra-on',on); }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?vis.add(e.target):vis.delete(e.target) }); upd(); }); tapan.forEach(function(t){io.observe(t)}); }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
 </template>
 
 <template id="muro-pago">
@@ -1303,7 +1336,7 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
         <li>Capítulos 2, 3 y 4 + cierre, con ejercicios interactivos</li>
         <li>Acceso permanente con tu enlace personal</li>
       </ul>
-      <button class="btn rojo" type="button" id="btn-desbloquear">Desbloquear capítulo 2 <span class="chev">»</span></button>
+      <button class="btn rojo" type="button" id="btn-desbloquear" data-clic="final">Desbloquear capítulo 2 <span class="chev">»</span></button>
       <a class="btn muro-transf" href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20quiero%20pagar%20por%20transferencia%20los%20cap%C3%ADtulos%202%20a%204%20de%20la%20gu%C3%ADa%20%22De%20deportista%20a%20oferta%20comercial%22%20(USD%2020).%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%3F" target="_blank" rel="noopener">Pagar por transferencia</a>
       <p class="muro-aviso" id="muro-aviso" aria-live="polite"></p>
       <p class="muro-nota">Tarjeta de crédito o débito con Payphone, o transferencia coordinada por WhatsApp. Si ya pagaste en otro dispositivo, abre el enlace personal que recibiste al pagar.</p>
@@ -1313,6 +1346,11 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.7}
 </section>
 </template>
 <script>
+// Cuenta los clics en los botones de compra (data-clic) para saber cuál funciona.
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-clic]'); if (!a) return;
+  try { navigator.sendBeacon('/api/clic', new Blob([JSON.stringify({ g: 'guia-oferta', o: a.getAttribute('data-clic') })], { type: 'application/json' })); } catch (x) {}
+}, true);
 (function(){
   var b = document.getElementById('btn-desbloquear');
   if (!b) return;

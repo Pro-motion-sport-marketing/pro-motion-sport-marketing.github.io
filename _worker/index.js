@@ -40,6 +40,8 @@ export default {
       if (url.pathname === '/api/pago/crear' && req.method === 'POST') return await crear(req, env, url);
       if (url.pathname === '/api/pago/confirmar' && req.method === 'POST') return await confirmar(req, env);
       if (url.pathname === '/api/admin/acceso' && req.method === 'POST') return await accesoManual(req, env);
+      if (url.pathname === '/api/clic' && req.method === 'POST') return await clic(req, env);
+      if (url.pathname === '/api/admin/clics' && req.method === 'POST') return await clicsLista(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
       if (RUTA_AVISO.test(url.pathname) && req.method === 'POST') return await avisoPayphone(req, env);
@@ -420,9 +422,31 @@ function vistaPrevia(html) {
   const fin = html.indexOf('<footer>');
   if (ini < 0 || fin < 0) return html;
   const muro = html.match(/<template id="muro-pago">([\s\S]*?)<\/template>/);
-  const resumen = html.match(/<template id="resumen-guia">([\s\S]*?)<\/template>/);
-  const conResumen = (t) => resumen ? t.replace('<!-- RESUMEN-GUIA: el Worker pone aquí el resumen de compra a quien no tiene acceso -->', resumen[1]) : t;
-  return conResumen(html.slice(0, ini)) + (muro ? muro[1] : '') + html.slice(fin);
+  // Rutas de compra (regla para toda guía pagada): cada <!--C:nombre-->…<!--/C--> se cambia por <template id="compra-nombre"> solo a quien no pagó.
+  const tpl = {};
+  for (const m of html.matchAll(/<template id="compra-([\w-]+)">([\s\S]*?)<\/template>/g)) tpl[m[1]] = m[2];
+  const compra = (t) => t.replace(/<!--C:([\w-]+)-->([\s\S]*?)<!--\/C-->/g, (x, n, def) => (n in tpl ? tpl[n] : def));
+  const barra = tpl.barra || '';
+  return compra(html.slice(0, ini)) + (muro ? muro[1] : '') + html.slice(fin).replace('</body>', barra + '</body>');
+}
+
+// ---------- Conteo de clics en botones de compra de las guías ----------
+async function clic(req, env) {
+  if (!env.DB) return new Response(null, { status: 204 });
+  let b; try { b = await req.json(); } catch { return new Response(null, { status: 204 }); }
+  const g = String(b.g || '').replace(/[^\w-]/g, '').slice(0, 30), o = String(b.o || '').replace(/[^\w-]/g, '').slice(0, 30);
+  if (!g || !o) return new Response(null, { status: 204 });
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS clics (fecha TEXT NOT NULL, guia TEXT, origen TEXT)').run();
+  await env.DB.prepare('INSERT INTO clics (fecha, guia, origen) VALUES (?,?,?)').bind(new Date().toISOString(), g, o).run();
+  return new Response(null, { status: 204 });
+}
+async function clicsLista(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS clics (fecha TEXT NOT NULL, guia TEXT, origen TEXT)').run();
+  const r = await env.DB.prepare('SELECT guia, origen, COUNT(*) AS n, MAX(fecha) AS ultimo FROM clics GROUP BY guia, origen ORDER BY n DESC').all();
+  return json({ clics: r.results || [] });
 }
 
 // ---------- Acceso manual (pagos por transferencia) ----------
