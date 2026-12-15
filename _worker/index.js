@@ -981,7 +981,7 @@ const CAMINOS = [
 // Correo al comprador cuando el pago queda aprobado (una sola vez, desde avisoFactura).
 async function correoCompra(env, txid, f, d, items, ext) {
   if (!env.EMAIL || !correoOk(normCorreo(d.correo))) return;
-  const R = '#E61E32', N = '#121212', C = '#FFEEDE', G = '#6f665c', F = "'Helvetica Neue',Arial,Helvetica,sans-serif";
+  const R = '#E61E32', N = '#121212', C = '#FFEEDE', G = '#6f665c', F = "'Clash Display','Helvetica Neue',Arial,Helvetica,sans-serif";
   const nombre = String(d.nombre || '').trim().split(' ')[0];
   const ids = items.map((i) => i.id);
   const conGuia = ids.includes(PRODUCTO_GUIA) && txid.startsWith('PMG-');
@@ -989,27 +989,50 @@ async function correoCompra(env, txid, f, d, items, ext) {
   const otros = items.filter((i) => i.id !== PRODUCTO_GUIA);
   const caminos = conGuia ? CAMINOS.filter((c) => !ids.includes(c.id)) : [];
   const total = 'USD ' + ((f.total || 0) / 100).toFixed(2);
-  const btn = (href, t, bg, col) => `<a href="${href}" style="display:inline-block;background:${bg};color:${col};text-decoration:none;font-weight:700;padding:13px 20px;margin:0 8px 8px 0">${t}</a>`;
   const waCaso = waUrl(`Hola Daniel, soy ${d.nombre || ''}. ${conGuia ? 'Compré la guía De deportista a oferta comercial' : 'Hice una compra en la web'} y quiero conversar sobre mi caso.`);
   const waDuda = waUrl(`Hola, tengo una duda con mi compra en promotionec.com (pedido ${txid}).`);
   const bajaUrl = d.novedades ? await enlaceBaja(env, d.correo) : '';
-  const lista = items.map((i) => `${i.q > 1 ? i.q + ' × ' : ''}${esc(i.n)}`).join('<br>');
 
-  let h = `<p style="margin:0 0 12px;font-size:23px;font-weight:800;line-height:1.2">${conGuia ? `Hola${nombre ? ' ' + esc(nombre) : ''}, tu guía está lista.` : `Hola${nombre ? ' ' + esc(nombre) : ''}, recibimos tu compra.`}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:${C};width:100%"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6">${lista}<br><b>Total pagado:</b> ${total}</td></tr></table>`;
-  if (conGuia) h += `<p style="margin:0 0 14px">${btn(urlGuia, 'Abrir mi guía »', R, '#fff')}</p>
-<p style="margin:0 0 18px;font-size:14px;color:${G}">Tu acceso es personal y funciona hasta en 3 dispositivos (celular, computadora o tablet). Si cambias de celular, entra a <a href="${WEB}/mis-compras/" style="color:${G}">promotionec.com/mis-compras</a> con este correo.</p>`;
-  if (otros.length) h += `<p style="margin:0 0 18px"><b>Qué sigue${conGuia ? ' con ' + otros.map((i) => esc(i.n)).join(', ') : ''}:</b> te escribimos por WhatsApp para coordinar. Si quieres adelantarte, escríbenos tú.</p>`;
+  // Línea gráfica del Manual 2026 (igual que el correo del Diagnosticador): portada con personaje, etiquetas de brocha, círculo rojo.
+  const A = WEB + '/assets/correo/', H = '#FFFAF5';
+  const TAGS = { recibo: [392, 'Tu compra'], camino: [514, 'Elige tu camino'], conversemos: [601, '¿Lo conversamos?'] };
+  const tag = (k) => `<img src="${A}tag-${k}.png" width="${Math.round(TAGS[k][0] / 2.3)}" alt="${TAGS[k][1]}" style="display:block;border:0;height:auto;margin:0 0 12px -8px;font:700 15px ${F};color:${R};text-transform:uppercase">`;
+  const fila = (cuerpo, pad) => `<tr><td style="padding:${pad || '26px 28px 0'}">${cuerpo}</td></tr>`;
+  const ARTE = { 'auditoria-promatch': 'compra-auditoria.png', 'consultoria-1a1': 'compra-consultoria.png', 'curso-audiovisual': 'compra-contenido.png' };
+  let h = `<tr><td style="background:${C};font-size:0;line-height:0"><img src="${A}${conGuia ? 'compra-portada-guia.jpg' : 'compra-portada.jpg'}" width="600" alt="${conGuia ? 'Tu guía está lista' : 'Gracias por tu compra'}" style="display:block;border:0;width:100%;height:auto;font:800 26px ${F};color:${N}"></td></tr>`;
+  h += fila(`<p style="margin:0;font-size:17px;line-height:1.5;color:${N}">Hola${nombre ? ' <b>' + esc(nombre) + '</b>' : ''}, ${conGuia ? 'gracias por confiar en nosotros. Ya puedes seguir con el capítulo 2: tu acceso está activo desde ahora.' : 'gracias por confiar en nosotros. Tu pago quedó confirmado.'}</p>`);
+  // Recibo: bloque negro con el total en rojo, como el puntaje del Diagnosticador.
+  h += fila(`${tag('recibo')}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${N}"><tr>
+<td width="128" valign="middle" align="center" style="background:${R};padding:18px 8px"><span style="font-size:12px;color:#ffffff;letter-spacing:1px">USD</span><br><span style="font-size:40px;font-weight:800;color:#ffffff;line-height:1.05">${((f.total || 0) / 100).toFixed((f.total || 0) % 100 ? 2 : 0)}</span><br><span style="font-size:11px;color:#ffffff;letter-spacing:1px">PAGADO</span></td>
+<td valign="middle" style="padding:16px 18px;font-size:15px;line-height:1.45;color:#ffffff">${items.map((i) => `<b>${i.q > 1 ? i.q + ' × ' : ''}${esc(i.n)}</b>`).join('<br>')}<br><span style="font-size:12px;color:${C};letter-spacing:.5px">Pedido ${esc(txid)}</span></td></tr></table>`);
+  if (conGuia) h += fila(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:${R};border:2px solid ${N}"><a href="${urlGuia}" style="display:block;padding:17px 20px;color:#ffffff;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:.5px;text-transform:uppercase">Abrir mi guía »</a></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border:2px dashed ${N}"><tr><td style="padding:12px 14px;font-size:14px;line-height:1.5;color:${N}"><b style="color:${R}">Tu acceso es personal.</b> Funciona hasta en 3 dispositivos (celular, computadora o tablet). Si cambias de celular, entra a <a href="${WEB}/mis-compras/" style="color:${N};font-weight:700">Mis compras</a> con este correo y la vuelves a abrir.</td></tr></table>`, '18px 28px 0');
+  if (otros.length) h += fila(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C}"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.5;color:${N}"><b>Qué sigue${conGuia ? ' con ' + otros.map((i) => esc(i.n)).join(', ') : ''}:</b> te escribimos por WhatsApp para coordinar. Si quieres adelantarte, escríbenos tú con el botón de abajo.</td></tr></table>`, '18px 28px 0');
   if (caminos.length) {
-    h += `<p style="margin:26px 0 8px;font-size:19px;font-weight:800">Esta guía es tu punto de partida.</p>
-<p style="margin:0 0 16px">Te ayuda a ordenar tu valor y a entender cómo piensa una marca. Pero una propuesta que de verdad cierre un auspicio necesita tu caso real: tus números, tu calendario y las marcas correctas. Si quieres llegar ahí, este es el siguiente paso según lo que necesites ahora:</p>`;
-    h += caminos.map((c) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px;width:100%;border-left:4px solid ${R};background:#fff"><tr><td style="padding:12px 14px;font-size:14.5px;line-height:1.5"><span style="color:${R};font-weight:700">“${c.si}”</span><br><b>${c.n}</b> · ${precioPara(c.id, ext)}<br>${c.d}<br><a href="${WEB}${c.url}" style="color:${R};font-weight:700">Ver y comprar »</a></td></tr></table>`).join('');
+    h += fila(`${tag('camino')}<p style="margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;color:${N}">Esta guía es tu punto de partida.</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:${N}">Te ayuda a ordenar tu valor y a entender cómo piensa una marca. Pero una propuesta que de verdad cierre un auspicio necesita tu caso real: tus números, tu calendario y las marcas correctas. Si quieres llegar ahí, este es el siguiente paso según lo que necesites ahora:</p>` +
+      caminos.map((c) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;background:#ffffff;border:2px solid ${N}"><tr>
+<td width="96" valign="bottom" style="background:${C};padding:10px 6px 0;font-size:0;line-height:0"><img src="${A}${ARTE[c.id]}" width="84" alt="" style="display:block;border:0;width:84px;height:auto"></td>
+<td valign="top" style="padding:14px 16px"><p style="margin:0 0 6px;font-size:11px;letter-spacing:1.5px;color:${R};text-transform:uppercase;font-weight:800;line-height:1.35">“${c.si}”</p>
+<p style="margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.25;color:${N}">${c.n}</p>
+<p style="margin:0 0 8px"><span style="display:inline-block;background:${N};color:#ffffff;font-size:12.5px;font-weight:700;padding:3px 8px">${precioPara(c.id, ext)}</span></p>
+<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#3d3730">${c.d}</p>
+<a href="${WEB}${c.url}" style="display:inline-block;background:${R};color:#ffffff;text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 14px;text-transform:uppercase;letter-spacing:.4px">Ver y comprar »</a></td></tr></table>`).join(''));
   }
-  h += `<p style="margin:24px 0 10px;font-weight:700">¿Prefieres conversarlo primero?</p>
-<p style="margin:0 0 18px">${btn(waCaso, 'Conversemos tu caso »', N, '#fff')}${btn(waDuda, 'Tengo una duda con mi compra', C, N)}</p>
-<p style="margin:18px 0 0;font-size:12.5px;line-height:1.5;color:${G}">Tu factura electrónica te llega en un correo aparte. Recibes este mensaje por tu compra en promotionec.com (pedido ${esc(txid)}). Tus compras: <a href="${WEB}/mis-compras/" style="color:${G}">promotionec.com/mis-compras</a> · <a href="${WEB}/privacidad/" style="color:${G}">Política de privacidad</a>.${bajaUrl ? ` Aceptaste recibir novedades de Pro Motion: <a href="${bajaUrl}" style="color:${G}">darme de baja</a>.` : ''}</p>`;
+  // Cierre oscuro: Espid y el jabalí cierran el trato + WhatsApp.
+  h += `<tr><td style="padding:30px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${N}">
+<tr><td style="font-size:0;line-height:0"><img src="${A}compra-trato.jpg" width="600" alt="El primer auspicio se cierra con confianza." style="display:block;border:0;width:100%;height:auto;font:800 20px ${F};color:#ffffff"></td></tr>
+<tr><td style="padding:8px 28px 28px">${tag('conversemos')}<p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:${C}">Si prefieres contarnos tu caso antes de decidir, escríbenos. Te respondemos nosotros, no un robot.</p>
+<a href="${waCaso}" style="display:inline-block;background:${R};color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;margin:0 8px 8px 0">Conversemos tu caso »</a><a href="${waDuda}" style="display:inline-block;background:${C};color:${N};text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;margin:0 0 8px">Tengo una duda con mi compra</a></td></tr></table></td></tr>`;
+  h += fila(`<p style="margin:0;font-size:12.5px;line-height:1.55;color:${G}">Tu factura electrónica te llega en un correo aparte. Recibes este mensaje por tu compra en promotionec.com. Tus compras: <a href="${WEB}/mis-compras/" style="color:${G}">promotionec.com/mis-compras</a> · <a href="${WEB}/privacidad/" style="color:${G}">Política de privacidad</a>.${bajaUrl ? ` Aceptaste recibir novedades de Pro Motion: <a href="${bajaUrl}" style="color:${G}">darme de baja</a>.` : ''}</p>`, '20px 28px 26px');
 
-  const marco = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe6d9;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFAF5"><tr><td style="background:${N};padding:22px 28px"><img src="${WEB}/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr><tr><td style="padding:26px 28px;font-size:15px;line-height:1.55;color:${N}">${h}</td></tr></table></td></tr></table></body></html>`;
+  const pre = conGuia ? 'Tu acceso a los capítulos 2, 3 y 4 ya está activo. Ábrela desde aquí.' : 'Tu pago quedó confirmado. Aquí tienes el resumen.';
+  const marco = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Pro Motion</title></head><body style="margin:0;background:#efe6d9;font-family:${F}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${pre}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe6d9"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:${H}">
+<tr><td style="background:${N};padding:22px 28px"><img src="${WEB}/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr>
+${h}</table></td></tr></table></body></html>`;
   const texto = (conGuia ? `Hola${nombre ? ' ' + nombre : ''}, tu guía está lista.\n\nAbrir mi guía: ${urlGuia}\nTu acceso es personal y funciona hasta en 3 dispositivos. Si cambias de celular, entra a ${WEB}/mis-compras/ con este correo.\n\n` : `Hola${nombre ? ' ' + nombre : ''}, recibimos tu compra.\n\n`) +
     `Compraste:\n${items.map((i) => '• ' + (i.q > 1 ? i.q + ' × ' : '') + i.n).join('\n')}\nTotal pagado: ${total}\n\n` +
     (otros.length ? 'Qué sigue: te escribimos por WhatsApp para coordinar.\n\n' : '') +
