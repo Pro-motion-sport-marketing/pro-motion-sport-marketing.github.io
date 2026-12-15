@@ -47,7 +47,7 @@
 .f2-estado{display:inline-block;margin-top:16px;background:var(--crema);color:var(--negro);font-weight:600;font-size:14px;padding:8px 12px 7px}
 
 /* ---------- Historia ---------- */
-.f2-hist .wrap{display:grid;grid-template-columns:1.05fr .7fr .95fr;gap:48px;align-items:start}
+.f2-hist .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}
 .f2-hist h2{font-size:clamp(34px,3.5vw,52px);margin-top:16px}
 .f2-hist .lead{margin-top:18px;font-size:clamp(18px,1.5vw,21px)}
 .f2-clip{position:relative;margin:0;transform:rotate(-2deg)}
@@ -175,3 +175,35 @@
 .f2-fig[data-lugar=centro]{justify-self:center}
 .f2-fig.oculta{visibility:hidden}
 @media (max-width:820px){.f2 .f2-txt>.tag{font-size:15px;padding:9px 18px 8px}.f2 .f2-txt h1.epic{margin-top:18px}.f2-frase{margin-top:24px}}
+/* ---------- Galería deslizable (fotos reales, fondo difuminado) ---------- */
+.f2-galx{position:relative;overflow:hidden;background:var(--negro);color:var(--crema);padding:80px 0 64px}
+.f2-galx .gx-bg{position:absolute;inset:-90px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.15);opacity:.55;transition:background-image .7s ease}
+.f2-galx .gx-tx{position:absolute;inset:0;background:url(../marca26/tx-negro.webp) center/cover;mix-blend-mode:multiply;opacity:.9}
+.f2-galx .wrap{position:relative;z-index:1}
+.gx-cab{display:flex;justify-content:space-between;align-items:center}
+.gx-n{font-family:var(--epic);font-size:22px;letter-spacing:.04em}
+.gx-pista{position:relative;z-index:1;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));cursor:grab;user-select:none}
+.gx-pista::-webkit-scrollbar{display:none}
+.gx-pista.arrastra{scroll-snap-type:none;cursor:grabbing}
+.gx-it{flex:none;margin:0;height:min(64vh,580px);aspect-ratio:4/5;scroll-snap-align:center;background:#fff;padding:10px;box-shadow:0 26px 50px rgba(0,0,0,.5);transform:rotate(var(--r)) scale(.9);opacity:.5;transition:transform .5s var(--golpe),opacity .5s}
+.gx-it.on{transform:rotate(0) scale(1);opacity:1}
+.gx-it img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gx-ctrl{display:flex;align-items:center;gap:18px;justify-content:center}
+.gx-barra{flex:0 1 320px;height:3px;background:rgba(255,231,201,.2)}
+.gx-barra i{display:block;height:100%;width:0;background:var(--rojo);transition:width .4s}
+.f2-nota{padding:34px 0}
+@media (max-width:820px){
+  .f2-hist .wrap{grid-template-columns:1fr;gap:40px}
+  .f2-galx{padding:56px 0 44px}
+  .gx-pista{gap:14px;padding:26px 11vw}
+  .gx-it{height:auto;width:78vw;padding:7px}
+}
+.gx-fl{width:54px;height:54px;border-radius:50%;border:2px solid var(--crema);background:transparent;color:var(--crema);font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0 0 4px;transition:background .2s,color .2s}
+.gx-fl:hover{background:var(--rojo);border-color:var(--rojo)}
+.f2-galx .gx-bg{opacity:.75}
+@media (max-width:820px){.gx-fl{width:44px;height:44px;font-size:24px}}
+/* Carrusel: la caja siempre contiene la tarjeta (sin invadir título ni filtros) */
+.f2 .ficha-reels .vc-pilares{margin-bottom:26px}
+.f2 .ficha-reels .vc{height:calc(clamp(230px,24vw,320px) * 16 / 9 + 70px)}
+@media (max-width:700px){.f2 .vc-item{--w:min(66vw,300px)}.f2 .ficha-reels .vc{height:calc(min(66vw,300px) * 16 / 9 + 40px)}}
+.f2-galx .gx-cab{margin-bottom:8px}
