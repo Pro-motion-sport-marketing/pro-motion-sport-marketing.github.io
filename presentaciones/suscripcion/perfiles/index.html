@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Perfiles comerciales por plan · Comité Pro Motion</title>
+<link rel="stylesheet" href="../assets/deck.css?v=5">
+<style>
+.gancho h1{font-size:clamp(36px,5.6vw,80px);max-width:none;margin-top:22px}
+.gancho .dos{margin-top:10px}
+.gancho .vi .arte{max-height:44vh}
+@media (min-width:900px){.gancho .dos{grid-template-columns:1.25fr .75fr}}
+.gancho h1 em{font-style:normal;color:var(--rojo)}
+.chat{max-width:440px;margin:0 auto;display:grid;gap:12px}
+.chat p{font-size:16px;line-height:1.35;padding:12px 16px;max-width:85%}
+.chat .yo{justify-self:end;background:var(--negro);color:var(--crema);clip-path:polygon(0 4%,100% 0,98% 100%,2% 96%)}
+.chat .ia{justify-self:start;background:var(--hueso);border-left:5px solid var(--rojo)}
+.chat .ia small{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--rojo);letter-spacing:.04em;text-transform:uppercase}
+.escalera{list-style:none;display:grid;gap:14px;margin-top:40px;align-items:end}
+@media (min-width:900px){.escalera{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.escalera li{background:var(--hueso);color:var(--negro);padding:18px 16px 18px;position:relative;border-top:6px solid var(--rojo)}
+@media (min-width:900px){.escalera li:nth-child(1){min-height:200px}.escalera li:nth-child(2){min-height:240px}.escalera li:nth-child(3){min-height:290px}.escalera li:nth-child(4){min-height:340px}.escalera li:nth-child(5){min-height:390px;background:var(--rojo);color:var(--hueso);border-top-color:var(--crema)}}
+.escalera small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.escalera li:nth-child(5) small{color:var(--crema)}
+.escalera b{display:block;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:21px;line-height:1;margin-top:8px}
+.escalera .verbo{display:block;font-family:var(--epic);font-size:15px;margin-top:12px;text-transform:uppercase}
+.escalera p{font-size:15px;line-height:1.35;margin-top:8px}
+.escalera .pr{display:block;margin-top:12px;font-weight:700;font-size:15px}
+.tabla{overflow-x:auto;margin-top:34px;-webkit-overflow-scrolling:touch}
+.tabla table{width:100%;min-width:760px;border-collapse:collapse;font-size:14.5px;line-height:1.3;background:var(--hueso);color:var(--negro)}
+.tabla th,.tabla td{padding:7px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(28,28,28,.14)}
+.tabla thead th{background:var(--negro);color:var(--crema);font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+.tabla thead th.r{background:var(--rojo);color:var(--hueso)}
+.tabla tbody th{font-weight:600;width:24%}
+.tabla td.si{font-weight:700;color:var(--rojo)}
+.tabla td.no{color:#9a918b}
+.tres{display:grid;gap:34px 22px;margin-top:40px}
+@media (min-width:900px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tres .caja{color:var(--negro)}
+.tres .caja.gana{background:var(--negro);color:var(--crema)}
+.tres .caja.gana::before{border-image-source:url(../assets/kit/marco.webp)}
+.tres .caja h3{font-size:22px;margin-top:4px}
+.tres .caja p{font-size:16px}
+.tres .caja .mas,.tres .caja .menos{display:block;margin-top:10px;font-size:15.5px;line-height:1.35}
+.tres .caja .mas::first-letter{color:var(--rojo);font-weight:700}
+.tres .caja .menos::first-letter{font-weight:700}
+.cupo{display:grid;gap:22px;margin-top:34px}
+@media (min-width:900px){.cupo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cupo div{border-top:4px solid var(--crema);padding-top:16px}
+.cupo .n{font-family:var(--epic);font-size:clamp(46px,6vw,76px);line-height:.9;color:var(--crema)}
+.cupo .n span{color:var(--rojo)}
+.cupo b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:19px;margin-top:10px;color:var(--crema)}
+.cupo p{font-size:16px;margin-top:6px;color:rgba(255,231,201,.86)}
+.cuenta-no{margin-top:28px;display:grid;gap:12px}
+@media (min-width:800px){.cuenta-no{grid-template-columns:1fr 1fr}}
+.cuenta-no div{background:rgba(255,231,201,.08);padding:16px 18px}
+.cuenta-no b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:16px;color:var(--rojo);margin-bottom:6px}
+.cuenta-no p{font-size:15.5px;color:rgba(255,231,201,.9)}
+.salto{display:grid;gap:30px;margin-top:38px}
+@media (min-width:900px){.salto{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.salto article{background:var(--hueso);padding:22px 20px 20px;position:relative}
+.salto h3{font-size:20px;line-height:1}
+.salto h3 span{color:var(--rojo)}
+.salto .dice{display:block;margin-top:12px;font-weight:600;font-size:16px;font-style:italic}
+.salto ul{list-style:none;display:grid;gap:9px;margin-top:14px}
+.salto li{position:relative;padding-left:20px;font-size:15px;line-height:1.35}
+.salto li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--rojo)}
+.salto .gatillo{margin-top:14px;padding-top:12px;border-top:2px dashed rgba(28,28,28,.25);font-size:14.5px}
+.salto .gatillo b{color:var(--rojo)}
+.metricas{display:grid;gap:16px;margin-top:34px}
+@media (min-width:800px){.metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metricas div{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;border-left:4px solid var(--rojo);padding:4px 0 4px 16px}
+.metricas .v{grid-row:1/3;font-family:var(--epic);font-size:30px;line-height:1;color:var(--rojo);min-width:92px}
+.metricas b{font-weight:600;font-size:16.5px}
+.metricas p{font-size:15px;line-height:1.35;opacity:.85}
+.norte{margin-top:26px;display:inline-block;background:var(--negro);color:var(--crema);padding:16px 22px;font-size:18px;max-width:760px}
+.norte b{font-family:var(--epic);text-transform:uppercase;color:var(--rojo);display:block;font-size:14px;letter-spacing:.06em;margin-bottom:4px}
+.decis{list-style:none;counter-reset:d;display:grid;gap:14px;margin-top:30px;max-width:860px}
+.decis li{counter-increment:d;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.4}
+.decis li::before{content:counter(d);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--crema);color:var(--rojo);font-family:var(--epic);font-size:19px;padding-top:2px}
+.decis b{font-weight:700}
+.vi .arte{max-height:56vh;width:auto}
+@media (max-width:600px){.gancho h1{font-size:31px}h2.grande{font-size:30px}}
+</style></head>
+<body>
+<header class="barra"><img src="../assets/kit/logo-negro.svg" alt="Pro Motion Sport Marketing"><span class="cuenta"><b id="n">01</b> / 13</span></header>
+<main id="deck">
+
+<!-- 01 Gancho -->
+<section class="lam crema portada gancho"><div class="in">
+<span class="tag">Comité · Perfiles comerciales 2027</span>
+<h1>Regalamos la vitrina.<br><em>Cobramos cuando llega la marca.</em></h1>
+<div class="dos"><div class="tx"><p class="lead">Una propuesta para ordenar los perfiles comerciales por plan, desde un perfil gratis hecho con inteligencia artificial hasta la alianza ejecutada por Pro Motion.</p>
+</div><div class="vi"><img class="arte" src="../assets/img/boar_magnify.webp" alt="Un ejecutivo jabalí revisa algo de cerca con una lupa" loading="lazy"></div></div></div></section>
+
+<!-- 02 Problema -->
+<section class="lam papel"><div class="in"><div class="dos inv"><div class="tx">
+<div class="k">Lo que cambió</div>
+<h2>Un perfil bonito ya no vale nada</h2>
+<p class="lead">Con Canva o con inteligencia artificial, cualquier deportista arma un perfil bonito en una tarde. Si cobramos por eso, competimos contra herramientas gratis. Y si todos los perfiles se ven igual, la marca no elige: pasa al siguiente.</p>
+<ul class="chips"><li>Hoy pagan antes de ver valor</li><li>Lo general se copia</li><li>La marca no distingue</li></ul>
+</div><div class="vi"><img class="arte" src="../assets/img/boar_confused.webp" alt="Un ejecutivo jabalí duda con una moneda en la mano" loading="lazy"></div></div></div></section>
+
+<!-- 03 Tesis -->
+<section class="lam negro"><div class="in">
+<div class="k">La tesis</div>
+<h2 class="grande" style="max-width:none">Lo general se regala.<br>Se cobra lo que hace decir sí.</h2>
+<ol class="tj cuatro">
+<li><b>Que te crea</b><p>Datos verificados y actualizados, y el sello ProMatch con evidencia de lo que sabe hacer.</p></li>
+<li><b>Que se entere</b><p>Calendario con recordatorios y aviso de qué marca vio el perfil.</p></li>
+<li><b>Que reciba una propuesta</b><p>Una idea pensada para esa marca, el mismo día que pregunta.</p></li>
+<li><b>Que se quede</b><p>Ejecución, cobertura e informes de resultados para renovar.</p></li>
+</ol></div></section>
+
+<!-- 04 Escalera -->
+<section class="lam crema"><div class="in">
+<div class="k">La escalera</div>
+<h2>Cinco peldaños, una pregunta por peldaño</h2>
+<p class="lead">Cada plan responde la siguiente pregunta que se hace la marca. El deportista sube cuando la marca se la hace.</p>
+<ol class="escalera">
+<li><small>Gratis</small><b>Perfil gratis</b><span class="verbo">Me veo bien</span><p>Su vitrina armada con IA, pidiendo cambios como a un diseñador.</p><span class="pr">USD 0</span></li>
+<li><small>Comunidad</small><b>Perfil + formación</b><span class="verbo">Aprendo a mostrarme</span><p>Cursos, clase semanal y más cambios al mes.</p><span class="pr">USD 14/mes · 139/año</span></li>
+<li><small>Perfil</small><b>Perfil verificado</b><span class="verbo">Me creen</span><p>Audiencia real, datos al día, ProMatch, perfil privado y calendario.</p><span class="pr">USD 45/mes · 449/año</span></li>
+<li><small>A medida</small><b>Perfil por marca</b><span class="verbo">Me dicen que sí</span><p>Una versión y una propuesta para cada marca interesada.</p><span class="pr">USD 89/mes · 899/año</span></li>
+<li><small>Agencia</small><b>Alianza en marcha</b><span class="verbo">Se quedan</span><p>Pro Motion produce, cubre, mide y renueva.</p><span class="pr">Cotizado por proyecto</span></li>
+</ol></div></section>
+
+<!-- 05 Perfil gratis -->
+<section class="lam papel"><div class="in"><div class="dos"><div class="tx">
+<div class="k">El perfil gratis</div>
+<h2>Lo arma conversando</h2>
+<p class="lead">El deportista conecta su Instagram, la IA arma un primer perfil en minutos y él lo ajusta pidiendo cambios en palabras normales.</p>
+<div class="par inf"><div><span class="tag">Incluye</span><p>Página pública propia, plantilla general, 6 fotos, 2 videos, historia, logros, marcas en texto, botón de contacto y cuántas marcas lo visitaron.</p></div>
+<div><span class="tag">No incluye</span><p>Audiencia verificada, actualización automática, casos con video, escenarios, calendario, perfil privado, sello ProMatch ni saber qué marca lo vio.</p></div></div>
+</div><div class="vi"><div class="chat">
+<p class="yo">Cámbiame la foto de portada por la del podio en Montúfar.</p>
+<p class="ia">Listo, ya está publicada.<small>Te quedan 9 cambios este mes</small></p>
+<p class="yo">Pon el video donde cuento mi historia, arriba de mis logros.</p>
+<p class="ia">Hecho. ¿Quieres que acorte el texto de tu historia para que se lea en 20 segundos?<small>Te quedan 8 cambios este mes</small></p>
+</div></div></div></div></section>
+
+<!-- 06 Cómo limitar -->
+<section class="lam crema"><div class="in">
+<div class="k">¿Cómo limitamos lo gratis?</div>
+<h2>Tres modelos posibles</h2>
+<div class="tres">
+<div class="caja"><span class="tag">Opción A</span><h3>Créditos</h3><p>Cada acción gasta créditos según lo que cuesta: un texto 1, una foto 3, un video 10.</p><span class="mas">+ Refleja el costo real de la IA.</span><span class="menos">− Hay que explicar una tabla de precios. Parece una moneda de juego y genera ansiedad.</span></div>
+<div class="caja"><span class="tag">Opción B</span><h3>Cantidad de cambios</h3><p>Un número de pedidos al mes: «te quedan 8 cambios».</p><span class="mas">+ Se entiende en un segundo y se mide fácil.</span><span class="menos">− Cambiar una coma y editar un video cuestan lo mismo.</span></div>
+<div class="caja gana"><span class="tag">Recomendada</span><h3>Funciones + cambios</h3><p>Lo que cada plan puede tener define el valor. Un cupo simple de cambios controla el uso. Las acciones caras solo existen en los planes pagados.</p><span class="mas">+ Simple para el deportista, controlado para nosotros.</span><span class="menos">− Hay que registrar el costo real de cada cambio por dentro.</span></div>
+</div></div></section>
+
+<!-- 07 Cupo -->
+<section class="lam negro"><div class="in">
+<div class="k">El cupo de lo gratis</div>
+<h2>Generoso para armarlo, corto para mantenerlo</h2>
+<p class="lead">Armar un perfil pide muchos cambios la primera semana. Después, casi ninguno. Ahí está el límite.</p>
+<div class="cupo">
+<div><span class="n">30</span><b>Cambios de arranque</b><p>Para los primeros 7 días, mientras arma su perfil.</p></div>
+<div><span class="n">10<span>/mes</span></span><b>Cambios de mantenimiento</b><p>Se renuevan cada mes y no se acumulan. Máximo 5 por día.</p></div>
+<div><span class="n">40<span>/mes</span></span><b>En Comunidad</b><p>En Perfil y A medida, uso libre con un tope de uso justo.</p></div>
+</div>
+<div class="cuenta-no">
+<div><b>Cuenta como cambio</b><p>Todo pedido que modifica lo publicado: cambiar una foto, poner un video, reescribir un texto, reordenar secciones.</p></div>
+<div><b>No cuenta</b><p>Preguntas, vistas previas, deshacer y los cambios que hace Pro Motion. Generar imágenes nuevas o editar videos no existe en gratis.</p></div>
+</div></div></section>
+
+<!-- 08 Gratis → Perfil -->
+<section class="lam crema"><div class="in">
+<div class="k">¿Cuándo sube de nivel?</div>
+<h2>Cada salto lo dispara una señal que podemos medir</h2>
+<div class="salto">
+<article><h3>Gratis <span>→</span> Perfil</h3><span class="dice">«Una marca me vio y quiero saber cuál.»</span>
+<ul><li>Una marca verificada visitó su perfil.</li><li>Sus cifras tienen más de 60 días y el perfil lo muestra.</li><li>Gastó todos sus cambios dos meses seguidos.</li><li>Quiere mostrar su audiencia real o su calendario.</li></ul>
+<p class="gatillo"><b>Mensaje:</b> «3 marcas vieron tu perfil este mes. Activa Perfil para saber cuáles y mostrarles tus datos verificados.»</p></article>
+<article><h3>Perfil <span>→</span> A medida</h3><span class="dice">«Una marca me pidió más y no sé qué mandarle.»</span>
+<ul><li>Una marca pidió su perfil privado o pulsó «Me interesa».</li><li>Recibió 2 o más solicitudes en 60 días.</li><li>Ya tiene un auspiciante y necesita informes por marca.</li></ul>
+<p class="gatillo"><b>Mensaje:</b> «Una marca de equipamiento pidió tu perfil completo. Con A medida le llega hoy una propuesta pensada para ella.»</p></article>
+<article><h3>A medida <span>→</span> Agencia</h3><span class="dice">«La marca dijo que sí. ¿Y ahora quién lo hace?»</span>
+<ul><li>Una propuesta fue aceptada.</li><li>La alianza pide producción, cobertura o activación.</li><li>La marca quiere medir el retorno.</li></ul>
+<p class="gatillo"><b>Mensaje:</b> «Desarrollar junto a Pro Motion»: el botón que ya aparece en cada idea de activación.</p></article>
+</div></div></section>
+
+<!-- 09 Por qué pagaría -->
+<section class="lam papel"><div class="in"><div class="dos inv"><div class="tx">
+<div class="k">Desde los ojos del deportista</div>
+<h2>Por qué no se queda en lo gratis</h2>
+<p class="lead">No le vendemos más funciones. Le vendemos la respuesta a lo que le acaba de pasar.</p>
+<ol class="pasos">
+<li><span>1</span><b>Gratis</b><p>«Ya tengo algo decente que mandar, y no me costó nada.»</p></li>
+<li><span>2</span><b>Perfil</b><p>«Una marca me vio. Ahora quiero que me crea: mis números reales, al día y con el sello de alguien que los revisó.»</p></li>
+<li><span>3</span><b>A medida</b><p>«Ya me escriben. No quiero perder a la marca por responder tarde o con algo genérico.»</p></li>
+<li><span>4</span><b>Agencia</b><p>«Me dijeron que sí. Necesito cumplir bien para que renueven.»</p></li>
+</ol>
+</div><div class="vi"><img class="arte" src="../assets/img/pv_puerta.webp" alt="Un deportista perezoso abre con una llave una puerta roja para un ejecutivo jabalí" loading="lazy"></div></div></div></section>
+
+<!-- 10 Matriz -->
+<section class="lam crema"><div class="in">
+<div class="k">Qué incluye cada plan</div>
+<h2>La matriz</h2>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Gratis</th><th>Comunidad</th><th class="r">Perfil</th><th>A medida</th><th>Agencia</th></tr></thead>
+<tbody>
+<tr><th>Precio</th><td>USD 0</td><td>14/mes · 139/año</td><td>45/mes · 449/año</td><td>89/mes · 899/año</td><td>Cotizado</td></tr>
+<tr><th>Cambios con IA</th><td>30 al inicio + 10/mes</td><td>40/mes</td><td class="si">Uso justo</td><td class="si">Uso justo</td><td>Lo hace Pro Motion</td></tr>
+<tr><th>Fotos y videos</th><td>6 fotos · 2 videos</td><td>12 fotos · 4 videos</td><td class="si">Sin tope práctico</td><td class="si">Sin tope práctico</td><td>Producción propia</td></tr>
+<tr><th>Cifras</th><td>Declaradas, marcadas así</td><td>Declaradas</td><td class="si">Verificadas, se actualizan cada mes</td><td class="si">Verificadas</td><td class="si">Verificadas + informes</td></tr>
+<tr><th>Audiencia (edad, género, países)</th><td class="no">No</td><td class="no">No</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+<tr><th>Escenarios y casos con video</th><td class="no">No</td><td class="no">No</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+<tr><th>Sello ProMatch</th><td class="no">No</td><td class="no">No</td><td class="si">En el plan anual</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+<tr><th>Calendario con recordatorios</th><td class="no">No</td><td class="no">No</td><td class="si">Sí</td><td class="si">Sí, por marca</td><td class="si">Sí</td></tr>
+<tr><th>Visitas de marcas</th><td>Cuántas</td><td>Cuántas</td><td class="si">Cuáles</td><td class="si">Cuáles + qué pidieron</td><td class="si">Tablero de la alianza</td></tr>
+<tr><th>Perfil privado</th><td class="no">No</td><td class="no">No</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+<tr><th>Propuesta por marca</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td><td class="si">Sí, ejecutada</td></tr>
+<tr><th>Diseño</th><td>Plantilla · «Hecho con Pro Motion»</td><td>Plantilla</td><td>Plantilla completa</td><td class="si">Personalizado</td><td class="si">Personalizado</td></tr>
+<tr><th>Formación y comunidad</th><td class="no">No</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+<tr><th>Reuniones</th><td class="no">No</td><td class="no">No</td><td>1 al mes</td><td>2 al mes</td><td>Según proyecto</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- 11 Métricas -->
+<section class="lam papel"><div class="in">
+<div class="k">Cómo sabremos si funciona</div>
+<h2>Qué medimos desde el día uno</h2>
+<div class="norte"><b>Métrica principal</b>Solicitudes de marcas verificadas por mes. Si no crecen, lo gratis solo nos da trabajo.</div>
+<div class="metricas">
+<div><span class="v">60 %</span><b>Perfiles publicados en 24 horas</b><p>De los que se registran. Mide si el arranque con IA funciona.</p></div>
+<div><span class="v">p50·p90</span><b>Cambios usados por mes</b><p>Para recalibrar el cupo con datos y no a ojo.</p></div>
+<div><span class="v">3–5 %</span><b>Gratis → Perfil en 90 días</b><p>Hipótesis inicial a confirmar con el piloto.</p></div>
+<div><span class="v">10–15 %</span><b>Perfil → A medida</b><p>Entre quienes reciben al menos una solicitud.</p></div>
+<div><span class="v">USD</span><b>Costo de IA por perfil gratis</b><p>Cada cambio registra su costo real. Tope interno mensual por perfil.</p></div>
+<div><span class="v">días</span><b>Hasta la primera visita de una marca</b><p>Mientras más corto, antes llega el momento de subir.</p></div>
+</div></div></section>
+
+<!-- 12 Riesgos -->
+<section class="lam negro"><div class="in">
+<div class="k">Riesgos y reglas</div>
+<h2>Lo que cuidamos</h2>
+<ol class="tj seis">
+<li><b>Costo de la IA</b><p>Cupo de cambios, máximo diario y acciones caras solo en planes pagados.</p></li>
+<li><b>Perfiles falsos</b><p>Solo se publica con una cuenta de Instagram conectada del propio deportista.</p></li>
+<li><b>Cifras infladas</b><p>En gratis las cifras dicen «declarado». Solo Perfil muestra datos verificados.</p></li>
+<li><b>Buscador lleno de perfiles flojos</b><p>Un perfil gratis aparece ante marcas cuando está completo en un 80 %.</p></li>
+<li><b>Promesas</b><p>Ningún plan promete auspicios. Construimos capacidad comercial.</p></li>
+<li><b>Copia de la competencia</b><p>La plantilla se puede copiar. La verificación, las marcas y la ejecución, no.</p></li>
+</ol></div></section>
+
+<!-- 13 Decisiones -->
+<section class="lam rojo cierre"><div class="in">
+<div class="k">Para decidir hoy</div>
+<h2 class="grande">Lo que necesitamos aprobar</h2>
+<ol class="decis">
+<li><span><b>Lanzar el perfil gratis</b> con 30 cambios de arranque y 10 al mes.</span></li>
+<li><span><b>Mostrar en gratis cuántas marcas lo visitaron</b>, sin decir cuáles.</span></li>
+<li><span><b>Redefinir Comunidad</b> como el primer peldaño pagado: formación y 40 cambios.</span></li>
+<li><span><b>Fijar el tope interno de costo de IA</b> por perfil gratis al mes.</span></li>
+<li><span><b>Piloto con 30 deportistas</b> durante 60 días antes de abrirlo a todos.</span></li>
+</ol>
+</div></section>
+
+</main>
+<nav class="flechas"><button id="ant" aria-label="Lámina anterior">‹</button><button id="sig" aria-label="Lámina siguiente">›</button></nav>
+<script src="../assets/deck.js"></script>
+</body></html>
