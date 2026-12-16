@@ -1339,7 +1339,7 @@
       depImg.classList.remove('cambia'); void depImg.offsetWidth; depImg.classList.add('cambia');
       sim.setAttribute('data-pjest', e);
     }
-    var GESTOS = { espera: 'boar_crossed', bien: 'boar_magnify', duda: 'boar_confused', mal: 'boar_walk', vete: 'boar_walk', trato: 'handshake' };
+    var GESTOS = { espera: 'boar_crossed', bien: 'boar_magnify', duda: 'boar_confused', mal: 'boar_walk', vete: 'boar_walk', trato: 'trato' };
     var REACC = {
       bien: ['Mmm… eso sí me interesa. Sigue.', 'Ok, ahora estás hablando de mi negocio.', 'Interesante. Cuéntame más.', 'Eso no me lo había ofrecido nadie esta semana.'],
       duda: ['Mmm… no me convence del todo.', 'Eso ya lo escuché esta semana.', 'Ajá… ¿y eso a mí en qué me ayuda?', 'Puede ser… pero no me dijiste nada nuevo.'],

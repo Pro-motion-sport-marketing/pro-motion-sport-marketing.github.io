@@ -844,7 +844,7 @@ h2.epic,h3.epic,.traductor .epic{text-wrap:balance}
       <div class="lado negociar">
         <div class="epic">Negociar</div>
         <div class="dice">“Te ofrezco una solución para tu negocio.”</div>
-        <img src="../../assets/img/handshake.webp?v=3" alt="Espid cerrando un trato con el ejecutivo de la marca" width="748" height="823">
+        <img src="../../assets/img/trato.webp?v=1" alt="Espid cerrando un trato con el ejecutivo de la marca" width="900" height="1056">
       </div>
       <div class="manija"><span>‹›</span></div>
       <input type="range" min="0" max="100" value="50" id="comp-r" aria-label="Comparar pedir y negociar">
@@ -1240,7 +1240,7 @@ h2.epic,h3.epic,.traductor .epic{text-wrap:balance}
 
     <div class="confianza">
       <div class="frase rv">El primer auspicio rara vez se cierra con <s>dinero</s>.<br><span class="h-rojo">Se cierra con confianza.</span></div>
-      <img class="rv d1" src="../../assets/img/handshake.webp?v=3" alt="Espid cierra un trato con el ejecutivo de la marca" width="748" height="823">
+      <img class="rv d1" src="../../assets/img/trato.webp?v=1" alt="Espid cierra un trato con el ejecutivo de la marca" width="900" height="1056">
     </div>
   </div>
 </section>
@@ -1582,7 +1582,7 @@ document.addEventListener('click', function(e){
     inc.forEach(function(x){ if (x.checked) { if (x.dataset.peso) resp++; else alt++; } });
     var pct = Math.min(100, 8 + alt * 8 + resp * 20);
     ci.style.width = pct + '%'; ci.style.background = pct >= 80 ? '#E52322' : '#1C1C1C';
-    var img = '../../assets/img/' + (pct >= 80 ? 'handshake' : pct >= 40 ? 'boar_magnify' : 'boar_confused') + '.webp?v=3';
+    var img = '../../assets/img/' + (pct >= 80 ? 'trato' : pct >= 40 ? 'boar_magnify' : 'boar_confused') + '.webp?v=3';
     if (cimg.getAttribute('src') !== img) cimg.setAttribute('src', img);
     ct.textContent = resp === 3 ? 'La marca siente que alguien se hace responsable. El incentivo pasa de carga a argumento de seguridad.' :
       alt && !resp ? 'Explicaste las alternativas, pero nadie se hace cargo. La marca todavía duda.' :
@@ -1637,7 +1637,7 @@ document.addEventListener('click', function(e){
     pel.forEach(function(x, j){ x.classList.toggle('ok', j <= i); });
     et.textContent = ESC[i];
     ei.style.transform = innerWidth < 760 ? 'none' : 'translateY(' + (-i * 5) + '%)';
-    if (i === 4) ei.src = '../../assets/img/handshake.webp?v=3'; else if (ei.src.indexOf('espid_climb') < 0) ei.src = '../../assets/img/espid_climb.webp?v=3';
+    if (i === 4) ei.src = '../../assets/img/trato.webp?v=1'; else if (ei.src.indexOf('espid_climb') < 0) ei.src = '../../assets/img/espid_climb.webp?v=3';
     ei.style.transform = i === 4 ? 'none' : ei.style.transform;
   }); });
 
