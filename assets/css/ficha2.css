@@ -362,3 +362,10 @@
 .f2-vals:has(.vid) .f2-val .vf{aspect-ratio:4/5}
 .f2-val .vf img{object-position:50% 25%}
 @media (min-width:560px) and (max-width:900px){.f2-vals .f2-val .vf,.f2-vals:has(.vid) .f2-val .vf{aspect-ratio:4/3!important}}
+/* v10 · colaboraciones disponibles */
+.f2-temp .f2-colab li{flex-direction:row}
+.f2-colab li span{display:block}
+.f2-colab strong{display:block;font-family:var(--epic);text-transform:uppercase;font-size:15px;letter-spacing:.02em;margin-bottom:4px;color:var(--crema)}
+.f2-colab em{font-style:normal;font-weight:700;color:#fff}
+.f2-colab .q{display:table;margin-top:6px;color:var(--rojo-vivo);font-weight:700;font-size:13px;text-decoration:none}
+.f2-colab .q:hover{text-decoration:underline}
