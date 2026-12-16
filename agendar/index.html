@@ -115,6 +115,20 @@
 .ag-cierre{display:flex;align-items:center;gap:18px;margin-top:20px}
 .ag-cierre img{width:90px;height:auto}
 .ag-cierre p{margin:0;font-size:16px}
+.ag-tag-n{margin:0 0 18px .4em;font-size:clamp(17px,1.6vw,21px)}
+.ag-ad h2{margin-top:6px}
+/* cierre: dudas */
+.ag-dudas{background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema);padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+.ag-dudas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1040px}
+.ag-dv{position:relative;aspect-ratio:1/1.05;width:100%;max-width:380px;justify-self:center}
+.ag-dv::before{content:"";position:absolute;left:0;right:0;bottom:6%;aspect-ratio:1;border-radius:50%;background:var(--rojo)}
+.ag-dv img{position:absolute;left:38%;bottom:0;transform:translateX(-50%);height:100%;width:auto}
+.ag-dt h2{font-size:clamp(36px,5vw,64px);line-height:.95;margin:10px 0 0}
+.ag-dt h2 .box{white-space:nowrap}
+.ag-dt .lead{margin-top:20px;color:rgba(255,231,201,.9);max-width:520px}
+.ag-wa{margin-top:26px;font-size:17px;padding:16px 26px;display:inline-flex;align-items:center;gap:10px}
+.ag-wa svg{width:24px;height:24px}
+.ag-firma{margin:16px 0 0;font-size:14px;color:rgba(255,231,201,.7)}
 [hidden]{display:none!important}
 .ag>h1,.ag>div>h1{font-size:clamp(38px,6vw,68px);line-height:.95}
 .ag-resumen>a{color:#fff}
@@ -122,6 +136,7 @@
  .ag-hero .wrap{grid-template-columns:1fr}
  .ag-vis{max-width:340px;order:-1;margin-bottom:-10px}
  .ag-servs,.ag-ad-g{grid-template-columns:1fr}
+ .ag-dudas .wrap{grid-template-columns:1fr}.ag-dv{max-width:240px}.ag-dt{text-align:left}
  .ag-form{grid-template-columns:1fr}
 }
 @media (max-width:480px){
@@ -165,7 +180,7 @@
 
 <section class="ag-ad">
   <div class="wrap">
-    <div class="kicker">Lo que cambia</div>
+    <span class="ag-tag ag-tag-n">Lo que cambia</span>
     <h2 class="epic">De «te paso mis redes» a <em>un perfil que se entiende</em></h2>
     <div class="ag-ad-g">
       <figure><img src="../assets/img/pc_antes.webp" alt="El perezoso le entrega a la marca un montón de fotos, trofeos y capturas sueltas" width="1200" height="896" loading="lazy"><figcaption><b>Hoy</b>Fotos, métricas y logros sueltos. La marca no tiene tiempo de armar el rompecabezas.</figcaption></figure>
@@ -208,7 +223,19 @@
         <div class="ancho"><button class="btn rojo" type="submit" id="ag-pagar">Pagar y reservar »</button></div>
         <p class="ancho ag-aviso" id="ag-aviso" aria-live="polite"></p>
       </form>
-      <div class="ag-cierre"><img src="../assets/img/espid_point.webp" alt="" width="443" height="900" loading="lazy"><p>¿Dudas antes de reservar? <a href="#" data-wa="Hola Daniel, quiero mi perfil comercial 2027 y tengo una pregunta.">Escríbeme por WhatsApp</a>.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="ag-dudas">
+  <div class="wrap">
+    <div class="ag-dv"><img src="../assets/img/espid_point.webp" alt="Espid señala el botón para escribir por WhatsApp" width="443" height="900" loading="lazy"></div>
+    <div class="ag-dt">
+      <span class="ag-tag ag-tag-n">Antes de reservar</span>
+      <h2 class="epic">¿Tienes <span class="box">dudas?</span></h2>
+      <p class="lead">Escríbeme y te respondo yo mismo: cuál de los dos perfiles te conviene, qué conviene tener listo para la sesión o si necesitas una hora fuera del calendario.</p>
+      <a class="btn rojo ag-wa" href="#" data-wa="Hola Daniel, quiero mi perfil comercial 2027 y tengo una pregunta antes de reservar."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg> Escríbeme por WhatsApp</a>
+      <p class="ag-firma">Daniel Espinoza · Pro Motion Sport Marketing</p>
     </div>
   </div>
 </section>

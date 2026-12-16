@@ -115,6 +115,20 @@
 .ag-cierre{display:flex;align-items:center;gap:18px;margin-top:20px}
 .ag-cierre img{width:90px;height:auto}
 .ag-cierre p{margin:0;font-size:16px}
+.ag-tag-n{margin:0 0 18px .4em;font-size:clamp(17px,1.6vw,21px)}
+.ag-ad h2{margin-top:6px}
+/* cierre: dudas */
+.ag-dudas{background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema);padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+.ag-dudas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1040px}
+.ag-dv{position:relative;aspect-ratio:1/1.05;width:100%;max-width:380px;justify-self:center}
+.ag-dv::before{content:"";position:absolute;left:0;right:0;bottom:6%;aspect-ratio:1;border-radius:50%;background:var(--rojo)}
+.ag-dv img{position:absolute;left:38%;bottom:0;transform:translateX(-50%);height:100%;width:auto}
+.ag-dt h2{font-size:clamp(36px,5vw,64px);line-height:.95;margin:10px 0 0}
+.ag-dt h2 .box{white-space:nowrap}
+.ag-dt .lead{margin-top:20px;color:rgba(255,231,201,.9);max-width:520px}
+.ag-wa{margin-top:26px;font-size:17px;padding:16px 26px;display:inline-flex;align-items:center;gap:10px}
+.ag-wa svg{width:24px;height:24px}
+.ag-firma{margin:16px 0 0;font-size:14px;color:rgba(255,231,201,.7)}
 [hidden]{display:none!important}
 .ag>h1,.ag>div>h1{font-size:clamp(38px,6vw,68px);line-height:.95}
 .ag-resumen>a{color:#fff}
@@ -122,6 +136,7 @@
  .ag-hero .wrap{grid-template-columns:1fr}
  .ag-vis{max-width:340px;order:-1;margin-bottom:-10px}
  .ag-servs,.ag-ad-g{grid-template-columns:1fr}
+ .ag-dudas .wrap{grid-template-columns:1fr}.ag-dv{max-width:240px}.ag-dt{text-align:left}
  .ag-form{grid-template-columns:1fr}
 }
 @media (max-width:480px){
