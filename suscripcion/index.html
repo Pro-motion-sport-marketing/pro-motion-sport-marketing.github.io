@@ -86,7 +86,6 @@
           <div class="sus-frec" role="radiogroup" aria-label="Forma de pago">
             <label data-f="mensual"><input type="radio" name="frec" value="mensual" checked><small>Mensual</small><b></b><i></i></label>
             <label data-f="anual"><input type="radio" name="frec" value="anual"><small>Anual</small><b></b><i></i></label>
-            <label data-f="fundador" hidden><input type="radio" name="frec" value="fundador"><small>Anual · cupo de fundador</small><b></b><i></i></label>
           </div>
           <div class="sus-res" id="sus-res" aria-live="polite"></div>
 
@@ -128,7 +127,7 @@
   function quedan(k){ return fund[k] ? fund[k].quedan : 0; }
   function pintar(){
     var n = N[nivel()], lf = document.querySelector('.sus-frec [data-f=fundador]'), hayF = !!(n.fundador && quedan(n.fundador) > 0);
-    lf.hidden = !hayF;
+    if (lf) lf.hidden = !hayF;
     if (!hayF && frec() === 'fundador') document.querySelector('input[name=frec][value=anual]').checked = true;
     [['mensual', 'al mes'], ['anual', 'al año'], ['fundador', 'al año']].forEach(function(x){
       var k = n[x[0]], l = document.querySelector('.sus-frec [data-f=' + x[0] + ']'); if (!k) return;
