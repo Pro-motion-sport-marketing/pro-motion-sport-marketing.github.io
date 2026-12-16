@@ -120,9 +120,10 @@
 /* cierre: dudas */
 .ag-dudas{background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema);padding:clamp(56px,7vw,96px) 0;overflow:hidden}
 .ag-dudas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1040px}
-.ag-dv{position:relative;aspect-ratio:1/1.05;width:100%;max-width:380px;justify-self:center}
-.ag-dv::before{content:"";position:absolute;left:0;right:0;bottom:6%;aspect-ratio:1;border-radius:50%;background:var(--rojo)}
-.ag-dv img{position:absolute;left:38%;bottom:0;transform:translateX(-50%);height:100%;width:auto}
+.ag-dv{position:relative;width:100%;max-width:400px;aspect-ratio:1/1.08;justify-self:center;clip-path:inset(-50% -50% 0 -50%)}
+.ag-dv::before{content:"";position:absolute;left:0;width:100%;aspect-ratio:1;bottom:-14%;border-radius:50%;background:var(--rojo)}
+.ag-dv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--crema);border-radius:4px;transform:rotate(-.6deg);opacity:.9}
+.ag-dv img{position:absolute;left:50%;bottom:5px;transform:translateX(-58%);height:94%;width:auto}
 .ag-dt h2{font-size:clamp(36px,5vw,64px);line-height:.95;margin:10px 0 0}
 .ag-dt h2 .box{white-space:nowrap}
 .ag-dt .lead{margin-top:20px;color:rgba(255,231,201,.9);max-width:520px}
@@ -136,7 +137,13 @@
  .ag-hero .wrap{grid-template-columns:1fr}
  .ag-vis{max-width:340px;order:-1;margin-bottom:-10px}
  .ag-servs,.ag-ad-g{grid-template-columns:1fr}
- .ag-dudas .wrap{grid-template-columns:1fr}.ag-dv{max-width:240px}.ag-dt{text-align:left}
+ .ag-dudas .wrap{grid-template-columns:118px minmax(0,1fr);gap:0 14px;align-items:end}
+ .ag-dt{display:contents}
+ .ag-dudas .ag-tag-n,.ag-dt h2,.ag-dt .lead,.ag-firma{grid-column:1/-1}
+ .ag-dv{grid-column:1;grid-row:4;max-width:none;aspect-ratio:1/1.6;margin-top:18px}
+ .ag-dv::before{left:-12%;width:124%;bottom:-18%}
+ .ag-dv img{height:92%;transform:translateX(-62%)}
+ .ag-wa{grid-column:2;grid-row:4;align-self:center;margin:18px 0 0;font-size:15px;padding:14px 16px}
  .ag-form{grid-template-columns:1fr}
 }
 @media (max-width:480px){
