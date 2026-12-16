@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Qué regalar y qué cobrar en diciembre · Pro Motion</title>
+<link rel="stylesheet" href="../assets/deck.css?v=5">
+<style>
+.gancho h1{font-size:clamp(34px,4.4vw,62px);max-width:none;margin-top:22px}
+.gancho h1 em{font-style:normal;color:var(--rojo)}
+.vi .arte{max-height:56vh;width:auto}
+.opciones{display:grid;gap:22px;margin-top:36px}
+@media (min-width:900px){.opciones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opciones article{background:var(--hueso);color:var(--negro);padding:20px 20px 18px;border-top:6px solid var(--negro)}
+.opciones small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.opciones h3{font-size:21px;line-height:1.05;margin-top:6px}
+.opciones p{font-size:15.5px;line-height:1.4;margin-top:10px}
+.opciones .pro,.opciones .con{display:block;font-size:15px;line-height:1.35;margin-top:10px;padding-left:22px;position:relative}
+.opciones .pro::before{content:"+";position:absolute;left:0;font-weight:800;color:#2f7d46}
+.opciones .con::before{content:"–";position:absolute;left:0;font-weight:800;color:var(--rojo)}
+.balanza{display:grid;gap:22px;margin-top:34px}
+@media (min-width:900px){.balanza{grid-template-columns:1fr 1fr}}
+.balanza div{padding:22px}
+.balanza .copia{background:rgba(255,231,201,.08)}
+.balanza .nuestro{background:var(--rojo);color:var(--hueso)}
+.balanza b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:19px;margin-bottom:12px}
+.balanza ul{list-style:none;display:grid;gap:8px}
+.balanza li{font-size:16px;line-height:1.35;padding-left:20px;position:relative}
+.balanza li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.7}
+.ruta{list-style:none;display:grid;gap:16px;margin-top:38px;align-items:end}
+@media (min-width:900px){.ruta{grid-template-columns:repeat(3,minmax(0,1fr))}.ruta li:nth-child(1){min-height:300px}.ruta li:nth-child(2){min-height:350px}.ruta li:nth-child(3){min-height:400px}}
+.ruta li{background:var(--hueso);color:var(--negro);padding:20px 18px;border-top:6px solid var(--rojo);display:flex;flex-direction:column}
+.ruta li:nth-child(3){background:var(--negro);color:var(--crema)}
+.ruta .num{font-family:var(--epic);font-size:44px;line-height:.9;color:var(--rojo)}
+.ruta b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:21px;line-height:1.05;margin-top:8px}
+.ruta p{font-size:15.5px;line-height:1.4;margin-top:10px}
+.ruta .pr{margin-top:auto;padding-top:14px;font-weight:700;font-size:17px}
+.ruta .pr span{display:block;font-weight:500;font-size:14px;opacity:.75}
+.preg{list-style:none;counter-reset:q;display:grid;gap:10px;margin-top:22px}
+.preg li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16.5px;line-height:1.35}
+.preg li::before{content:counter(q);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:var(--hueso);font-family:var(--epic);font-size:15px}
+.falta{background:var(--negro);color:var(--crema);padding:20px 22px;max-width:460px;margin:0 auto}
+.falta b{display:block;font-family:var(--epic);text-transform:uppercase;color:var(--rojo);font-size:15px;letter-spacing:.06em;margin-bottom:10px}
+.falta p{font-size:15.5px;line-height:1.4;padding:8px 0;border-top:1px solid rgba(255,231,201,.18)}
+.falta p span{color:var(--rojo);font-weight:700}
+.reloj{list-style:none;display:grid;gap:12px;margin-top:30px}
+@media (min-width:900px){.reloj{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.reloj li{border-top:4px solid var(--crema);padding-top:14px}
+.reloj .t{font-family:var(--epic);font-size:30px;line-height:1;color:var(--crema)}
+.reloj b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:17px;margin-top:8px;color:var(--rojo)}
+.reloj p{font-size:15.5px;line-height:1.4;margin-top:6px;color:rgba(255,231,201,.88)}
+.video{list-style:none;display:grid;gap:0;margin-top:34px}
+@media (min-width:900px){.video{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.video li{padding:18px 18px 18px 0;border-top:6px solid var(--negro)}
+.video li:nth-child(4){border-top-color:var(--rojo)}
+.video small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.video b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:19px;margin-top:6px}
+.video p{font-size:16px;line-height:1.4;margin-top:8px;font-style:italic}
+.fechas{list-style:none;display:grid;gap:12px;margin-top:30px;max-width:880px}
+.fechas li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;border-bottom:1px solid rgba(28,28,28,.16);padding-bottom:12px}
+.fechas b{font-family:var(--epic);text-transform:uppercase;font-size:18px;color:var(--rojo)}
+.fechas p{font-size:16.5px;line-height:1.4}
+.decis{list-style:none;counter-reset:d;display:grid;gap:14px;margin-top:30px;max-width:860px}
+.decis li{counter-increment:d;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.4}
+.decis li::before{content:counter(d);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--crema);color:var(--rojo);font-family:var(--epic);font-size:19px;padding-top:2px}
+.decis small{display:block;font-size:15px;opacity:.85;margin-top:2px}
+.frase{font-family:var(--epic);text-transform:uppercase;font-size:clamp(26px,3.4vw,44px);line-height:1.05;margin-top:30px;max-width:900px}
+.frase em{font-style:normal;color:var(--rojo)}
+@media (max-width:600px){.dos{grid-template-columns:minmax(0,1fr)!important}.vi .arte{max-width:100%;height:auto}.gancho .tag{white-space:normal;max-width:100%}.gancho h1{font-size:26px}h2.grande{font-size:30px}.fechas li{grid-template-columns:1fr;gap:4px}}
+</style></head>
+<body>
+<header class="barra"><img src="../assets/kit/logo-negro.svg" alt="Pro Motion Sport Marketing"><span class="cuenta"><b id="n">01</b> / 12</span></header>
+<main id="deck">
+
+<!-- 01 -->
+<section class="lam crema portada gancho"><div class="in">
+<span class="tag">Estrategia de diciembre · Perfil comercial 2027</span>
+<h1>El documento se regala.<br><em>La lectura de valor se cobra.</em></h1>
+<div class="dos"><div class="tx"><p class="lead">Qué regalamos, qué cobramos y por qué el deportista se queda con Pro Motion aunque pueda hacer su perfil solo.</p></div>
+<div class="vi"><img class="arte" src="../assets/img/pc_despues.webp" alt="Un ejecutivo jabalí revisa con interés el perfil de un deportista perezoso en una tableta" loading="lazy"></div></div></div></section>
+
+<!-- 02 -->
+<section class="lam papel"><div class="in"><div class="dos inv"><div class="tx">
+<div class="k">La necesidad de diciembre</div>
+<h2>Su año vale, pero está regado</h2>
+<p class="lead">El deportista compitió, viajó, tuvo público y alguna marca lo acompañó. Pero todo eso está en pedazos, y con pedazos no se arma una propuesta 2027.</p>
+<ul class="chips"><li>Capturas de métricas</li><li>Fotos de podios</li><li>Logros en una lista</li><li>«Te paso mis redes»</li></ul>
+</div><div class="vi"><img class="arte" src="../assets/img/pc_antes.webp" alt="Un deportista perezoso descarga papeles, fotos y trofeos en los brazos de un ejecutivo jabalí que mira su reloj" loading="lazy"></div></div></div></section>
+
+<!-- 03 -->
+<section class="lam crema"><div class="in">
+<div class="k">La encrucijada</div>
+<h2>Los tres caminos que estabas pensando</h2>
+<div class="opciones">
+<article><small>Camino A</small><h3>Lo creamos juntos y lo guardamos nosotros</h3><p>Paga una suscripción según cuántos cambios quiera hacer.</p><span class="pro">Ingreso mensual.</span><span class="con">Si lo único que lo retiene es que no puede salir, tarde o temprano se va.</span></article>
+<article><small>Camino B</small><h3>Le enseño a hacerlo con IA</h3><p>Una sesión y él controla su perfil desde el chat con Claude.</p><span class="pro">Rápido y moderno.</span><span class="con">Se lleva todo y no vuelve. Vendes una vez.</span></article>
+<article><small>Camino C</small><h3>Solo perfiles a medida</h3><p>Cada perfil hecho por Pro Motion.</p><span class="pro">Ticket alto.</span><span class="con">No crece contigo, y es lo primero que la IA abarata.</span></article>
+</div>
+<p class="frase">La salida: <em>no elegir uno.</em> Usar los tres en orden.</p>
+</div></section>
+
+<!-- 04 -->
+<section class="lam negro"><div class="in">
+<div class="k">La clave</div>
+<h2>Qué puede copiar la IA y qué no</h2>
+<div class="balanza">
+<div class="copia"><b>Lo copia cualquiera</b><ul><li>Un perfil ordenado y bonito</li><li>Textos, fotos y videos acomodados</li><li>Un PDF o una página propia</li><li>Hacer cambios cuando quiera</li></ul></div>
+<div class="nuestro"><b>Solo lo da Pro Motion</b><ul><li><strong>Saber qué del año vale para una marca</strong>: ProMatch y el «¿y eso qué?»</li><li><strong>Estar donde las marcas buscan</strong>: perfil verificado dentro de Pro Motion</li><li><strong>Que siga vivo</strong>: datos al día, propuestas por marca, informes para el patrocinador</li><li>Tu red y tus conversaciones con marcas</li></ul></div>
+</div></div></section>
+
+<!-- 05 -->
+<section class="lam papel"><div class="in"><div class="dos"><div class="tx">
+<div class="k">La regla</div>
+<h2>Que se lo lleve y que se quede</h2>
+<p class="lead">Porque le conviene, no porque no pueda salir. Su perfil es suyo: lo descarga en PDF y lo comparte con su enlace. Eso quita el miedo a quedar atrapado.</p>
+<p class="lead">Se queda porque dentro de Pro Motion su perfil sigue al día, lo ven marcas y recibe propuestas.</p>
+<p class="globo">«Si quieres hacerlo tú solo, perfecto: te enseñamos.» Eso ya está en los cursos.</p>
+</div><div class="vi"><img class="arte" src="../assets/img/pv_puerta.webp" alt="Un deportista perezoso sostiene la llave de una puerta roja mientras un ejecutivo jabalí toca para pedir entrar" loading="lazy"></div></div></div></section>
+
+<!-- 06 -->
+<section class="lam crema"><div class="in">
+<div class="k">El recorrido</div>
+<h2>Tres pasos, uno lleva al otro</h2>
+<ol class="ruta">
+<li><span class="num">1</span><b>Primera versión gratis</b><p>Su perfil hecho con lo que publicó en 2026 y 5 preguntas. Al final ve lo que todavía no le sirve a una marca.</p><span class="pr">USD 0<span>20 cupos en diciembre</span></span></li>
+<li><span class="num">2</span><b>Auditoría ProMatch + sesión</b><p>45 minutos contigo: encuentran su valor real y dejan el perfil listo para mostrar a marcas.</p><span class="pr">USD 75<span>Una sola vez</span></span></li>
+<li><span class="num">3</span><b>Suscripción</b><p>Cambios, propuestas 2027 por marca, presencia en los perfiles de Pro Motion, cursos y comunidad.</p><span class="pr">Comunidad 14 · Perfil 45<span>Al mes</span></span></li>
+</ol></div></section>
+
+<!-- 07 -->
+<section class="lam papel"><div class="in"><div class="dos"><div class="tx">
+<div class="k">Paso 1 · Gratis</div>
+<h2>La primera versión, con 5 preguntas</h2>
+<p class="lead">Tú la armas con tu herramienta a partir de su Instagram público, más estas respuestas:</p>
+<ol class="preg">
+<li>¿Dónde competiste este año? Ciudades y escenarios.</li>
+<li>¿Qué lograste? Resultados y momentos.</li>
+<li>¿Qué marcas te acompañaron y qué recibieron?</li>
+<li>¿Cuál es tu historia en dos frases?</li>
+<li>¿Cuál fue tu publicación o momento más fuerte?</li>
+</ol>
+</div><div class="vi"><div class="falta"><b>Lo que todavía falta traducir</b>
+<p><span>Público:</span> tienes alcance, pero no dice a quién le sirve.</p>
+<p><span>Marcas:</span> nombras marcas, pero no lo que ganaron contigo.</p>
+<p><span>Escenarios:</span> compites en 4 ciudades y no aparecen.</p>
+<p><span>Siguiente paso:</span> la Auditoría ProMatch lo convierte en argumento.</p>
+</div></div></div></div></section>
+
+<!-- 08 -->
+<section class="lam negro"><div class="in">
+<div class="k">Paso 2 · USD 75</div>
+<h2>La sesión de 45 minutos</h2>
+<p class="lead">Lo que se cobra es tu criterio, no el diseño. Sale con su perfil listo y con claridad de qué pedir en 2027.</p>
+<ol class="reloj">
+<li><span class="t">0–10</span><b>Su año</b><p>Repasan juntos la primera versión y lo que dejó fuera.</p></li>
+<li><span class="t">10–25</span><b>Su valor</b><p>La lectura ProMatch: qué sabe hacer para una marca, más allá de seguidores y medallas.</p></li>
+<li><span class="t">25–40</span><b>Su perfil</b><p>Lo dejan escrito para marcas, en vivo, con la IA.</p></li>
+<li><span class="t">40–45</span><b>Su 2027</b><p>Qué marcas buscar y qué plan le conviene, si le conviene alguno.</p></li>
+</ol></div></section>
+
+<!-- 09 -->
+<section class="lam crema"><div class="in"><div class="dos inv"><div class="tx">
+<div class="k">Paso 3 · Suscripción</div>
+<h2>No paga por cambios</h2><p class="lead">Paga por todo lo que viene con el perfil.</p>
+<ul class="chips"><li>Todos los cursos</li><li>Comunidad y clase semanal</li><li>Perfil verificado al día</li><li>Calendario con avisos</li><li>Propuestas por marca</li><li>Informes</li><li>Charlas y eventos</li><li>Una reunión al mes</li></ul>
+<p class="nota"><b>Precios:</b> Comunidad USD 14 y Perfil USD 45 al mes. A medida, pendiente de definir.</p>
+</div><div class="vi"><img class="arte foto" src="../assets/img/academy_clase.webp" alt="Espid, la rata de Pro Motion, da una clase frente a un grupo de deportistas" loading="lazy"></div></div></div></section>
+
+<!-- 10 -->
+<section class="lam papel"><div class="in">
+<div class="k">El video</div>
+<h2>Cuatro momentos, una sola idea</h2>
+<ol class="video">
+<li><small>Problema</small><b>Tu año está en capturas</b><p>Se acaba el año y todo lo que hiciste está regado en capturas de pantalla.</p></li>
+<li><small>Giro</small><b>No son tus seguidores</b><p>Lo que una marca paga es lo que puedes mover, y casi nadie lo tiene escrito.</p></li>
+<li><small>Solución</small><b>Tu primera versión</b><p>Con lo que hiciste en 2026, armamos la primera versión de tu perfil comercial.</p></li>
+<li><small>Llamado</small><b>20 cupos</b><p>Escríbeme y te la armo. Solo 20 este mes.</p></li>
+</ol>
+<p class="nota" style="margin-top:26px"><b>Regla del gancho:</b> nada de vender en los primeros segundos. La oferta aparece recién en el llamado.</p>
+</div></section>
+
+<!-- 11 -->
+<section class="lam crema"><div class="in">
+<div class="k">Propuesta de fechas</div>
+<h2>Diciembre, semana a semana</h2>
+<ol class="fechas">
+<li><b>17–18 dic</b><p>Grabar el video y dejar lista la página con las 5 preguntas.</p></li>
+<li><b>19 dic</b><p>Publicar el video. Se abren los 20 cupos.</p></li>
+<li><b>20–31 dic</b><p>Entregar primeras versiones en 48 horas, cada una con lo que falta traducir.</p></li>
+<li><b>Desde 5 ene</b><p>Sesiones de Auditoría ProMatch, justo cuando arman sus propuestas 2027.</p></li>
+</ol></div></section>
+
+<!-- 12 -->
+<section class="lam rojo cierre"><div class="in">
+<div class="k">Para decidir</div>
+<h2 class="grande">Tres decisiones y arrancamos</h2>
+<ol class="decis">
+<li><span><b>La primera versión la entregas tú, con 20 cupos.</b><small>Recomendado: no esperar a la herramienta automática para no perder diciembre.</small></span></li>
+<li><span><b>La sesión de 45 minutos es la Auditoría ProMatch de USD 75.</b><small>Un solo producto, sin inventar otro precio.</small></span></li>
+<li><span><b>El perfil se puede descargar y llevar.</b><small>Se quedan por lo que reciben, no porque no puedan salir.</small></span></li>
+</ol>
+</div></section>
+
+</main>
+<nav class="flechas"><button id="ant" aria-label="Lámina anterior">‹</button><button id="sig" aria-label="Lámina siguiente">›</button></nav>
+<script src="../assets/deck.js"></script>
+</body></html>
