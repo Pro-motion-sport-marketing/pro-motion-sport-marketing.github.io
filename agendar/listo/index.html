@@ -18,36 +18,113 @@
 <link rel="stylesheet" href="../../assets/css/site.css?v=183">
 <meta name="robots" content="noindex, nofollow">
 <style>
-.ag{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.ag-serv .pr i{font-style:normal}
-.ag h1{overflow-wrap:break-word}
-.ag h1{font-size:clamp(38px,6vw,68px);line-height:.95}
-.ag-paso{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--rojo);margin-top:10px}
-.ag-servs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.ag-serv{display:grid;gap:6px;border:2px solid var(--negro);background:#fff;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.ag-serv b{font-size:21px;line-height:1.15}
-.ag-serv .pr{font-size:30px;font-weight:800}
-.ag-serv .pr s{font-size:17px;font-weight:400;opacity:.6;margin-left:8px}
-.ag-serv span{font-size:15px;line-height:1.4}
+.ag-hero{background:var(--crema) url(../assets/marca26/tx-crema.webp) center/cover;background-blend-mode:multiply;padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,84px);overflow:hidden}
+.ag-hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ag-hero h1{font-size:clamp(40px,5.6vw,78px);line-height:.95;margin:10px 0 0}
+.ag-hero h1 .box{white-space:nowrap;margin-top:.06em}
+.ag-hero h1 .nw{white-space:nowrap}
+.ag-tag{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:22px 0 0 .4em;transform:rotate(-3deg);white-space:nowrap;text-transform:uppercase}
+.ag-tag::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
+.ag-hero .lead{margin-top:22px;max-width:560px}
+.ag-sellos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.ag-sellos li,.ag-chip{position:relative;background:#FFFAF5;padding:7px 14px 6px;font-size:14px;font-weight:600}
+.ag-sellos li::after,.ag-chip::after{content:"";position:absolute;inset:-5px;pointer-events:none;border:9px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 9px stretch}
+.ag-sellos li:nth-child(odd){transform:rotate(-1.2deg)}.ag-sellos li:nth-child(even){transform:rotate(1deg)}
+.ag-sellos li::before{content:"✓ ";color:var(--rojo);font-weight:800}
+.ag-hero .btn{margin-top:28px}
+.ag-vis{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;justify-self:center}
+.ag-vis::before{content:"";position:absolute;left:6%;right:2%;bottom:4%;aspect-ratio:1;border-radius:50%;background:var(--rojo)}
+.ag-vis img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
+.ag-vis .ag-chip{position:absolute;right:0;top:6%;transform:rotate(3deg);font-family:var(--epic);text-transform:uppercase;font-size:clamp(13px,1.3vw,16px);font-weight:400}
+/* antes / después */
+.ag-ad{background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema);padding:clamp(56px,7vw,96px) 0}
+.ag-ad h2{font-size:clamp(30px,4vw,54px);line-height:.98;max-width:760px}
+.ag-ad h2 em{font-style:normal;color:var(--rojo)}
+.ag-ad-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:clamp(30px,4vw,48px)}
+.ag-ad figure{margin:0;position:relative;background:#FFFAF5;color:var(--negro);padding:12px 12px 18px}
+.ag-ad figure::after{content:"";position:absolute;inset:-8px;pointer-events:none;border:16px solid transparent;border-image:url(../assets/marca26/marco-crema.webp) 16% 8% 16% 8% / 16px stretch}
+.ag-ad figure:first-child{transform:rotate(-1deg)}.ag-ad figure:last-child{transform:rotate(.8deg)}
+.ag-ad figure img{width:100%;height:auto;display:block}
+.ag-ad figcaption{font-size:16px;line-height:1.4;margin-top:12px;padding:0 6px}
+.ag-ad figcaption b{display:block;font-family:var(--epic);text-transform:uppercase;font-size:20px;font-weight:400;margin-bottom:4px}
+.ag-ad figure:first-child figcaption b{color:var(--gris)}.ag-ad figure:last-child figcaption b{color:var(--rojo)}
+/* reserva */
+.ag-res{background:#FFFAF5 url(../assets/marca26/tx-crema.webp) center/cover;background-blend-mode:multiply;padding:clamp(56px,7vw,96px) 0}
+.ag{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.ag-paso{display:flex;align-items:center;gap:14px;margin-top:34px}
+.ag-paso:first-child{margin-top:0}
+.ag-paso i{flex:0 0 auto;display:grid;place-items:center;width:54px;height:54px;font-style:normal;font-family:var(--epic);font-size:24px;color:var(--crema);background:var(--rojo);-webkit-mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat}
+.ag-paso h2{font-size:clamp(24px,3vw,38px);line-height:1;margin:0}
+.ag-paso small{display:block;font-family:var(--clash);text-transform:none;font-size:14px;color:var(--gris);margin-top:4px;letter-spacing:0}
+.ag-plazo{position:relative;background:var(--rojo);color:#FFFAF5;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;transform:rotate(-.4deg)}
+.ag-plazo b{font-family:var(--epic);text-transform:uppercase;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1}
+.ag-plazo span{font-size:16px;line-height:1.4}
+.ag-servs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.ag-serv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:auto auto 1fr auto;gap:6px 14px;background:#FFFAF5;padding:30px 22px 22px;cursor:pointer;text-align:left;font:inherit;color:inherit;border:0;transition:transform .2s}
+.ag-serv::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
+.ag-serv:nth-child(1){transform:rotate(-.6deg)}.ag-serv:nth-child(2){transform:rotate(.5deg)}
+.ag-serv:hover{transform:rotate(0) translateY(-3px)}
+.ag-serv .n{grid-column:1;margin-top:6px;font-family:var(--epic);text-transform:uppercase;font-size:clamp(20px,2vw,26px);line-height:1}
+.ag-serv .min{grid-column:1;font-size:14px;color:var(--gris);font-weight:600}
+.ag-serv .d{grid-column:1;font-size:15px;line-height:1.45;margin-top:8px}
+.ag-serv .ic{grid-column:2;grid-row:1/4;align-self:start;justify-self:end;width:150px;height:170px;object-fit:contain;object-position:right top;margin:6px -4px 0 0}
+.ag-serv .pr{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:12px}
+.ag-serv .pr b{font-family:var(--epic);font-weight:400;font-size:clamp(38px,4vw,52px);line-height:1}
+.ag-serv .pr b i{font-style:normal}
+.ag-serv .pr s{position:relative;text-decoration:none;font-family:var(--epic);font-size:20px;color:var(--gris)}
+.ag-serv .pr s::after{content:"";position:absolute;left:-6%;right:-6%;top:46%;height:4px;background:var(--rojo);transform:rotate(-10deg)}
+.ag-serv .pr small{flex-basis:100%;font-size:13px;color:var(--gris)}
+.ag-serv .elegir{grid-column:1/-1;margin-top:14px;font-weight:700;color:var(--rojo);font-size:15px}
+.ag-serv .reco{position:absolute;z-index:3;top:-26px;left:20px;font-family:"Malevice",var(--epic);font-weight:700;font-size:16px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;transform:rotate(-3deg);text-transform:uppercase;white-space:nowrap}
+.ag-serv .reco::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
 .ag-serv[aria-pressed=true]{background:var(--negro);color:var(--crema)}
-.ag-dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.ag-dia{flex:0 0 auto;scroll-snap-align:start;border:2px solid var(--negro);background:#fff;padding:10px 12px;min-width:84px;text-align:center;cursor:pointer;font:inherit;color:inherit;line-height:1.15}
+.ag-serv[aria-pressed=true] .min,.ag-serv[aria-pressed=true] .pr small{color:rgba(255,231,201,.7)}
+.ag-serv[aria-pressed=true] .elegir{color:var(--crema)}
+.ag-serv[aria-pressed=true] .elegir::before{content:"✓ "}
+.ag-cal{position:relative;background:#FFFAF5;padding:22px 20px}
+.ag-cal::before,.ag-form::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
+.ag-dias{display:flex;gap:12px;overflow-x:auto;padding:8px 6px 12px;scroll-snap-type:x proximity}
+.ag-dia,.ag-hora{position:relative;background:#FFFAF5;border:0;font:inherit;color:inherit;cursor:pointer}
+.ag-dia::after,.ag-hora::after{content:"";position:absolute;inset:-4px;pointer-events:none;border:8px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 8px stretch}
+.ag-dia{flex:0 0 auto;scroll-snap-align:start;padding:10px 12px;min-width:78px;text-align:center;line-height:1.1}
 .ag-dia small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.ag-dia b{font-size:22px}
-.ag-dia[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
-.ag-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.ag-hora{border:2px solid var(--negro);background:#fff;padding:10px 6px;font:inherit;font-weight:700;cursor:pointer;color:inherit}
-.ag-hora[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
-.ag-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.ag-dia b{font-family:var(--epic);font-weight:400;font-size:26px}
+.ag-dia:nth-child(odd){transform:rotate(-1deg)}.ag-dia:nth-child(even){transform:rotate(.8deg)}
+.ag-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:14px;margin-top:14px;padding:0 6px}
+.ag-hora{padding:10px 6px;font-weight:700;font-size:16px}
+.ag-dia[aria-pressed=true],.ag-hora[aria-pressed=true]{background:var(--rojo);color:#fff}
+.ag-dia[aria-pressed=true]::after,.ag-hora[aria-pressed=true]::after{opacity:0}
+.ag-form{position:relative;background:#FFFAF5;padding:26px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .ag-form label{display:grid;gap:5px;font-size:14px;font-weight:700}
-.ag-form input,.ag-form textarea,.ag-form select{font:inherit;font-weight:400;border:2px solid var(--negro);padding:10px 12px;background:#fff;width:100%;box-sizing:border-box}
+.ag-form input,.ag-form textarea,.ag-form select{font:inherit;font-weight:400;border:0;border-bottom:2px solid var(--negro);padding:9px 4px;background:transparent;width:100%;box-sizing:border-box;border-radius:0}
+.ag-form input:focus,.ag-form textarea:focus,.ag-form select:focus{outline:0;border-bottom-color:var(--rojo)}
 .ag-form .ancho{grid-column:1/-1}
-.ag-resumen{background:var(--negro);color:var(--crema);padding:18px 20px;line-height:1.5}
+.ag-resumen{position:relative;z-index:0;color:var(--crema);padding:72px 30px 30px 58px;line-height:1.55;font-size:16px}
+.ag-resumen::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-color:transparent;border-width:70px 30px 30px 60px;border-image:url(../assets/marca26/panel-tiza.webp) 24% 8% 10% 13% fill / 70px 30px 30px 60px stretch}
+.ag-resumen .ag-tag{position:absolute;top:24px;left:56px;margin:0}
 .ag-resumen b{color:#fff}
-.ag-aviso{color:var(--rojo);font-weight:700;min-height:1.2em}
-.ag-early{border-left:6px solid var(--rojo);background:#fff;padding:14px 18px;line-height:1.5}
-.ag-vacio{padding:14px;border:2px dashed var(--negro);font-size:15px}
-.ag [hidden]{display:none!important}
+.ag-aviso{color:var(--rojo);font-weight:700;min-height:1.2em;margin:0}
+.ag-vacio{padding:14px;font-size:15px}
+.ag-cierre{display:flex;align-items:center;gap:18px;margin-top:20px}
+.ag-cierre img{width:90px;height:auto}
+.ag-cierre p{margin:0;font-size:16px}
+[hidden]{display:none!important}
+.ag>h1,.ag>div>h1{font-size:clamp(38px,6vw,68px);line-height:.95}
+.ag-resumen>a{color:#fff}
+@media (max-width:860px){
+ .ag-hero .wrap{grid-template-columns:1fr}
+ .ag-vis{max-width:340px;order:-1;margin-bottom:-10px}
+ .ag-servs,.ag-ad-g{grid-template-columns:1fr}
+ .ag-form{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+ .ag-hero h1 .box{white-space:normal}
+ .ag-serv{grid-template-columns:minmax(0,1fr) 92px}
+ .ag-serv .ic{width:92px;height:120px}
+ .ag-plazo{grid-template-columns:1fr}
+ .ag-resumen{padding:68px 22px 26px 40px}.ag-resumen .ag-tag{left:38px}
+ .ag-sellos li{font-size:13px}
+}
 </style>
 </head>
 <body>
