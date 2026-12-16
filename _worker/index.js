@@ -23,6 +23,10 @@
 // - /api/suscripcion/iniciar   → valida plan, datos y cupos; registra el intento y entrega lo que necesita la cajita.
 // - /api/suscripcion/confirmar → confirma el primer cobro con Payphone y activa la suscripción (tabla suscriptores en D1).
 // - /api/admin/suscriptores    → lista para Daniel; /api/admin/suscriptor → cortesías y cambios de estado.
+// Citas del perfil comercial (página /agendar/, panel /admin/citas/; tablas citas y citas_bloqueos en D1):
+// - /api/citas/horarios  → horas libres (lun–vie 9:00–18:00, hora de Ecuador) para el servicio elegido.
+// - /api/citas/reservar  → aparta la hora 30 min y prepara el cobro en Payphone; al confirmarse el pago la cita queda pagada.
+// - /api/admin/citas, /api/admin/cita → lista y gestión para Daniel (pide ADMIN_CLAVE).
 // Mientras PAYPHONE_TOKEN no exista, la guía sigue abierta y el carrito cotiza por WhatsApp.
 
 import CATALOGO from '../assets/catalogo.json';
@@ -58,6 +62,10 @@ export default {
       if (url.pathname === '/api/suscripcion/confirmar' && req.method === 'POST') return await susConfirmar(req, env);
       if (url.pathname === '/api/admin/suscriptores' && req.method === 'POST') return await susLista(req, env);
       if (url.pathname === '/api/admin/suscriptor' && req.method === 'POST') return await susAdmin(req, env);
+      if (url.pathname === '/api/citas/horarios' && req.method === 'GET') return await citasHorarios(env, url);
+      if (url.pathname === '/api/citas/reservar' && req.method === 'POST') return await citaReservar(req, env, url);
+      if (url.pathname === '/api/admin/citas' && req.method === 'POST') return await citasAdmin(req, env);
+      if (url.pathname === '/api/admin/cita' && req.method === 'POST') return await citaAdmin(req, env);
       if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado' }, 404);
       if (url.pathname === GUIA || url.pathname === GUIA + 'index.html') return await guia(req, env, url);
       if (url.pathname === '/mis-compras/' && url.searchParams.get('t')) return await cuentaEntrar(env, url);
@@ -105,7 +113,7 @@ const centavos = (usd) => Math.round(usd * 100);
 const IVA = 0.15; // Ecuador
 
 // ---------- Crear cobro ----------
-async function crear(req, env, url) {
+async function crear(req, env, url, opts = {}) {
   if (!env.PAYPHONE_TOKEN || !env.PAYPHONE_STORE_ID) return json({ error: 'pagos-no-activos' }, 503);
   let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
   const pedidos = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
@@ -146,7 +154,7 @@ async function crear(req, env, url) {
     clientTransactionId: txid,
     storeId: env.PAYPHONE_STORE_ID,
     reference: referencia,
-    responseUrl: origen + '/pago/respuesta/',
+    responseUrl: origen + (opts.respuesta || '/pago/respuesta/'),
     cancellationUrl: origen + volver,
     timeZone: -5,
     lang: 'es',
@@ -250,7 +258,8 @@ async function avisoFactura(env, txid, t) {
     try { fx = await emitirFactura(env, txid, f, d, items, ext, t); } catch (e) { fx = { ok: false, error: String(e && e.message || e).slice(0, 400) }; }
   }
   try { await guardarContacto(env, d, 'compra-web', d.novedades === true); } catch (e) { console.log('contacto', e && e.message); }
-  try { await correoCompra(env, txid, f, d, items, ext); } catch (e) { console.log('correo compra', e && e.message); }
+  // Las citas del perfil comercial mandan su propio correo con fecha y hora (citaPagada).
+  if (!items.every((i) => CITA_SERV[i.id])) try { await correoCompra(env, txid, f, d, items, ext); } catch (e) { console.log('correo compra', e && e.message); }
   if (!env.EMAIL) return;
   const u = (c) => 'USD ' + (c / 100).toFixed(2);
   const cab = fx && fx.ok
@@ -272,6 +281,7 @@ const FP_RUC = '0105483572001';
 const FP_CODIGO = {
   'guia-oferta': 'PM-GUIA-01', 'auditoria-promatch': 'PM-PMX-AUD', 'auditoria-andres-medina': 'PM-PMX-AUD', 'consultoria-1a1': 'PM-ACA-CONS',
   'sesion-intensiva': 'PM-ACA-SES', 'curso-valor': 'PM-CUR-VALOR', 'curso-cobertura': 'PM-CUR-COB', 'curso-audiovisual': 'PM-CUR-AV',
+  'perfil-comercial': 'PM-PERFIL-COM', 'perfil-promatch': 'PM-PERFIL-PMX',
 };
 async function fp(env, metodo, ruta, cuerpo) {
   const r = await fetch(FP + ruta, {
@@ -399,6 +409,7 @@ async function confirmar(req, env) {
   };
   const headers = {};
   if (aprobado) { try { await avisoFactura(env, txid, t); } catch (e) { /* no frena la confirmación */ } }
+  if (aprobado) { try { const c = await citaPagada(env, txid); if (c) salida.cita = c; } catch (e) { console.log('cita', e && e.message); } }
   const precioGuia = centavos((POR_ID[PRODUCTO_GUIA] || {}).precio || 15);
   if (aprobado && txid.startsWith('PMG-') && (t.amount || 0) >= precioGuia) {
     const acceso = await crearAcceso(env, txid);
@@ -1111,4 +1122,160 @@ async function contactosLista(req, env) {
   await tablaContactos(env);
   const r = await env.DB.prepare('SELECT correo, nombre, telefono, pais, origen, novedades, consentimiento, baja, creado FROM contactos ORDER BY creado DESC').all();
   return json({ contactos: r.results || [] });
+}
+
+// ---------- Citas del perfil comercial ----------
+// Horario: lunes a viernes, 9:00 a 18:00 (Ecuador, UTC-5). 15 min libres entre citas. Se agenda desde mañana hasta 45 días.
+// Precio de lanzamiento: se puede pagar hasta el 31 dic 2026 23:59 (Ecuador); la sesión puede quedar en enero.
+const CITA_SERV = {
+  'perfil-comercial': { min: 45, nombre: 'Perfil comercial 2027' },
+  'perfil-promatch': { min: 60, nombre: 'Perfil comercial ProMatch 2027' },
+};
+const CITA_CIERRE = Date.UTC(2027, 0, 1, 5, 0, 0); // 1 ene 2027 00:00 en Ecuador
+const CITA_INI = 9 * 60, CITA_FIN = 18 * 60, CITA_PASO = 30, CITA_COLCHON = 15, CITA_DIAS = 45;
+const CITA_FERIADOS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+const MEET = ''; // enlace fijo de Google Meet de Daniel; mientras esté vacío, el enlace se envía por WhatsApp
+async function tablaCitas(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS citas (id INTEGER PRIMARY KEY AUTOINCREMENT, creado TEXT NOT NULL, servicio TEXT NOT NULL, inicio TEXT NOT NULL, minutos INTEGER NOT NULL, nombre TEXT, correo TEXT, telefono TEXT, deporte TEXT, instagram TEXT, notas TEXT, txid TEXT, estado TEXT NOT NULL, expira TEXT, pagado TEXT, nota_admin TEXT)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS citas_bloqueos (fecha TEXT PRIMARY KEY, motivo TEXT)').run();
+}
+const ecAhora = () => new Date(Date.now() - 5 * 3600e3); // reloj de Ecuador leído con getUTC*
+const fechaIso = (d) => d.toISOString().slice(0, 10);
+const aMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const aHora = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+async function citasOcupadas(env) {
+  const ahora = new Date().toISOString();
+  const r = await env.DB.prepare("SELECT inicio, minutos FROM citas WHERE estado IN ('pagada','confirmada') OR (estado = 'pendiente' AND expira > ?)").bind(ahora).all();
+  return r.results || [];
+}
+async function citasLibres(env, servicio) {
+  await tablaCitas(env);
+  const dur = CITA_SERV[servicio].min;
+  const bloq = new Set(CITA_FERIADOS);
+  ((await env.DB.prepare('SELECT fecha FROM citas_bloqueos').all()).results || []).forEach((b) => bloq.add(b.fecha));
+  const ocup = {};
+  (await citasOcupadas(env)).forEach((c) => { const f = c.inicio.slice(0, 10), m = aMin(c.inicio.slice(11, 16)); (ocup[f] = ocup[f] || []).push([m, m + c.minutos]); });
+  const dias = [], hoy = ecAhora();
+  for (let i = 1; i <= CITA_DIAS; i++) {
+    const d = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() + i));
+    const dow = d.getUTCDay(), f = fechaIso(d);
+    if (dow === 0 || dow === 6 || bloq.has(f)) continue;
+    const horas = [];
+    for (let m = CITA_INI; m + dur <= CITA_FIN; m += CITA_PASO) {
+      const choca = (ocup[f] || []).some(([a, b]) => m < b + CITA_COLCHON && a < m + dur + CITA_COLCHON);
+      if (!choca) horas.push(aHora(m));
+    }
+    if (horas.length) dias.push({ fecha: f, horas });
+  }
+  return dias;
+}
+async function citasHorarios(env, url) {
+  const servicio = url.searchParams.get('servicio');
+  if (!CITA_SERV[servicio]) return json({ error: 'Servicio no válido' }, 400);
+  if (!env.DB) return json({ error: 'No disponible' }, 503);
+  return json({ abierta: Date.now() < CITA_CIERRE, minutos: CITA_SERV[servicio].min, dias: await citasLibres(env, servicio) });
+}
+async function citaReservar(req, env, url) {
+  if (!env.DB) return json({ error: 'No disponible' }, 503);
+  if (Date.now() >= CITA_CIERRE) return json({ error: 'El precio de lanzamiento terminó el 31 de diciembre. Escríbenos por WhatsApp para conocer el nuevo valor.' }, 410);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  const servicio = String(body.servicio || ''), inicio = String(body.inicio || '');
+  if (!CITA_SERV[servicio] || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(inicio)) return json({ error: 'Elige un servicio y una hora.' }, 400);
+  const t = (k, n = 160) => String((body.datos || {})[k] || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+  const deporte = t('deporte', 80), instagram = t('instagram', 80), notas = t('notas', 600);
+  const libres = await citasLibres(env, servicio);
+  const dia = libres.find((d) => d.fecha === inicio.slice(0, 10));
+  if (!dia || !dia.horas.includes(inicio.slice(11))) return json({ error: 'Esa hora ya no está disponible. Elige otra.' }, 409);
+  const ext = body.pais === 'EXT';
+  const factura = limpiarFactura(body.factura, ext);
+  if (!factura) return json({ error: 'Revisa tus datos: nombre, cédula o RUC, dirección, correo y WhatsApp.' }, 400);
+  const expira = new Date(Date.now() + 30 * 60e3).toISOString();
+  const ins = await env.DB.prepare('INSERT INTO citas (creado, servicio, inicio, minutos, nombre, correo, telefono, deporte, instagram, notas, estado, expira) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(new Date().toISOString(), servicio, inicio, CITA_SERV[servicio].min, factura.nombre, factura.correo, factura.telefono, deporte, instagram, notas, 'pendiente', expira).run();
+  const id = ins.meta && ins.meta.last_row_id;
+  const pedido = new Request(url.origin + '/api/pago/crear', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: [{ id: servicio, q: 1 }], pais: ext ? 'EXT' : 'EC', factura: body.factura, volver: '/agendar/' }) });
+  const r = await crear(pedido, env, new URL(url.origin), { respuesta: '/agendar/listo/' });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.url) {
+    await env.DB.prepare("UPDATE citas SET estado = 'cancelada', nota_admin = ? WHERE id = ?").bind('No se pudo preparar el cobro', id).run();
+    return json({ error: d.error === 'pagos-no-activos' ? 'Los pagos en línea no están activos. Escríbenos por WhatsApp.' : 'No pudimos preparar el pago. Intenta de nuevo.' }, 502);
+  }
+  await env.DB.prepare('UPDATE citas SET txid = ? WHERE id = ?').bind(d.txid, id).run();
+  return json({ url: d.url, total: d.total });
+}
+function citaTexto(c) {
+  const [f, h] = [c.inicio.slice(0, 10), c.inicio.slice(11, 16)];
+  const d = new Date(f + 'T12:00:00Z');
+  const fecha = d.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return { fecha, hora: h, fin: aHora(aMin(h) + c.minutos) };
+}
+function citaGoogle(c, nombreServ) {
+  const ini = new Date(c.inicio + ':00-05:00'), fin = new Date(ini.getTime() + c.minutos * 60e3);
+  const z = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(nombreServ + ' · Pro Motion') +
+    '&dates=' + z(ini) + '/' + z(fin) + '&details=' + encodeURIComponent('Sesión con Daniel Espinoza, Pro Motion Sport Marketing.' + (MEET ? '\nVideollamada: ' + MEET : ''));
+}
+async function citaPagada(env, txid) {
+  if (!env.DB) return null;
+  await tablaCitas(env);
+  const c = await env.DB.prepare('SELECT * FROM citas WHERE txid = ?').bind(txid).first();
+  if (!c) return null;
+  const serv = CITA_SERV[c.servicio] || { nombre: c.servicio };
+  const x = citaTexto(c), cal = citaGoogle(c, serv.nombre);
+  const salida = { servicio: serv.nombre, fecha: x.fecha, hora: x.hora, fin: x.fin, meet: MEET || null, calendario: cal };
+  if (c.estado !== 'pendiente') return salida; // ya procesada: no repite correos
+  await env.DB.prepare("UPDATE citas SET estado = 'pagada', pagado = ? WHERE id = ?").bind(new Date().toISOString(), c.id).run();
+  const R = '#E52322', N = '#1C1C1C', F = 'Arial,Helvetica,sans-serif';
+  const marco = (cuerpo) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#efe6d9;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFAF5"><tr><td style="background:${N};padding:22px 28px"><img src="https://promotionec.com/assets/brand/logo-blanco.png" width="140" alt="Pro Motion Sport Marketing" style="display:block;border:0;color:#fff"></td></tr><tr><td style="padding:26px 28px;font-size:15px;line-height:1.55;color:${N}">${cuerpo}</td></tr></table></td></tr></table></body></html>`;
+  const llamada = MEET ? `<a href="${MEET}" style="color:${R}">${MEET}</a>` : 'te envío el enlace por WhatsApp antes de la sesión';
+  const nom = (c.nombre || '').split(' ')[0];
+  try {
+    await env.EMAIL.send({ from: REMITENTE, replyTo: REMITENTE.email, to: c.correo, subject: `Tu sesión está agendada: ${x.fecha}, ${x.hora}`.slice(0, 140),
+      html: marco(`<p style="margin:0 0 12px;font-size:20px;font-weight:800">${esc(nom)}, tu sesión está agendada</p><p style="margin:0 0 14px"><b>${esc(serv.nombre)}</b><br>${esc(x.fecha)}, de ${x.hora} a ${x.fin} (hora de Ecuador)<br>Videollamada: ${llamada}</p><p style="margin:0 0 14px">Antes de la sesión, junta lo que hiciste este año: dónde competiste, resultados, marcas que te acompañaron y tus publicaciones más fuertes. Con eso armamos tu perfil.</p><p style="margin:0 0 18px"><a href="${cal}" style="background:${R};color:#fff;padding:12px 18px;text-decoration:none;font-weight:700;display:inline-block">Agregar a mi calendario</a></p><p style="margin:0">Si necesitas cambiar la hora, responde este correo o escríbeme por <a href="https://wa.me/593984678812" style="color:${R}">WhatsApp</a>.<br>Daniel Espinoza · Pro Motion Sport Marketing</p>`),
+      text: `${nom}, tu sesión está agendada.\n${serv.nombre}\n${x.fecha}, de ${x.hora} a ${x.fin} (hora de Ecuador)\nVideollamada: ${MEET || 'te envío el enlace por WhatsApp antes de la sesión'}\n\nAgregar a tu calendario: ${cal}\n\nSi necesitas cambiar la hora, escríbeme: https://wa.me/593984678812\nDaniel Espinoza · Pro Motion Sport Marketing` });
+  } catch (e) { console.log('correo cita cliente', e && e.message); }
+  try {
+    const tel = String(c.telefono || '').replace(/\D/g, '').replace(/^0/, '593');
+    await env.EMAIL.send({ from: REMITENTE, replyTo: c.correo, to: AVISO_A, subject: `Nueva cita pagada: ${c.nombre} · ${x.fecha} ${x.hora}`.slice(0, 140),
+      text: `Nueva cita pagada\n${serv.nombre} (${c.minutos} min)\n${x.fecha}, ${x.hora}–${x.fin}\n\nNombre: ${c.nombre}\nCorreo: ${c.correo}\nWhatsApp: https://wa.me/${tel}\nDeporte: ${c.deporte || '-'}\nInstagram: ${c.instagram || '-'}\nNotas: ${c.notas || '-'}\n\nAgregar a tu calendario: ${cal}\nPanel: https://promotionec.com/admin/citas/` });
+  } catch (e) { console.log('correo cita aviso', e && e.message); }
+  return salida;
+}
+async function citasAdmin(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await tablaCitas(env);
+  const r = await env.DB.prepare("SELECT id, creado, servicio, inicio, minutos, nombre, correo, telefono, deporte, instagram, notas, txid, estado, pagado, nota_admin FROM citas WHERE estado != 'pendiente' OR expira > ? ORDER BY inicio").bind(new Date().toISOString()).all();
+  const b = await env.DB.prepare('SELECT fecha, motivo FROM citas_bloqueos ORDER BY fecha').all();
+  return json({ citas: r.results || [], bloqueos: b.results || [], feriados: CITA_FERIADOS, servicios: CITA_SERV });
+}
+async function citaAdmin(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await tablaCitas(env);
+  const a = String(body.accion || '');
+  if (a === 'bloquear' || a === 'desbloquear') {
+    const f = String(body.fecha || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return json({ error: 'Fecha no válida' }, 400);
+    if (a === 'bloquear') await env.DB.prepare('INSERT OR REPLACE INTO citas_bloqueos (fecha, motivo) VALUES (?, ?)').bind(f, String(body.motivo || '').slice(0, 120)).run();
+    else await env.DB.prepare('DELETE FROM citas_bloqueos WHERE fecha = ?').bind(f).run();
+    return json({ ok: true });
+  }
+  const id = parseInt(body.id, 10);
+  if (!id) return json({ error: 'Cita no válida' }, 400);
+  if (a === 'estado') {
+    const e = String(body.estado || '');
+    if (!['pagada', 'realizada', 'cancelada', 'no-asistio'].includes(e)) return json({ error: 'Estado no válido' }, 400);
+    await env.DB.prepare('UPDATE citas SET estado = ? WHERE id = ?').bind(e, id).run();
+  } else if (a === 'mover') {
+    const ini = String(body.inicio || '');
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ini)) return json({ error: 'Hora no válida' }, 400);
+    await env.DB.prepare('UPDATE citas SET inicio = ? WHERE id = ?').bind(ini, id).run();
+  } else if (a === 'nota') {
+    await env.DB.prepare('UPDATE citas SET nota_admin = ? WHERE id = ?').bind(String(body.nota || '').slice(0, 1000), id).run();
+  } else return json({ error: 'Acción no válida' }, 400);
+  return json({ ok: true });
 }
