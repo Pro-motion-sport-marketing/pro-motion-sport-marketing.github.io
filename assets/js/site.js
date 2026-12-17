@@ -19,8 +19,20 @@
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   }
   /* Lectura a fondo: lo que se lee al cruzar respuestas, el plan paso a paso y el porqué del siguiente paso. */
-  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande: revisamos tu contenido y tu información real y te entregamos un informe con evidencia, tus primeras propuestas de valor y los sectores compatibles.', 'USD 75, IVA incluido'];
-  var DX_AUD_FIN = ' Recibes tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, el nivel de <b>integración de marcas</b> del 0 al 5, las <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>, porque no todas las marcas tienen sentido para tu proyecto.';
+  var DX_AUD = ['Primer paso: Auditoría ProMatch', 'El paso mínimo antes de invertir en algo más grande. Ya no partimos de lo que respondes: miramos tus videos uno por uno y te entregamos un informe con lo que demuestras hoy, lo que tienes y no se ve, y el tipo de empresas con las que tiene sentido hablar.', 'USD 75, IVA incluido'];
+  var DX_AUD_FIN = ' El informe te dice, video por video, qué demuestras hoy, qué tienes y todavía no se ve, y con qué tipo de empresas tiene sentido hablar, porque no todas las marcas tienen sentido para tu proyecto.';
+  /* Qué entrega la auditoría, en llano: cada indicador con su «¿y eso qué?». d = deportista */
+  function dxAudL(d) {
+    var L = [
+      ['Tu puntaje de preparación comercial, del 0 al 100', 'Commercial Readiness Score', 'Ves de dónde sale cada punto, así sabes qué mover primero.'],
+      ['Qué tan firme es esa lectura', 'Evidence Confidence Score', 'Separa lo que se ve en los videos de lo que solo se supone.'],
+      ['Cómo aparecen hoy las marcas en ' + (d ? 'tu' : 'el') + ' contenido, del 0 al 5', '', 'Un logo que solo se ve vale poco. Una marca que forma parte de lo que ' + (d ? 'cuentas' : 'se cuenta') + ' es la que una empresa quiere renovar.'],
+      ['13 cosas que una marca puede pedir', '', 'Hablar a cámara, presentar un producto, enseñar, mover a la comunidad. Cuáles ya ' + (d ? 'demuestras y cuáles tienes pero' : 'se demuestran y cuáles existen pero') + ' no se ven.'],
+      ['Con qué tipo de empresas tiene sentido hablar', '', 'Y por qué, para no tocar puertas que no corresponden.'],
+      ['Un plan a 30, 60 y 90 días', '', 'Cada acción sale de algo que vimos en ' + (d ? 'tus' : 'los') + ' videos.']];
+    return '<ul class="dx-aud-l">' + L.map(function (x) { return '<li><b>' + x[0] + '</b>' + (x[1] ? ' <i>(' + x[1] + ')</i>' : '') + '. ' + x[2] + '</li>'; }).join('') + '</ul>' +
+      '<p class="dx-aud-n">Cada conclusión lleva el video donde se ve. Cuando hables con una empresa ya no es solo tu palabra: es evidencia que puede revisar. La cuenta de Instagram tiene que ser pública.</p>';
+  }
   var DX_AUD_INI = 'Las dudas del empresario que viste arriba son las preguntas que se hace una marca antes de decidir. Si sientes que necesitas ayuda para responderlas, te recomendamos empezar por la <b>Auditoría ProMatch</b>, antes de invertir cientos de dólares en una propuesta, en servicios mensuales o en producción de foto y video sin saber todavía para qué te van a servir. Ahí revisamos tu contenido real e identificamos tus primeras propuestas de valor: ';
   var DX_AUD_P = DX_AUD_INI + 'no solo según lo que busca hoy una marca auspiciante, sino según lo que tú puedes ofrecer desde tu personalidad, tu estilo y tu frecuencia de comunicación, tu disciplina y el tipo de deportista que eres, incluidas las capacidades que tienes y que hoy no se ven.' + DX_AUD_FIN;
   var DX_AUD_PG = DX_AUD_INI + 'no solo según lo que busca hoy una marca auspiciante, sino según lo que el proyecto puede ofrecer desde su historia, su comunidad, su forma de comunicar y lo que ya hace bien y hoy no se ve.' + DX_AUD_FIN;
@@ -1083,7 +1095,7 @@
         '</div>' + dxPlan(L0.plan) +
         '<span class="lbl">Tus capas de valor</span><ul class="dep-capas">' + L0.capas.map(function (c) { return '<li class="' + (c[2] ? 'on' : '') + '"><b>' + c[0] + '</b><span>' + c[1] + '</span><em>' + (c[2] ? 'Activa' : 'Por desarrollar') + '</em></li>'; }).join('') + '</ul>' +
         dxSig(L0.porque, L0.of, true) +
-        '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p><b>Para ejecutar tu plan</b>, habla con un asesor de Pro Motion: revisamos tu diagnóstico contigo y definimos los primeros pasos. <b>Si quieres ir más a fondo</b>, la <b>Auditoría ProMatch</b> revisa tu contenido real y te entrega tu <b>Commercial Readiness Score</b> (8 categorías), el <b>Evidence Confidence Score</b>, tu nivel de <b>integración de marcas</b> del 0 al 5, tus <b>13 capacidades comerciales</b> y los <b>sectores compatibles</b>. Así no solo sabes en qué punto está tu proyecto comercial deportivo: ganas seguridad y tienes un informe que respalda lo que dices cuando hables con posibles auspiciantes.</p>' +
+        '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p><b>Para ejecutar tu plan</b>, habla con un asesor de Pro Motion: revisamos tu diagnóstico contigo y definimos los primeros pasos. <b>Si quieres ir más a fondo</b>, la <b>Auditoría ProMatch</b> ya no parte de lo que respondes: mira y escucha tus últimos videos de Instagram, uno por uno, y anota qué demuestra cada uno ante una marca. Recibes un informe en un enlace con:</p>' + dxAudL(1) +
         '<div class="dx-aud-precio"><b>USD 75 <small>IVA incluido</small></b></div>' +
         '<div class="dx-cta-btns"><button type="button" class="btn crema" data-carrito="auditoria-promatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>Quiero la Auditoría ProMatch completa</button><button type="button" class="btn rojo lg" data-dg-wa>Quiero ejecutar mi plan con un asesor <span class="chev">»</span></button></div>' +
         '<a class="dx-mas" href="../promatch/#como-funciona">Ver cómo funciona la Auditoría ProMatch »</a><a class="dx-mas dx-casos" href="../deportistas/#fichas">Quiero ver casos de deportistas con mejor puntaje »</a><button type="button" class="dg-atras" data-dg-otra>Volver a empezar</button></div>' +
@@ -1215,7 +1227,7 @@
           '</div>' +
           dxPlan(plan) +
           dxSig(porque, ofL, !esMarca) +
-          '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p>' + AUD + '</p>' +
+          '<div class="dg-cta dx-aud"><span class="lbl">Dos caminos</span><h4>Tu diagnóstico está completo. ¿Qué sigue?</h4><p>' + AUD + '</p>' + dxAudL(0) +
           '<div class="dx-aud-precio"><b>USD 75 <small>IVA incluido</small></b></div>' +
           '<div class="dx-cta-btns">' + '<button type="button" class="btn crema" data-carrito="auditoria-promatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>Quiero la Auditoría ProMatch completa</button>' +
           '<button type="button" class="btn rojo lg" data-dx-wa>Quiero ejecutar mi plan con un asesor <span class="chev">»</span></button></div>' +
