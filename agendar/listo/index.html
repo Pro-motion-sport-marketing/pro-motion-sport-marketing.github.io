@@ -138,25 +138,31 @@
 .ag-wa svg{width:22px;height:22px}
 .ag-firma{margin:22px 0 0;font-size:14px;color:rgba(255,238,222,.7)}
 /* ProMatch explicado y tabla comparativa */
-.ag-pm{position:relative;z-index:0;color:#FFFAF5;padding:74px 34px 34px 58px;font-size:16px;line-height:1.5}
-.ag-pm::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-color:transparent;border-width:70px 30px 30px 60px;border-image:url(../../assets/marca26/panel-tiza.webp) 24% 8% 10% 13% fill / 70px 30px 30px 60px stretch}
-.ag-pm .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:21px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 16px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
+.ag-pm{position:relative;background:#FFFAF5;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,3vw,44px);padding:clamp(26px,3.4vw,44px);align-items:center}
+.ag-pm::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
+.ag-pm .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:21px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 22px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
 .ag-pm .lbl::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
-.ag-pm p{margin:0;max-width:760px}
-.ag-pm h4{font-family:"Malevice",var(--epic);font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.1;color:#FFFAF5;margin:26px 0 14px}
-.ag-pm ol,.ag-pm ul{list-style:none;counter-reset:n;padding:0;margin:0 0 6px;display:grid;gap:18px 22px}
-.ag-pm ol{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
-.ag-pm ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ag-pm ul li{padding:0 0 0 16px;border-left:3px solid var(--rojo)}
-.ag-pm ul li::before{display:none}
-.ag-pm ol li{padding:2px 0 0 50px}
-.ag-pm p b{color:#fff}
-@media (max-width:1000px){.ag-pm ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ag-pm li{counter-increment:n;position:relative;font-size:15px;line-height:1.4;color:rgba(255,250,245,.88)}
-.ag-pm li::before{content:counter(n);position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;font-family:var(--epic);font-size:18px;color:#FFFAF5;background:var(--rojo);-webkit-mask:url(../../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../../assets/marca26/mancha.webp) center/100% 100% no-repeat}
-.ag-pm li b{display:block;font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:18px;line-height:1.05;color:#FFFAF5;margin-bottom:4px}
-.ag-pm .y{color:rgba(255,250,245,.92)}
-.ag-pm .y b{color:#fff;font-family:"Malevice",var(--epic);text-transform:uppercase;font-size:19px;margin-right:4px}
+.ag-pm h3{font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.5vw,32px);line-height:1.04;margin:0 0 18px;color:var(--negro)}
+.ag-pm h3 .l{display:block;white-space:nowrap}
+.ag-pm h3 .sub{color:var(--rojo)}
+.ag-pm .pm-t p{margin:0;font-size:18px;line-height:1.45;max-width:440px}
+.ag-pm .pm-t .rv,.ag-pm .h,.ag-pm .cap{font-family:var(--clash);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5E5752}
+.ag-pm .pm-t .rv{margin:26px 0 10px}
+.pm-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pm-chips li{font-weight:700;font-size:15px;line-height:1.1;padding:9px 13px;border:2px solid var(--negro);border-radius:4px;background:#fff}
+.pm-chips.r li{border-color:var(--rojo);color:var(--rojo)}
+.pm-r{background:var(--crema);padding:clamp(20px,2.4vw,30px);transform:rotate(.6deg);box-shadow:6px 6px 0 var(--negro)}
+.pm-r .cap{margin:0 0 14px}
+.pm-sc{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.pm-sc b{font-family:var(--epic);font-weight:400;font-size:clamp(64px,7vw,92px);line-height:.8;color:var(--rojo)}
+.pm-sc span{font-weight:700;font-size:16px;line-height:1.2;text-transform:uppercase}
+.pm-r .h{margin:0 0 8px}
+.pm-ok{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0}
+.pm-ok li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:2px dashed rgba(18,18,18,.18);font-size:17px}
+.pm-ok li::before{content:"✓";flex:none;display:grid;place-items:center;width:26px;height:26px;font-weight:800;font-size:14px;color:#FFFAF5;background:var(--rojo);-webkit-mask:url(../../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../../assets/marca26/mancha.webp) center/100% 100% no-repeat}
+.pm-ok b{font-weight:700}.pm-ok i{font-style:normal;margin-left:auto;font-size:15px;color:#5E5752;white-space:nowrap}
+.pm-r .lock{margin:18px 0 0;font-size:15px;line-height:1.35;color:#5E5752}
+@media (max-width:860px){.ag-pm{grid-template-columns:1fr;padding-top:34px}.pm-r{transform:none}.ag-pm .pm-t p{font-size:17px}.pm-ok li{font-size:16px}.pm-ok i{font-size:14px}.pm-chips li{font-size:14px;padding:8px 11px}}
 .ag-comp{position:relative;background:#FFFAF5;padding:8px 0 14px}
 .ag-comp::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
 .ag-comp table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -304,9 +310,6 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
  .ag-pq:nth-child(2){margin-left:6%}
  .ag-rp{font-size:17px}
  .ag-wa{font-size:14px;padding:13px 14px;margin:0}
- .ag-pm{padding:70px 22px 30px 44px}
- .ag-pm ol,.ag-pm ul{grid-template-columns:1fr;gap:14px}
- .ag-pm ol li{padding:2px 0 0 48px}
  .ag-comp th:nth-child(2),.ag-comp th:nth-child(3),.ag-comp td{width:82px}
  .ag-comp thead th{font-size:10.5px;padding:14px 2px 10px}
  .ag-comp thead th span{font-size:10px}
