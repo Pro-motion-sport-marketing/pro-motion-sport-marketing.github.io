@@ -142,9 +142,12 @@
 .ag-pm::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
 .ag-pm .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:21px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 22px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
 .ag-pm .lbl::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
-.ag-pm h3{font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.5vw,32px);line-height:1.04;margin:0 0 18px;color:var(--negro)}
+.ag-pm h3{font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:clamp(19.5px,2.5vw,32px);line-height:1.06;margin:0 0 18px;color:var(--negro)}
 .ag-pm h3 .l{display:block;white-space:nowrap}
 .ag-pm h3 .sub{color:var(--rojo)}
+.ag-pm .pm-t .no{font-weight:700;font-size:19px;line-height:1.25;margin:0 0 10px;max-width:none}
+.pm-ok li.f::before{content:"";background:none;border:2px dashed #9A928B;border-radius:50%;-webkit-mask:none;mask:none;width:22px;height:22px;margin:0 2px}
+.pm-ok li.f b{color:#5E5752}
 .ag-pm .pm-t p{margin:0;font-size:18px;line-height:1.45;max-width:440px}
 .ag-pm .pm-t .rv,.ag-pm .h,.ag-pm .cap{font-family:var(--clash);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5E5752}
 .ag-pm .pm-t .rv{margin:26px 0 10px}
@@ -154,7 +157,7 @@
 .pm-r{background:var(--crema);padding:clamp(20px,2.4vw,30px);transform:rotate(.6deg);box-shadow:6px 6px 0 var(--negro)}
 .pm-r .cap{margin:0 0 14px}
 .pm-sc{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.pm-sc b{font-family:var(--epic);font-weight:400;font-size:clamp(64px,7vw,92px);line-height:.8;color:var(--rojo)}
+.pm-sc b{font-family:var(--epic);font-weight:400;white-space:nowrap;font-size:clamp(40px,4.4vw,58px);line-height:.8;color:var(--rojo)}
 .pm-sc span{font-weight:700;font-size:16px;line-height:1.2;text-transform:uppercase}
 .pm-r .h{margin:0 0 8px}
 .pm-ok{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0}
@@ -397,19 +400,20 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
           <div class="ag-pm">
             <div class="pm-t">
               <span class="lbl">¿Qué es ProMatch?</span>
-              <h3><span class="l">No cuenta likes.</span><span class="l">Mide si estás <span class="sub">listo</span></span><span class="l sub">para una marca.</span></h3>
+              <p class="no">No mide tu viralidad ni tus seguidores.</p>
+              <h3><span class="l">Mide lo que puedes</span><span class="l sub">hacer por una marca.</span></h3>
               <p>Es nuestro software. Revisa tus últimos videos, uno por uno, como los revisaría una marca antes de apoyarte.</p>
               <p class="rv">Mira seis cosas</p>
               <ul class="pm-chips"><li>Cómo te comunicas</li><li>Cómo salen las marcas</li><li>Tu comunidad</li><li>Tu historia</li><li>Tu constancia</li><li>Tu alcance real</li></ul>
             </div>
             <div class="pm-r">
-              <p class="cap">Así se ve un resultado · Luis Cross, motocross</p>
-              <div class="pm-sc"><b>87</b><span>de 100<br>listo para una marca</span></div>
-              <p class="h">Lo que ya demuestra</p>
-              <ul class="pm-ok"><li><b>Habla a cámara</b><i>15 de 20 videos</i></li><li><b>Cuenta historias</b><i>16 de 20 videos</i></li><li><b>Está en eventos</b><i>10 de 20 videos</i></li></ul>
-              <p class="h">Empresas con las que encaja</p>
-              <ul class="pm-chips r"><li>Equipo de motocross</li><li>Motos y repuestos</li><li>Turismo y aire libre</li><li>Cooperativas y seguros</li></ul>
-              <p class="lock">Lo que le falta mostrar y su plan a 90 días solo los ve él.</p>
+              <p class="cap">Lo que recibes</p>
+              <div class="pm-sc"><b>0–100</b><span>Tu puntaje:<br>qué tan listo estás</span></div>
+              <p class="h">Lo que ya demuestras y lo que aún no se ve</p>
+              <ul class="pm-ok"><li><b>Hablar a cámara</b></li><li><b>Contar historias</b></li><li><b>Estar en eventos</b></li><li class="f"><b>Mostrar un producto</b><i>aún no se ve</i></li></ul>
+              <p class="h">Empresas con las que encajas</p>
+              <ul class="pm-chips r"><li>Las de tu deporte</li><li>Las que comparten tu mensaje</li><li>Las que buscan a tu público</li></ul>
+              <p class="lock">Y un plan a 30, 60 y 90 días con lo que te conviene mostrar primero.</p>
             </div>
           </div>
           <div class="ag-comp">
