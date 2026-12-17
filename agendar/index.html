@@ -137,6 +137,24 @@
 .ag-wa{font-size:16px;padding:14px 20px;display:inline-flex;align-items:center;gap:10px;margin-right:20px}
 .ag-wa svg{width:22px;height:22px}
 .ag-firma{margin:22px 0 0;font-size:14px;color:rgba(255,238,222,.7)}
+.ag-cmp{max-width:860px;margin:clamp(30px,4vw,48px) auto 0}
+.cm-v{position:relative;background:#FFFAF5;padding:12px;transform:rotate(-.6deg);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cm-v::after{content:"";position:absolute;inset:-8px;pointer-events:none;z-index:4;border:16px solid transparent;border-image:url(../assets/marca26/marco-crema.webp) 16% 8% 16% 8% / 16px stretch}
+.cm-v img{display:block;width:100%;height:auto;pointer-events:none}
+.cm-v img.antes{position:absolute;left:12px;top:12px;width:calc(100% - 24px);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cm-l{position:absolute;top:12px;bottom:12px;left:calc(12px + (100% - 24px) * var(--pn,.5));width:4px;margin-left:-2px;background:var(--rojo);z-index:2;pointer-events:none}
+.cm-l i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--rojo);color:#FFFAF5;font-style:normal;font-weight:800;font-size:18px;letter-spacing:.1em;box-shadow:0 0 0 4px #FFFAF5}
+.cm-e{position:absolute;top:22px;z-index:3;font-family:var(--epic);text-transform:uppercase;font-size:clamp(13px,1.5vw,17px);line-height:1;padding:8px 12px;pointer-events:none;transition:opacity .2s}
+.cm-e.a{left:22px;background:var(--negro);color:#FFFAF5}.cm-e.d{right:22px;background:var(--rojo);color:#FFFAF5}
+.ag-cmp.es-d .cm-e.a,.ag-cmp.es-a .cm-e.d{opacity:0}
+.cm-v input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:5}
+.cm-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:26px}
+.cm-c p{margin:0;font-size:17px;line-height:1.4;color:rgba(255,238,222,.9);transition:opacity .25s}
+.cm-c b{display:block;font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:20px;margin-bottom:6px;color:#FFFAF5}
+.cm-c .d b{color:var(--rojo)}
+.ag-cmp.es-d .cm-c .a,.ag-cmp.es-a .cm-c .d{opacity:.4}
+.cm-h{margin:18px 0 0;text-align:center;font-family:var(--clash);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,238,222,.7)}
+@media (max-width:640px){.cm-c{grid-template-columns:1fr;gap:16px}.cm-c p{font-size:16px}.cm-l i{width:40px;height:40px;font-size:15px}.cm-e{top:18px;padding:6px 9px}.cm-e.a{left:18px}.cm-e.d{right:18px}}
 /* ProMatch explicado y tabla comparativa */
 .ag-med{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:34px;padding:clamp(26px,3.4vw,44px) clamp(22px,3.4vw,44px) 0;background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema)}
 .ag-med .md-t{padding-bottom:clamp(26px,3.4vw,44px)}
@@ -385,9 +403,19 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
   <div class="wrap">
     <span class="ag-tag ag-tag-n">Lo que cambia</span>
     <h2 class="epic">De «te paso mis redes» a <em>un perfil que se entiende</em></h2>
-    <div class="ag-ad-g">
-      <figure><img src="../assets/img/pc_antes.webp" alt="El perezoso le entrega a la marca un montón de fotos, trofeos y capturas sueltas" width="1200" height="896" loading="lazy"><figcaption><b>Hoy</b>Fotos, métricas y logros sueltos. La marca no tiene tiempo de armar el rompecabezas.</figcaption></figure>
-      <figure><img src="../assets/img/pc_despues.webp" alt="La marca revisa en su tableta el perfil comercial del perezoso y lo entiende" width="1200" height="896" loading="lazy"><figcaption><b>Desde la sesión</b>Un enlace con a quién llegas, dónde compites y qué puedes mover para una marca.</figcaption></figure>
+    <div class="ag-cmp" id="ag-cmp" style="--p:50%">
+      <div class="cm-v">
+        <img src="../assets/img/pc_despues.webp" alt="La marca revisa en su tableta el perfil comercial del perezoso y lo entiende" width="1200" height="896" loading="lazy">
+        <img class="antes" src="../assets/img/pc_antes.webp" alt="El perezoso le entrega a la marca un montón de fotos, trofeos y capturas sueltas" width="1200" height="896" loading="lazy">
+        <span class="cm-e a">Hoy</span><span class="cm-e d">Desde la sesión</span>
+        <span class="cm-l" aria-hidden="true"><i>‹ ›</i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Mueve para comparar: hoy frente a desde la sesión">
+      </div>
+      <div class="cm-c">
+        <p class="a"><b>Hoy</b>Fotos, métricas y logros sueltos. La marca no tiene tiempo de armar el rompecabezas.</p>
+        <p class="d"><b>Desde la sesión</b>Un enlace con a quién llegas, dónde compites y qué puedes mover para una marca.</p>
+      </div>
+      <p class="cm-h">Mueve la línea de un lado al otro</p>
     </div>
   </div>
 </section>
@@ -566,6 +594,15 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff1d27f1faf04225971fa42287471bbe"}'></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
+(function(){var c=document.getElementById('ag-cmp');if(!c)return;var v=c.querySelector('.cm-v'),r=c.querySelector('input'),t=false;
+function pon(p){p=Math.max(0,Math.min(100,p));c.style.setProperty('--p',p+'%');c.style.setProperty('--pn',p/100);r.value=p;c.classList.toggle('es-a',p>72);c.classList.toggle('es-d',p<28)}
+function de(e){var b=v.getBoundingClientRect();pon((e.clientX-b.left-12)/(b.width-24)*100)}
+r.addEventListener('input',function(){t=true;pon(+r.value)});
+v.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons){t=true;de(e)}});
+v.addEventListener('pointerdown',function(e){t=true;de(e)});
+pon(50);
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var o=new IntersectionObserver(function(x){if(!x[0].isIntersecting)return;o.disconnect();var t0=null;function f(n){if(t)return;if(!t0)t0=n;var k=(n-t0)/2600;if(k>=1){pon(50);return}pon(50+38*Math.sin(k*Math.PI*2));requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.5});o.observe(v)}
+})();
 var PR={'perfil-comercial':{EC:75,EXT:70,antes:200,min:45,n:'Perfil comercial 2027'},'perfil-promatch':{EC:135,EXT:125,antes:350,min:60,n:'Perfil ProMatch 2027'}};
 var st={serv:null,fecha:null,hora:null,dias:[],paso:1};
 var DS=['dom','lun','mar','mié','jue','vie','sáb'],MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
