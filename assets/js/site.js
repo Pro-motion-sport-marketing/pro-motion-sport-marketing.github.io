@@ -66,7 +66,9 @@
     var g = document.createElement('div'); g.className = 'dx-gate';
     g.innerHTML = '<span class="lbl">Hay más</span>' +
       '<h4>Mira tu diagnóstico completo</h4>' +
-      '<p>Ya viste tu puntaje, tus ventajas y tu prioridad número uno. En el diagnóstico completo analizamos además tus <b>oportunidades, tus riesgos, lo que leemos al cruzar tus respuestas, el plan paso a paso de cada prioridad y cuál es tu siguiente paso, con su porqué</b>. Dinos si prefieres correo o WhatsApp y lo ves aquí mismo, al instante.</p>' +
+      '<p>Ya viste tu puntaje, tus ventajas y tu prioridad número uno. Te falta ver:</p>' +
+      '<ul class="dx-gate-l">' + (d.perfil === 'marca' ? '' : '<li>Cómo te vería hoy una marca</li>') + '<li>Tus oportunidades y tus riesgos, con su salida</li><li>Tu plan, paso a paso</li><li>Tu siguiente paso, y por qué</li></ul>' +
+      '<p class="dx-gate-n">Dinos dónde te escribimos y lo ves aquí mismo, al instante.</p>' +
       '<div class="dx-gate-f">' +
         '<label>Tu nombre<input type="text" name="_gx_nombre" maxlength="80" autocomplete="name" placeholder="Ej.: Ana Pérez"></label>' +
         '<div class="dx-gate-canal" role="radiogroup" aria-label="¿Por dónde te escribimos?">' +
@@ -925,7 +927,18 @@
       atras.hidden = paso === 1;
       sig.innerHTML = paso < 3 ? 'Siguiente <span class="chev">»</span>' : 'Ver mi diagnóstico <span class="chev">»</span>';
       aviso.textContent = '';
+      var tip = lado && $('.dx-tip-g', lado), TT = lado ? JSON.parse(lado.dataset.tips || '[]') : [];
+      if (tip && TT[paso - 1]) { tip.textContent = TT[paso - 1]; tip.classList.remove('nuevo'); void tip.offsetWidth; tip.classList.add('nuevo'); }
     }
+    /* Lectura en vivo (solo donde el formulario trae el panel lateral: página del Diagnosticador) */
+    var lado = $('.dx-lado', diag);
+    function vivo() {
+      if (!lado) return;
+      var r = calc();
+      anilloDep($('.dx-ring', lado), r.total);
+      $$('.dx-vivo li', lado).forEach(function (li) { var n = r.D[li.dataset.k] || 0; $('em', li).style.width = n + '%'; li.classList.toggle('ok', n >= 55); });
+    }
+    diag.addEventListener('change', vivo); diag.addEventListener('input', vivo);
     function calc() {
       var cap = function (x) { return Math.max(0, Math.min(100, Math.round(x))); };
       var et = idx('etapa', ['En formación', 'Amateur competitivo', 'Profesional nacional', 'Internacional']);
@@ -1095,8 +1108,8 @@
           '\n\n*Siguiente paso*\nQuiero conversar con un asesor para poner en marcha la oferta recomendada. Si conviene, también quiero saber más de la Auditoría ProMatch.';
         abrirWA(msg);
       };
-      $('[data-dg-otra]', res).onclick = function () { diag.reset(); res.innerHTML = ''; paso = 1; $('.dg-nav', diag).hidden = false; $('.dg-top', diag).hidden = false; mostrar(); diag.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      pasos.forEach(function (f) { f.hidden = true; }); $('.dg-nav', diag).hidden = true; $('.dg-top', diag).hidden = true;
+      $('[data-dg-otra]', res).onclick = function () { diag.reset(); diag.classList.remove('dx-hecho'); vivo(); res.innerHTML = ''; paso = 1; $('.dg-nav', diag).hidden = false; $('.dg-top', diag).hidden = false; mostrar(); diag.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      pasos.forEach(function (f) { f.hidden = true; }); $('.dg-nav', diag).hidden = true; $('.dg-top', diag).hidden = true; diag.classList.add('dx-hecho');
       res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     sig.addEventListener('click', function () {
