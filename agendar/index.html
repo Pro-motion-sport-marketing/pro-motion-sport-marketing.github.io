@@ -32,10 +32,10 @@
 .ag-sellos li:nth-child(odd){transform:rotate(-1.2deg)}.ag-sellos li:nth-child(even){transform:rotate(1deg)}
 .ag-sellos li::before{content:"✓ ";color:var(--rojo);font-weight:800}
 .ag-hero .btn{margin-top:28px}
-.ag-vis{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;justify-self:center}
-.ag-vis::before{content:"";position:absolute;left:6%;right:2%;bottom:4%;aspect-ratio:1;border-radius:50%;background:var(--rojo)}
-.ag-vis img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
-.ag-vis .ag-chip{position:absolute;right:0;top:6%;transform:rotate(3deg);font-family:var(--epic);text-transform:uppercase;font-size:clamp(13px,1.3vw,16px);font-weight:400}
+.ag-vis{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;justify-self:center;clip-path:inset(-50% -50% 0 -50%)}
+.ag-vis::before{content:"";position:absolute;left:1%;width:92%;aspect-ratio:1;bottom:-24%;border-radius:50%;background:var(--rojo)}
+.ag-vis::after{content:"";position:absolute;left:-6%;right:-6%;bottom:0;height:6px;background:var(--negro);border-radius:4px;transform:rotate(-.5deg)}
+.ag-vis img{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);height:100%;width:auto;max-width:none}
 /* antes / después */
 .ag-ad{background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema);padding:clamp(56px,7vw,96px) 0}
 .ag-ad h2{font-size:clamp(30px,4vw,54px);line-height:.98;max-width:760px}
@@ -130,6 +130,115 @@
 .ag-wa{margin-top:26px;font-size:17px;padding:16px 26px;display:inline-flex;align-items:center;gap:10px}
 .ag-wa svg{width:24px;height:24px}
 .ag-firma{margin:16px 0 0;font-size:14px;color:rgba(255,231,201,.7)}
+
+main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
+/* recorrido de 3 pasos */
+.ag-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 8px;padding-top:4px}
+.ag-track::before{content:"";position:absolute;left:16.6%;right:16.6%;top:25px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 60 2, 110 9, 160 5 S 260 3, 298 6' stroke='%23121212' stroke-width='3' fill='none' stroke-linecap='round' stroke-dasharray='9 7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ag-track li{list-style:none;display:grid;justify-items:center;gap:6px;position:relative;font-size:14px;font-weight:700;text-align:center;color:#6B635D}
+.ag-track i{display:grid;place-items:center;width:44px;height:44px;font-style:normal;font-family:var(--epic);font-size:20px;color:var(--negro);background:#FFFAF5;position:relative;z-index:1}
+.ag-track i::after{content:"";position:absolute;inset:-3px;border:7px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 7px stretch}
+.ag-track li.actual{color:var(--negro)}
+.ag-track li.actual i{background:var(--rojo);color:#FFFAF5;-webkit-mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;width:52px;height:52px;margin-top:-4px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.ag-track li.actual i::after,.ag-track li.hecho i::after{display:none}
+.ag-track li.hecho{color:var(--negro);cursor:pointer}
+.ag-track li.hecho i{background:var(--negro);color:#FFFAF5;-webkit-mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat}
+@keyframes pop{from{transform:scale(.4) rotate(-30deg)}}
+/* cada paso: Espid pregunta en un globo de tiza */
+.ag-st{scroll-margin-top:96px}
+.ag-st.futuro,.ag-st:not(.actual) .ag-q,.ag-st:not(.actual) .ag-cuerpo,.ag-st:not(.hecho) .ag-hecho{display:none}
+.ag-st.actual .ag-cuerpo{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
+.ag-st.actual .ag-q{animation:entra .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}}
+.ag-cuerpo{display:grid;gap:22px}
+.ag-q{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:0 6px;margin:26px 0 6px}
+.ag-q img{height:clamp(170px,17vw,230px);width:auto;margin-top:40px}
+.ag-g{position:relative;z-index:0;justify-self:start;margin:0;padding:.75em 1.3em 1.9em 2.6em;color:#FFFAF5;max-width:560px}
+.ag-g::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(-1);border-style:solid;border-color:transparent;border-width:0 2.1em 0 .6em;border-image:url(../assets/marca26/globo-tiza.webp) 0 28% 0 7% fill / 0 2.1em 0 .6em stretch}
+.ag-g b{display:block;font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.8vw,36px);line-height:1}
+.ag-g small{display:block;font-size:15px;line-height:1.35;margin-top:6px;color:rgba(255,250,245,.82)}
+.ag-hecho{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FFFAF5;padding:14px 18px;margin-top:14px;font-size:16px}
+.ag-hecho::after{content:"";position:absolute;inset:-5px;pointer-events:none;border:9px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 9px stretch}
+.ag-hecho .ok{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--rojo);color:#FFFAF5;font-weight:800;-webkit-mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat}
+.ag-hecho span:nth-child(2){flex:1 1 200px}
+.ag-hecho button{position:relative;z-index:1;font:inherit;font-weight:700;font-size:15px;color:var(--rojo);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* precio a mano */
+.ag-serv .pr s{background:none}
+.ag-serv .pr s::after{left:-12%;right:-12%;top:30%;height:.55em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 30 10, 62 9, 97 4' stroke='%23E61E32' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 18 C 40 12, 70 11, 95 8' stroke='%23E61E32' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:none}
+.ag-serv .ahorro{position:relative;z-index:0;display:inline-block;align-self:center;font-family:"Malevice",var(--epic);font-weight:700;font-size:15px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .8em;margin-left:.5em;transform:rotate(-4deg);text-transform:uppercase;white-space:nowrap}
+.ag-serv .ahorro::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
+.ag-plazo .cuenta{grid-column:1/-1;justify-self:start;font-family:"Malevice",var(--epic);font-weight:700;font-size:clamp(19px,2vw,24px);text-transform:uppercase;line-height:1;background:#FFFAF5;color:var(--rojo);padding:6px 12px 4px;transform:rotate(-2deg);margin-top:4px}
+.ag-serv .pr b{order:1}.ag-serv .pr s{order:2}.ag-serv .pr::before{content:"";order:3;flex-basis:100%;height:0}.ag-serv .pr .ahorro{order:4;margin:0 0 4px .45em}.ag-serv .pr small{order:5}
+/* calendario: el día se encierra a mano y la hora se subraya con brocha */
+.ag-dia[aria-pressed=true]{background:#FFFAF5;color:var(--rojo)}
+.ag-dia[aria-pressed=true]::after{opacity:1;inset:-10px -6px;border:0;background:var(--rojo);-webkit-mask:url(../assets/links/marca/circulo.webp) center/100% 100% no-repeat;mask:url(../assets/links/marca/circulo.webp) center/100% 100% no-repeat;animation:circula .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes circula{from{opacity:0;transform:scale(1.35) rotate(-25deg)}}
+.ag-hora[aria-pressed=true]{background:#FFFAF5;color:var(--rojo)}
+.ag-hora[aria-pressed=true]::after{opacity:1}
+.ag-hora[aria-pressed=true]::before{content:"";position:absolute;left:14%;right:14%;bottom:5px;height:9px;background:var(--rojo);-webkit-mask:url(../assets/links/marca/subraya.webp) center/100% 100% no-repeat;mask:url(../assets/links/marca/subraya.webp) center/100% 100% no-repeat;animation:subraya .35s ease-out both}
+@keyframes subraya{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ag-form fieldset{grid-column:1/-1;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.ag-form legend{font-family:"Malevice",var(--epic);font-weight:700;font-size:19px;color:var(--rojo);text-transform:uppercase;padding:0;margin:4px 0 8px;transform:rotate(-1.5deg)}
+.ag-form fieldset+fieldset{margin-top:14px}
+/* lo que recibes: el celular con el perfil real */
+.ag-tel{background:var(--crema) url(../assets/marca26/tx-crema.webp) center/cover;background-blend-mode:multiply;padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+.ag-tel .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1080px}
+.ag-tel h2{font-size:clamp(34px,4.6vw,60px);line-height:.95;margin:10px 0 0}
+.ag-tel h2 .box{white-space:nowrap}
+.ag-tel .lead{margin-top:20px;max-width:520px}
+.ag-tel .ver{display:inline-block;margin-top:18px;font-weight:700;color:var(--rojo)}
+.ag-esc{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:70px 0 6px}
+.ag-esc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--negro);border-radius:4px;transform:rotate(-.5deg)}
+.ag-cel{position:relative;flex:none;width:clamp(230px,22vw,270px);aspect-ratio:9/19;background:var(--negro);border-radius:38px;padding:11px;box-shadow:10px 10px 0 var(--rojo);transform:rotate(-2deg);margin-bottom:4px}
+.ag-cel::before{content:"";position:absolute;z-index:2;top:17px;left:50%;width:30%;height:16px;margin-left:-15%;background:var(--negro);border-radius:10px}
+.ag-pant{width:100%;height:100%;border-radius:28px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:#1c1c1c}
+.ag-pant::-webkit-scrollbar{display:none}
+.ag-pant img{display:block;width:100%;height:auto}
+.ag-esp{position:relative;flex:none;margin-left:-16px;z-index:1}
+.ag-esp img{display:block;height:clamp(380px,36vw,450px);width:auto}
+.ag-esp .ag-g{position:absolute;bottom:100%;left:34%;width:230px;margin-bottom:-14px;padding:.7em 1.1em 1.8em 2.3em}
+.ag-esp .ag-g b{font-size:clamp(18px,1.7vw,21px);line-height:1.05}
+.ag-esp .ag-g.cambia{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.ag-caps{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;counter-reset:c}
+.ag-caps button{position:relative;font:inherit;font-size:14px;font-weight:700;color:var(--negro);background:#FFFAF5;border:0;padding:7px 12px 6px;cursor:pointer}
+.ag-caps button::after{content:"";position:absolute;inset:-4px;pointer-events:none;border:8px solid transparent;border-image:url(../assets/marca26/marco.webp) 16% 8% 16% 8% / 8px stretch}
+.ag-caps li:nth-child(odd) button{transform:rotate(-1deg)}.ag-caps li:nth-child(even) button{transform:rotate(.8deg)}
+.ag-caps button[aria-current=true]{background:var(--negro);color:#FFFAF5}
+@media (max-width:1200px){.ag-esp .ag-g{left:auto;right:-12px;width:200px}}
+/* barra fija en celular */
+.ag-barra{display:none}
+@media (max-width:860px){
+ .ag-barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--negro) url(../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:#FFFAF5;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+ .ag-barra.ver{transform:none;visibility:visible;transition:transform .3s}
+ .ag-barra div{flex:1;min-width:0;font-size:13px;line-height:1.25}
+ .ag-barra b{display:block;font-family:var(--epic);font-weight:400;font-size:20px;text-transform:uppercase}
+ .ag-barra .btn{padding:13px 16px 11px;font-size:15px}
+ .ag-res{padding-bottom:110px}
+ .ag-tel .wrap{grid-template-columns:1fr}
+ .ag-esc{max-width:420px;margin:0 auto;width:100%}
+}
+@media (max-width:480px){
+ .ag-q{grid-template-columns:76px minmax(0,1fr)}
+ .ag-q img{height:136px;margin-top:40px;justify-self:center}
+ .ag-g{padding:.7em 1em 1.8em 2.2em}
+ .ag-g b{font-size:22px}
+ .ag-g small{font-size:14px}
+ .ag-track li{font-size:12px}
+ .ag-form fieldset{grid-template-columns:1fr}
+ .ag-esc{justify-content:flex-start;padding-top:64px}
+ .ag-cel{width:172px;border-radius:30px;padding:8px}
+ .ag-cel::before{top:13px;height:12px}
+ .ag-pant{border-radius:23px}
+ .ag-esp img{height:290px}
+ .ag-esp .ag-g{left:auto;right:-16px;width:150px;padding:.6em .9em 1.7em 2em}
+ .ag-esp .ag-g b{font-size:15px}
+ .ag-caps button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.ag-st.actual .ag-cuerpo,.ag-st.actual .ag-q,.ag-dia[aria-pressed=true]::after,.ag-hora[aria-pressed=true]::before,.ag-track i{animation:none!important}}
+.ag-sellado{position:relative;padding-right:clamp(0px,14vw,170px)}
+.ag-sello{position:absolute;right:0;top:50%;font-family:var(--epic);text-transform:uppercase;font-size:clamp(20px,2.6vw,30px);line-height:1;color:var(--rojo);border:4px solid var(--rojo);padding:8px 12px 5px;transform:translateY(-50%) rotate(-12deg);opacity:.92;-webkit-mask:url(../assets/marca26/tx-crema.webp) center/300px;animation:sello .45s cubic-bezier(.3,1.5,.5,1) .3s both}
+@keyframes sello{from{opacity:0;transform:translateY(-50%) rotate(-12deg) scale(2.4)}}
+@media (max-width:600px){.ag-sellado{padding-right:0;padding-top:58px}.ag-sello{top:0;right:auto;left:0;transform:rotate(-8deg)}@keyframes sello{from{opacity:0;transform:rotate(-8deg) scale(2.4)}}}
 [hidden]{display:none!important}
 .ag>h1,.ag>div>h1{font-size:clamp(38px,6vw,68px);line-height:.95}
 .ag-resumen>a{color:#fff}
@@ -137,13 +246,14 @@
  .ag-hero .wrap{grid-template-columns:1fr}
  .ag-vis{max-width:340px;order:-1;margin-bottom:-10px}
  .ag-servs,.ag-ad-g{grid-template-columns:1fr}
- .ag-dudas .wrap{grid-template-columns:118px minmax(0,1fr);gap:0 14px;align-items:end}
+ .ag-dudas .wrap{grid-template-columns:132px minmax(0,1fr);gap:0 10px;align-items:end}
  .ag-dt{display:contents}
  .ag-dudas .ag-tag-n,.ag-dt h2,.ag-dt .lead,.ag-firma{grid-column:1/-1}
- .ag-dv{grid-column:1;grid-row:4;max-width:none;aspect-ratio:1/1.6;margin-top:18px}
- .ag-dv::before{left:-12%;width:124%;bottom:-18%}
- .ag-dv img{height:92%;transform:translateX(-62%)}
- .ag-wa{grid-column:2;grid-row:4;align-self:center;margin:18px 0 0;font-size:15px;padding:14px 16px}
+ .ag-dv{grid-column:1;grid-row:4;max-width:none;aspect-ratio:auto;height:260px;margin-top:22px;clip-path:none}
+ .ag-dv::before{display:none}
+ .ag-dv::after{left:-40px;right:-100vw;height:5px}
+ .ag-dv img{height:250px;left:0;transform:none}
+ .ag-wa{grid-column:2;grid-row:4;align-self:end;justify-self:stretch;margin:0 0 22px;font-size:14px;padding:14px 12px;gap:8px;position:relative;z-index:1}
  .ag-form{grid-template-columns:1fr}
 }
 @media (max-width:480px){
@@ -196,43 +306,80 @@
   </div>
 </section>
 
+<section class="ag-tel">
+  <div class="wrap">
+    <div>
+      <span class="ag-tag ag-tag-n">Lo que recibes</span>
+      <h2 class="epic">Así se ve un perfil <span class="box">publicado</span></h2>
+      <p class="lead">Este es el de Luis Cross, piloto de motocross de Cañar que compite con un solo brazo. Su historia, sus números, quién lo sigue y con qué marcas encaja, en un solo enlace. El tuyo queda igual en promotionec.com, 24 horas después de la sesión.</p>
+      <ol class="ag-caps" id="ag-caps"></ol>
+      <a class="ver" href="../deportistas/luis-cross/" target="_blank" rel="noopener">Ver el perfil completo de Luis »</a>
+    </div>
+    <div class="ag-esc">
+      <div class="ag-cel"><div class="ag-pant" id="ag-pant" tabindex="0" aria-label="Perfil comercial de Luis Cross en un celular"><img src="../assets/img/perfil_luis_movil.webp" alt="Perfil comercial de Luis Cross en promotionec.com: portada, números, historia, audiencia, países y sectores compatibles" width="600" height="11230" loading="lazy"></div></div>
+      <div class="ag-esp"><img src="../assets/img/espid_lean.webp" alt="Espid apoyado en el celular explica cada parte del perfil" width="498" height="900" loading="lazy"><p class="ag-g" aria-live="polite"><b id="ag-narra">Primero, quién es y qué hace</b></p></div>
+    </div>
+  </div>
+</section>
+
 <section class="ag-res" id="reserva">
   <div class="wrap">
     <div class="ag">
-      <div class="ag-paso"><i>1</i><h2 class="epic">Elige tu perfil</h2></div>
-      <div class="ag-plazo"><b>Reserva hasta el 31 de diciembre</b><span>Te quedas con el precio de lanzamiento aunque tu sesión sea en enero. Si lo necesitas ya, hay horarios desde mañana.</span></div>
-      <div class="ag-servs" id="ag-servs">
-        <button type="button" class="ag-serv" data-serv="perfil-comercial" aria-pressed="false"><span class="n">Perfil comercial</span><span class="min">Sesión de 45 min</span><img class="ic" src="../assets/img/herr_dossier.webp" alt="" width="240" height="223"><span class="d">Tu año ordenado: dónde compites, tus resultados, tu audiencia y las marcas que te acompañaron, escrito para que una marca lo entienda.</span><span class="pr"><b>USD <i data-pr="perfil-comercial">75</i></b><s>150</s><small data-iva>IVA incluido · desde el 1 de enero cuesta USD 150</small></span><span class="elegir">Elegir este »</span></button>
-        <button type="button" class="ag-serv" data-serv="perfil-promatch" aria-pressed="false"><span class="reco">El más completo</span><span class="n">Perfil ProMatch</span><span class="min">Sesión de 60 min</span><img class="ic" src="../assets/img/boar_magnify.webp" alt="" width="710" height="900"><span class="d">Todo lo del perfil comercial más la lectura ProMatch: qué tan listo estás para una marca y con qué sectores encajas mejor.</span><span class="pr"><b>USD <i data-pr="perfil-promatch">120</i></b><s>200</s><small data-iva>IVA incluido · desde el 1 de enero cuesta USD 200</small></span><span class="elegir">Elegir este »</span></button>
+      <ol class="ag-track" id="ag-track"><li data-n="1" class="actual"><i>1</i>Tu perfil</li><li data-n="2"><i>2</i>Día y hora</li><li data-n="3"><i>3</i>Datos y pago</li></ol>
+
+      <div class="ag-st actual" id="st1">
+        <div class="ag-q"><img src="../assets/img/espid_present.webp" alt="" width="459" height="900"><p class="ag-g"><b>¿Cuál perfil necesitas?</b><small>Los dos quedan listos 24 horas después de la sesión.</small></p></div>
+        <div class="ag-hecho"><span class="ok">✓</span><span id="h1"></span><button type="button" data-ir="1">Cambiar</button></div>
+        <div class="ag-cuerpo">
+          <div class="ag-plazo"><b>Reserva hasta el 31 de diciembre</b><span>Te quedas con el precio de lanzamiento aunque tu sesión sea en enero. Si lo necesitas ya, hay horarios desde mañana.</span><span class="cuenta" id="ag-cuenta" hidden></span></div>
+          <div class="ag-servs" id="ag-servs">
+            <button type="button" class="ag-serv" data-serv="perfil-comercial" aria-pressed="false"><span class="n">Perfil comercial</span><span class="min">Sesión de 45 min</span><img class="ic" src="../assets/img/herr_dossier.webp" alt="" width="240" height="223"><span class="d">Tu año ordenado: dónde compites, tus resultados, tu audiencia y las marcas que te acompañaron, escrito para que una marca lo entienda.</span><span class="pr"><b>USD <i data-pr="perfil-comercial">75</i></b><s>150</s><span class="ahorro" data-ah="perfil-comercial">Ahorras 75</span><small data-iva>IVA incluido · desde el 1 de enero cuesta USD 150</small></span><span class="elegir">Elegir este »</span></button>
+            <button type="button" class="ag-serv" data-serv="perfil-promatch" aria-pressed="false"><span class="reco">El más completo</span><span class="n">Perfil ProMatch</span><span class="min">Sesión de 60 min</span><img class="ic" src="../assets/img/boar_magnify.webp" alt="" width="710" height="900"><span class="d">Todo lo del perfil comercial más la lectura ProMatch: qué tan listo estás para una marca y con qué sectores encajas mejor.</span><span class="pr"><b>USD <i data-pr="perfil-promatch">120</i></b><s>200</s><span class="ahorro" data-ah="perfil-promatch">Ahorras 80</span><small data-iva>IVA incluido · desde el 1 de enero cuesta USD 200</small></span><span class="elegir">Elegir este »</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="ag-paso" id="ag-p2" hidden><i>2</i><h2 class="epic">Elige día y hora<small>Hora de Ecuador · lunes a viernes</small></h2></div>
-      <div class="ag-cal" id="ag-cal" hidden>
-        <div class="ag-dias" id="ag-dias"></div>
-        <p class="ag-hl" id="ag-hl"></p>
-        <div class="ag-horas" id="ag-horas"></div>
+      <div class="ag-st futuro" id="st2">
+        <div class="ag-q"><img src="../assets/img/espid_binoculars.webp" alt="" width="416" height="900"><p class="ag-g"><b>¿Cuándo nos vemos?</b><small>Por videollamada · hora de Ecuador · lunes a viernes</small></p></div>
+        <div class="ag-hecho"><span class="ok">✓</span><span id="h2"></span><button type="button" data-ir="2">Cambiar</button></div>
+        <div class="ag-cuerpo">
+          <div class="ag-cal" id="ag-cal">
+            <div class="ag-dias" id="ag-dias"></div>
+            <p class="ag-hl" id="ag-hl"></p>
+            <div class="ag-horas" id="ag-horas"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="ag-paso" id="ag-p3" hidden><i>3</i><h2 class="epic">Tus datos</h2></div>
-      <form class="ag-form" id="ag-form" hidden>
-        <label class="ancho">¿Dónde estás?<select id="ag-pais"><option value="EC">Ecuador (precio con IVA incluido)</option><option value="EXT">Otro país (sin IVA)</option></select></label>
-        <label>Nombre completo<input id="f-nombre" required maxlength="120" autocomplete="name"></label>
-        <label><span id="l-id">Cédula o RUC (para tu factura)</span><input id="f-id" required maxlength="20"></label>
-        <label>Correo<input id="f-correo" type="email" required maxlength="120" autocomplete="email"></label>
-        <label>WhatsApp<input id="f-tel" type="tel" required maxlength="20" autocomplete="tel"></label>
-        <label class="ancho">Dirección<input id="f-dir" required maxlength="160" autocomplete="street-address"></label>
-        <label id="w-paisn" hidden>País<input id="f-paisn" maxlength="60"></label>
-        <label>Tu deporte o disciplina<input id="f-dep" maxlength="80"></label>
-        <label>Tu Instagram<input id="f-ig" maxlength="80" placeholder="@usuario"></label>
-        <label class="ancho">¿Algo que deba saber antes? (opcional)<textarea id="f-notas" rows="2" maxlength="600"></textarea></label>
-        <div class="ancho ag-resumen"><span class="ag-tag">Tu reserva</span><div id="ag-resumen"></div></div>
-        <p class="ancho" style="margin:0;font-size:15px;color:#5E5752">Tu hora queda apartada 30 minutos mientras pagas. Se confirma cuando el pago se aprueba y te llega un correo con todo.</p>
-        <div class="ancho"><button class="btn rojo" type="submit" id="ag-pagar">Pagar y reservar »</button></div>
-        <p class="ancho ag-aviso" id="ag-aviso" aria-live="polite"></p>
-      </form>
-</div>
+      <div class="ag-st futuro" id="st3">
+        <div class="ag-q"><img src="../assets/img/espid_edita.webp" alt="" width="391" height="900"><p class="ag-g"><b>Cuéntame de&nbsp;ti</b><small>Con esto preparo tu sesión y tu factura.</small></p></div>
+        <div class="ag-cuerpo">
+          <form class="ag-form" id="ag-form">
+            <fieldset><legend>Sobre ti</legend>
+              <label>Nombre completo<input id="f-nombre" required maxlength="120" autocomplete="name"></label>
+              <label>WhatsApp<input id="f-tel" type="tel" required maxlength="20" autocomplete="tel"></label>
+              <label>Correo<input id="f-correo" type="email" required maxlength="120" autocomplete="email"></label>
+              <label>Tu Instagram<input id="f-ig" maxlength="80" placeholder="@usuario"></label>
+              <label class="ancho">Tu deporte o disciplina<input id="f-dep" maxlength="80"></label>
+              <label class="ancho">¿Algo que deba saber antes? (opcional)<textarea id="f-notas" rows="2" maxlength="600"></textarea></label>
+            </fieldset>
+            <fieldset><legend>Para tu factura</legend>
+              <label class="ancho">¿Dónde estás?<select id="ag-pais"><option value="EC">Ecuador (precio con IVA incluido)</option><option value="EXT">Otro país (sin IVA)</option></select></label>
+              <label><span id="l-id">Cédula o RUC</span><input id="f-id" required maxlength="20"></label>
+              <label id="w-paisn" hidden>País<input id="f-paisn" maxlength="60"></label>
+              <label class="ancho">Dirección<input id="f-dir" required maxlength="160" autocomplete="street-address"></label>
+            </fieldset>
+            <div class="ancho ag-resumen"><span class="ag-tag">Tu reserva</span><div id="ag-resumen"></div></div>
+            <p class="ancho" style="margin:0;font-size:15px;color:#5E5752">Tu hora queda apartada 30 minutos mientras pagas. Se confirma cuando el pago se aprueba y te llega un correo con todo.</p>
+            <div class="ancho"><button class="btn rojo" type="submit" id="ag-pagar">Pagar y reservar »</button></div>
+            <p class="ancho ag-aviso" id="ag-aviso" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+<div class="ag-barra" id="ag-barra" aria-hidden="true"><div><b id="ag-bp"></b><span id="ag-bd"></span></div><button type="button" class="btn rojo" id="ag-bb" tabindex="-1"></button></div>
 
 <section class="ag-dudas">
   <div class="wrap">
@@ -278,15 +425,28 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff1d27f1faf04225971fa42287471bbe"}'></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
-var PR={'perfil-comercial':{EC:75,EXT:70,min:45,n:'Perfil comercial 2027'},'perfil-promatch':{EC:120,EXT:110,min:60,n:'Perfil ProMatch 2027'}};
-var st={serv:null,fecha:null,hora:null,dias:[]};
+var PR={'perfil-comercial':{EC:75,EXT:70,antes:150,min:45,n:'Perfil comercial 2027'},'perfil-promatch':{EC:120,EXT:110,antes:200,min:60,n:'Perfil ProMatch 2027'}};
+var st={serv:null,fecha:null,hora:null,dias:[],paso:1};
 var DS=['dom','lun','mar','mié','jue','vie','sáb'],MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function f(fecha){var d=new Date(fecha+'T12:00:00Z');return {dow:DS[d.getUTCDay()],dia:d.getUTCDate(),mes:MS[d.getUTCMonth()]}}
 function largo(fecha){return new Date(fecha+'T12:00:00Z').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
 function fin(h,m){var t=+h.slice(0,2)*60+ +h.slice(3)+m;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function pais(){return $('ag-pais').value}
-function precios(){var x=pais()==='EXT';document.querySelectorAll('[data-pr]').forEach(function(e){e.textContent=PR[e.dataset.pr][pais()]});document.querySelectorAll('[data-iva]').forEach(function(e,i){e.textContent=(x?'Sin IVA':'IVA incluido')+' · desde el 1 de enero cuesta USD '+(i?200:150)})}
-function resumen(){if(!st.serv||!st.hora){$('ag-resumen').innerHTML='<p style="margin:0">Elige día y hora.</p>';return}var p=PR[st.serv];$('ag-resumen').innerHTML='<dl><dt>Perfil</dt><dd><b>'+p.n+'</b></dd><dt>Día</dt><dd>'+largo(st.fecha)+'</dd><dt>Hora</dt><dd>'+st.hora+' a '+fin(st.hora,p.min)+' (Ecuador) · videollamada</dd><dt>Total</dt><dd><b>USD '+p[pais()]+'</b>'+(pais()==='EC'?' con IVA incluido':'')+'</dd><dt>Entrega</dt><dd>Tu perfil listo 24 horas después de la sesión</dd></dl>'}
+function precio(s){return PR[s][pais()]}
+// cuenta regresiva con la fecha real (hora de Ecuador)
+(function(){var ec=new Date(Date.now()-5*3600e3),y=ec.getUTCFullYear(),m=ec.getUTCMonth(),d=ec.getUTCDate();if(y!==2026||m!==11)return;var q=31-d+1,t=q<=1?'Hoy es el último día':'Quedan '+q+' días';$('ag-cuenta').textContent=t;$('ag-cuenta').hidden=false})();
+function precios(){var x=pais()==='EXT';document.querySelectorAll('[data-pr]').forEach(function(e){e.textContent=precio(e.dataset.pr)});document.querySelectorAll('[data-ah]').forEach(function(e){e.textContent='Ahorras '+(PR[e.dataset.ah].antes-precio(e.dataset.ah))});document.querySelectorAll('[data-iva]').forEach(function(e,i){e.textContent=(x?'Sin IVA':'IVA incluido')+' · desde el 1 de enero cuesta USD '+(i?200:150)})}
+function resumen(){if(!st.serv||!st.hora){$('ag-resumen').innerHTML='<p style="margin:0">Elige día y hora.</p>';return}var p=PR[st.serv];$('ag-resumen').innerHTML='<dl><dt>Perfil</dt><dd><b>'+p.n+'</b></dd><dt>Día</dt><dd>'+largo(st.fecha)+'</dd><dt>Hora</dt><dd>'+st.hora+' a '+fin(st.hora,p.min)+' (Ecuador) · videollamada</dd><dt>Total</dt><dd><b>USD '+precio(st.serv)+'</b>'+(pais()==='EC'?' con IVA incluido':'')+'</dd><dt>Entrega</dt><dd>Tu perfil listo 24 horas después de la sesión</dd></dl>'}
+function hechos(){if(st.serv)$('h1').innerHTML='<b>'+PR[st.serv].n+'</b> · USD '+precio(st.serv);if(st.hora)$('h2').innerHTML='<b>'+largo(st.fecha)+'</b> · '+st.hora+' a '+fin(st.hora,PR[st.serv].min)+' (Ecuador)'}
+var enRes=false;
+function barra(){var b=$('ag-barra');b.classList.toggle('ver',enRes&&!!st.serv);if(!st.serv)return
+ $('ag-bp').textContent='USD '+precio(st.serv);$('ag-bd').textContent=PR[st.serv].n+(st.hora?' · '+f(st.fecha).dow+' '+f(st.fecha).dia+' '+f(st.fecha).mes+', '+st.hora:'');
+ $('ag-bb').textContent=st.paso===3?'Pagar »':st.paso===2?'Elegir hora »':'Continuar »'}
+function ir(n,scroll){if(n>=2&&!st.serv)n=1;if(n>=3&&!st.hora)n=2;st.paso=n;
+ [1,2,3].forEach(function(i){var e=$('st'+i);e.className='ag-st '+(i<n?'hecho':i===n?'actual':'futuro');var t=document.querySelector('#ag-track li[data-n="'+i+'"]');t.className=i<n?'hecho':i===n?'actual':''});
+ hechos();resumen();barra();
+ if(scroll)setTimeout(function(){$('st'+(n>1?n-1:1)).scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})},40)}
 function horas(){var d=st.dias.filter(function(x){return x.fecha===st.fecha})[0];$('ag-hl').textContent=d?'Horas libres el '+largo(d.fecha)+':':'';$('ag-horas').innerHTML=d?d.horas.map(function(h){return '<button type="button" class="ag-hora" data-h="'+h+'" aria-pressed="'+(h===st.hora)+'">'+h+'</button>'}).join(''):''}
 function dias(){if(!st.dias.length){$('ag-dias').innerHTML='<div class="ag-vacio" style="grid-column:1/-1">No quedan horarios libres. Escríbeme por WhatsApp y lo coordinamos.</div>';horas();return}
  var libres={};st.dias.forEach(function(d){libres[d.fecha]=1});
@@ -295,24 +455,39 @@ function dias(){if(!st.dias.length){$('ag-dias').innerHTML='<div class="ag-vacio
  for(var d=new Date(ini);d<=fin;d.setUTCDate(d.getUTCDate()+1)){var w=d.getUTCDay();if(w===0||w===6)continue;var k=d.toISOString().slice(0,10),x=f(k);
   h+=libres[k]?'<button type="button" class="ag-dia" data-f="'+k+'" aria-pressed="'+(k===st.fecha)+'" aria-label="'+largo(k)+'"><b>'+x.dia+'</b><small>'+x.mes+'</small></button>':'<span class="ag-dia no" aria-hidden="true"><b>'+x.dia+'</b><small>'+x.mes+'</small></span>'}
  $('ag-dias').innerHTML=h;horas()}
-function cargar(){$('ag-p2').hidden=false;$('ag-cal').hidden=false;$('ag-dias').innerHTML='<div class="ag-vacio">Cargando horarios…</div>';$('ag-horas').innerHTML='';
+var cargado=null;
+function cargar(){if(cargado===st.serv)return;cargado=st.serv;$('ag-dias').innerHTML='<div class="ag-vacio">Cargando horarios…</div>';$('ag-horas').innerHTML='';$('ag-hl').textContent='';
 fetch('/api/citas/horarios?servicio='+st.serv).then(function(r){return r.json()}).then(function(d){
  if(d.abierta===false){$('ag-dias').innerHTML='<div class="ag-vacio">El Early Access terminó el 31 de diciembre. Escríbeme por WhatsApp para conocer el valor actual.</div>';return}
  st.dias=d.dias||[];if(!st.dias.some(function(x){return x.fecha===st.fecha})){st.fecha=st.dias[0]&&st.dias[0].fecha;st.hora=null}dias();resumen()})
-.catch(function(){$('ag-dias').innerHTML='<div class="ag-vacio">No pudimos cargar los horarios. Recarga la página o escríbeme por WhatsApp.</div>'})}
-function elegir(s,ir){st.serv=s;document.querySelectorAll('.ag-serv').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.serv===s)});cargar();if(ir)setTimeout(function(){$('ag-p2').scrollIntoView({behavior:'smooth',block:'start'})},60)}
+.catch(function(){cargado=null;$('ag-dias').innerHTML='<div class="ag-vacio">No pudimos cargar los horarios. Recarga la página o escríbeme por WhatsApp.</div>'})}
+function elegir(s,mover){if(st.serv!==s){st.hora=null}st.serv=s;document.querySelectorAll('.ag-serv').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.serv===s)});cargar();ir(2,mover)}
 $('ag-servs').addEventListener('click',function(e){var b=e.target.closest('.ag-serv');if(b)elegir(b.dataset.serv,1)});
-$('ag-dias').addEventListener('click',function(e){var b=e.target.closest('.ag-dia');if(!b)return;st.fecha=b.dataset.f;st.hora=null;dias();resumen()});
-$('ag-horas').addEventListener('click',function(e){var b=e.target.closest('.ag-hora');if(!b)return;st.hora=b.dataset.h;horas();$('ag-p3').hidden=false;$('ag-form').hidden=false;resumen();$('ag-p3').scrollIntoView({behavior:'smooth',block:'start'})});
-$('ag-pais').addEventListener('change',function(){var x=pais()==='EXT';$('w-paisn').hidden=!x;$('f-paisn').required=x;$('l-id').textContent=x?'Documento de identidad o pasaporte':'Cédula o RUC (para tu factura)';precios();resumen()});
+$('ag-dias').addEventListener('click',function(e){var b=e.target.closest('.ag-dia[data-f]');if(!b)return;st.fecha=b.dataset.f;st.hora=null;dias();resumen();barra()});
+$('ag-horas').addEventListener('click',function(e){var b=e.target.closest('.ag-hora');if(!b)return;st.hora=b.dataset.h;horas();barra();setTimeout(function(){ir(3,1)},quieto?0:550)});
+document.querySelector('.ag').addEventListener('click',function(e){var b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir,1);var t=e.target.closest('#ag-track li.hecho');if(t)ir(+t.dataset.n,1)});
+$('ag-pais').addEventListener('change',function(){var x=pais()==='EXT';$('w-paisn').hidden=!x;$('f-paisn').required=x;$('l-id').textContent=x?'Documento de identidad o pasaporte':'Cédula o RUC';precios();hechos();resumen();barra()});
+$('ag-bb').addEventListener('click',function(){if(st.paso===3){$('ag-form').requestSubmit()}else{$('st'+st.paso).scrollIntoView({behavior:'smooth',block:'start'})}});
+function mira(){var r=$('reserva').getBoundingClientRect(),v=r.top<innerHeight*.6&&r.bottom>innerHeight*.35;if(v!==enRes){enRes=v;barra()}}addEventListener('scroll',mira,{passive:true});addEventListener('resize',mira);mira();
 $('ag-form').addEventListener('submit',function(e){e.preventDefault();var av=$('ag-aviso');if(!st.hora){av.textContent='Elige día y hora.';return}
- var b=$('ag-pagar');b.disabled=true;av.textContent='Preparando tu pago…';
+ var b=$('ag-pagar');b.disabled=true;av.textContent='Apartando tu hora…';
  var fac={nombre:$('f-nombre').value,id:$('f-id').value,direccion:$('f-dir').value,correo:$('f-correo').value,telefono:$('f-tel').value,pais:$('f-paisn').value};
  fetch('/api/citas/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({servicio:st.serv,inicio:st.fecha+'T'+st.hora,pais:pais(),factura:fac,datos:{deporte:$('f-dep').value,instagram:$('f-ig').value,notas:$('f-notas').value}})})
  .then(function(r){return r.json().then(function(d){return {ok:r.ok,s:r.status,d:d}})}).then(function(x){
   if(x.ok&&x.d.url){av.textContent='Te llevamos a Payphone…';location.href=x.d.url;return}
-  b.disabled=false;av.textContent=x.d.error||'No pudimos reservar. Intenta de nuevo.';if(x.s===409)cargar()})
+  b.disabled=false;av.textContent=x.d.error||'No pudimos reservar. Intenta de nuevo.';if(x.s===409){cargado=null;st.hora=null;cargar();ir(2,1)}})
  .catch(function(){b.disabled=false;av.textContent='Sin conexión. Intenta de nuevo.'})});
+// recorrido guiado por el perfil de Luis: Espid explica cada parte
+(function(){var p=$('ag-pant');if(!p)return;
+ var C=[[70,'Quién es','Primero, quién es y qué hace'],[1440,'Sus números','Sus números, sin enredos'],[1985,'Por qué elegirlo','Por qué una marca lo elegiría'],[4410,'Quién lo sigue','Quién lo sigue de verdad'],[5445,'Desde dónde','Desde dónde lo ven'],[6335,'Con qué marcas','Con qué marcas encaja']];
+ var i=0,on=false,parado=false,tm=null,g=document.querySelector('.ag-esp .ag-g');
+ $('ag-caps').innerHTML=C.map(function(c,k){return '<li><button type="button" data-c="'+k+'" aria-current="'+(k===0)+'">'+c[1]+'</button></li>'}).join('');
+ function ver(k,suave){i=k;var y=Math.max(0,C[k][0]-34)*p.clientWidth/390;p.scrollTo({top:y,behavior:suave&&!quieto?'smooth':'auto'});$('ag-narra').textContent=C[k][2];g.classList.remove('cambia');void g.offsetWidth;g.classList.add('cambia');
+  document.querySelectorAll('#ag-caps button').forEach(function(b){b.setAttribute('aria-current',+b.dataset.c===k)})}
+ function sig(){clearTimeout(tm);if(!on||parado||quieto)return;tm=setTimeout(function(){ver((i+1)%C.length,1);sig()},3600)}
+ $('ag-caps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;parado=true;clearTimeout(tm);ver(+b.dataset.c,1)});
+ ['wheel','touchstart','keydown'].forEach(function(ev){p.addEventListener(ev,function(){parado=true;clearTimeout(tm)},{passive:true})});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){on=en[0].isIntersecting;if(on)sig();else clearTimeout(tm)},{threshold:.5}).observe(p)})();
 var q=new URLSearchParams(location.search).get('plan');if(q==='promatch')elegir('perfil-promatch');else if(q==='perfil'||q==='basico')elegir('perfil-comercial');
 })();</script>
 </body>
