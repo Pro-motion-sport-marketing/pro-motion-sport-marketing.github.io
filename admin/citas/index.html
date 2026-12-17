@@ -138,14 +138,16 @@
 .ag-wa svg{width:22px;height:22px}
 .ag-firma{margin:22px 0 0;font-size:14px;color:rgba(255,238,222,.7)}
 /* ProMatch explicado y tabla comparativa */
-.ag-med{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,230px);gap:clamp(16px,3vw,40px);align-items:end;margin-top:34px;padding:clamp(26px,3.4vw,44px) clamp(22px,3.4vw,44px) 0;background:var(--negro) url(../../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema)}
+.ag-med{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:34px;padding:clamp(26px,3.4vw,44px) clamp(22px,3.4vw,44px) 0;background:var(--negro) url(../../assets/marca26/tx-negro.webp) center/cover;background-blend-mode:screen;color:var(--crema)}
 .ag-med .md-t{padding-bottom:clamp(26px,3.4vw,44px)}
 .ag-med .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:20px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 20px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
 .ag-med .lbl::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
 .ag-med h3{font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);line-height:1.04;margin:0 0 14px;color:#FFFAF5}
 .ag-med h3 .sub{color:var(--rojo);display:block}
 .ag-med p{margin:0 0 18px;font-size:18px;line-height:1.45;max-width:640px;color:rgba(255,238,222,.92)}
-.ag-med ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px;max-width:680px}
+.ag-med ul{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}
+@media (max-width:1100px){.ag-med ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ag-med .mas{font-weight:700;color:#fff;margin-bottom:22px}
 .ag-med li{position:relative;padding-left:22px;font-size:17px;line-height:1.4;color:rgba(255,238,222,.9)}
 .ag-med li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;background:var(--rojo);border-radius:50%}
 .ag-med li b{color:#fff;font-weight:700}
@@ -153,7 +155,8 @@
 .ag-med .md-c .ag-wa{margin:0}
 .ag-med .md-c small{font-size:15px;color:rgba(255,238,222,.75)}
 .ag-med img{width:100%;height:auto;display:block;align-self:end}
-@media (max-width:700px){.ag-med{grid-template-columns:1fr}.ag-med .lbl{font-size:16.5px;margin-left:.2em}.ag-med img{width:150px;justify-self:end;margin-top:10px}.ag-med .md-t{padding-bottom:0}.ag-med p{font-size:17px}.ag-med li{font-size:16px}}
+@media (max-width:900px){.ag-med ul{grid-template-columns:1fr}}
+@media (max-width:700px){.ag-med{grid-template-columns:1fr}.ag-med .lbl{font-size:16.5px;margin-left:.2em}.ag-med img{width:150px;justify-self:end;margin-top:10px}.ag-med p{font-size:17px}.ag-med li{font-size:16px}}
 .ag-pm{position:relative;background:#FFFAF5;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,3vw,44px);padding:clamp(26px,3.4vw,44px);align-items:center}
 .ag-pm::before{content:"";position:absolute;inset:-8px;z-index:2;pointer-events:none;border:16px solid transparent;border-image:url(../../assets/marca26/marco.webp) 16% 8% 16% 8% / 16px stretch}
 .ag-pm .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:21px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 22px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
