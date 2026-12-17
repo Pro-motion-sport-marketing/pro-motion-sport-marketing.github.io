@@ -143,8 +143,16 @@
 .ag-pm .lbl{display:inline-block;position:relative;z-index:0;font-family:"Malevice",var(--epic);font-weight:700;font-size:21px;line-height:1.12;height:1.12em;color:#FFF3E6;padding:0 .9em;margin:0 0 16px .4em;transform:rotate(-2.5deg);white-space:nowrap;text-transform:uppercase}
 .ag-pm .lbl::before{content:"";position:absolute;z-index:-1;top:-.334em;bottom:-.576em;left:-.451em;right:-.576em;border-style:solid;border-color:transparent;border-width:0 1.276em 0 .918em;border-image:url(../assets/marca26/etiqueta.webp) 0 12.9% 0 9.3% fill / 0 1.276em 0 .918em stretch}
 .ag-pm p{margin:0;max-width:760px}
-.ag-pm ol{list-style:none;counter-reset:n;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ag-pm li{counter-increment:n;position:relative;padding-top:44px;font-size:15px;line-height:1.4;color:rgba(255,250,245,.88)}
+.ag-pm h4{font-family:"Malevice",var(--epic);font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.1;color:#FFFAF5;margin:26px 0 14px}
+.ag-pm ol,.ag-pm ul{list-style:none;counter-reset:n;padding:0;margin:0 0 6px;display:grid;gap:18px 22px}
+.ag-pm ol{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+.ag-pm ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ag-pm ul li{padding:0 0 0 16px;border-left:3px solid var(--rojo)}
+.ag-pm ul li::before{display:none}
+.ag-pm ol li{padding:2px 0 0 50px}
+.ag-pm p b{color:#fff}
+@media (max-width:1000px){.ag-pm ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ag-pm li{counter-increment:n;position:relative;font-size:15px;line-height:1.4;color:rgba(255,250,245,.88)}
 .ag-pm li::before{content:counter(n);position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;font-family:var(--epic);font-size:18px;color:#FFFAF5;background:var(--rojo);-webkit-mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat;mask:url(../assets/marca26/mancha.webp) center/100% 100% no-repeat}
 .ag-pm li b{display:block;font-family:var(--epic);font-weight:400;text-transform:uppercase;font-size:18px;line-height:1.05;color:#FFFAF5;margin-bottom:4px}
 .ag-pm .y{color:rgba(255,250,245,.92)}
@@ -297,8 +305,8 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
  .ag-rp{font-size:17px}
  .ag-wa{font-size:14px;padding:13px 14px;margin:0}
  .ag-pm{padding:70px 22px 30px 44px}
- .ag-pm ol{grid-template-columns:1fr;gap:14px}
- .ag-pm li{padding:2px 0 0 48px}
+ .ag-pm ol,.ag-pm ul{grid-template-columns:1fr;gap:14px}
+ .ag-pm ol li{padding:2px 0 0 48px}
  .ag-comp th:nth-child(2),.ag-comp th:nth-child(3),.ag-comp td{width:82px}
  .ag-comp thead th{font-size:10.5px;padding:14px 2px 10px}
  .ag-comp thead th span{font-size:10px}
@@ -385,14 +393,29 @@ main{--rojo:#E61E32;--crema:#FFEEDE;--negro:#121212}
         <div class="ag-cuerpo">
           <div class="ag-pm">
             <span class="lbl">¿Qué es ProMatch?</span>
-            <p>Es nuestro sistema para leerte como te leería una marca. Revisa tus publicaciones y deja por escrito tres cosas:</p>
-            <ol><li><b>Qué tan listo estás</b> para trabajar con una marca, con un puntaje de 0 a 100.</li><li><b>Qué sabes hacer</b> frente a una marca, con tus propios videos como prueba.</li><li><b>Con qué sectores encajas</b> y una idea para llegarle a cada uno.</li></ol>
-            <p class="y"><b>¿Y eso qué?</b> Dejas de escribirle a cualquier marca: sabes a cuáles tocarles la puerta y con qué idea llegar. Luis Cross, el del celular de arriba, tiene 87 sobre 100 y encaja directo con equipamiento y protección para motocross.</p>
+            <p>Es nuestro software de auditoría comercial. <b>No cuenta likes.</b> Revisa tus últimos videos uno por uno, lo que se ve y lo que se oye, y mide tu <b>legibilidad comercial</b>: qué tan fácil le resulta a una marca entender, con solo ver tus redes, qué puede hacer contigo.</p>
+            <h4>Lo que revisa en tus videos</h4>
+            <ul class="rev">
+              <li><b>Cómo te comunicas</b>Si hablas a cámara, si se te entiende y si dejas un mensaje claro.</li>
+              <li><b>Cómo aparecen las marcas</b>Si solo se ve el logo, si usas el producto o si la marca es parte de lo que cuentas.</li>
+              <li><b>Tu comunidad</b>Si la gente te comenta y conversa contigo, o solo te mira.</li>
+              <li><b>Tu historia</b>Si cuentas algo más que resultados: tu equipo, tu gente, lo que defiendes.</li>
+              <li><b>Tu constancia</b>Cada cuánto publicas y con qué calidad.</li>
+              <li><b>Tu alcance real</b>Cuánta gente te ve y te responde, comparado contigo mismo y no con famosos.</li>
+            </ul>
+            <h4>Lo que te entrega</h4>
+            <ol>
+              <li><b>Tu puntaje de 0 a 100</b>Parte por parte, para que veas de dónde sale cada punto.</li>
+              <li><b>Tus 13 aptitudes comerciales</b>Lo que una marca puede pedirte: hablar a cámara, dar entrevistas, enseñar, mostrar un producto, estar en eventos. Cuáles ya demuestras, con el video que lo prueba, y cuáles todavía no se ven.</li>
+              <li><b>Las empresas que encajan contigo</b>Qué tipo de marcas van con lo que ya haces y una idea concreta para proponerle a cada una.</li>
+              <li><b>Tu plan a 30, 60 y 90 días</b>Lo que hoy te frena y qué hacer primero. Esta parte es solo para ti.</li>
+            </ol>
+            <p class="y"><b>¿Y eso qué?</b> Con el perfil comercial una marca ve quién eres y qué números tienes. Con ProMatch ve además lo que sabes hacer, con prueba. Luis Cross, el del celular de arriba, tiene 87 sobre 100: habla a cámara con claridad en 15 de sus 20 videos.</p>
           </div>
           <div class="ag-comp">
             <table>
               <thead><tr><th scope="col">Qué recibes</th><th scope="col"><span>Perfil</span> comercial</th><th scope="col" class="pm"><span>Perfil</span> ProMatch</th></tr></thead>
-              <tbody><tr><th scope="row">Tu historia, tus resultados y dónde compites</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Tu audiencia: edad, género y países</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Las marcas que te acompañaron</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Publicado en promotionec.com, con tu propio enlace</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Listo 24 horas después de la sesión</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Tu puntaje ProMatch:</b> qué tan listo estás para una marca, de 0 a 100</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Lo que sabes hacer frente a una marca,</b> con tus propios videos como prueba</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Los sectores con los que encajas</b> y una idea de activación para cada uno</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="dato"><th scope="row">Sesión por videollamada</th><td>45 min</td><td>60 min</td></tr>
+              <tbody><tr><th scope="row">Tu historia, tus resultados y dónde compites</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Tu audiencia: edad, género y países</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Las marcas que te acompañaron</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Publicado en promotionec.com, con tu propio enlace</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr><th scope="row">Listo 24 horas después de la sesión</th><td><i class="si" aria-label="Incluido">✓</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Tu puntaje ProMatch</b> de 0 a 100, parte por parte</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Tus 13 aptitudes comerciales,</b> cada una con el video que la prueba</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Cómo aparecen hoy las marcas</b> en tus videos: solo el logo, en uso o como parte de la historia</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Las empresas que encajan contigo</b> y qué proponerle a cada una</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="solo"><th scope="row"><b>Lo que te falta mostrar</b> y tu plan a 30, 60 y 90 días</th><td><i class="no" aria-label="No incluido">—</i></td><td><i class="si" aria-label="Incluido">✓</i></td></tr><tr class="dato"><th scope="row">Sesión por videollamada</th><td>45 min</td><td>60 min</td></tr>
               <tr class="dato"><th scope="row">Precio hasta el 31 de diciembre</th><td>USD <span data-pr="perfil-comercial">75</span></td><td>USD <span data-pr="perfil-promatch">120</span></td></tr></tbody>
             </table>
             <p class="nota">Para el Perfil ProMatch tu Instagram tiene que estar en público, porque revisamos tus publicaciones.</p>
