@@ -14,6 +14,9 @@
 // Base de datos D1 (binding DB, "promotion-diagnosticos"): guarda cada diagnóstico terminado.
 // - /api/dx/guardar        → registra un diagnóstico (anónimo) y luego el contacto, si la persona lo deja y acepta.
 // - /api/admin/diagnosticos → lista para Daniel (pide ADMIN_CLAVE).
+// Configurador «Diseña tu proceso» de /deportistas/ (tabla configurador en D1):
+// - /api/cfg/guardar          → registra el resultado al llegar al paso 4; se actualiza si la persona vuelve o pulsa WhatsApp.
+// - /api/admin/configurador   → lista para Daniel (pide ADMIN_CLAVE); se ve en /admin/diagnosticos/.
 // - /api/payphone/NotificacionPago → Notificación Externa de Payphone: registra cada pago aprobado (tabla pagos_payphone en D1).
 // - /api/admin/pagos                → lista de esos avisos para Daniel (pide ADMIN_CLAVE).
 // Suscripciones (Cajita de Pagos de Payphone, app "Pro Motion Suscripciones"):
@@ -54,6 +57,8 @@ export default {
       if (url.pathname === '/api/admin/clics' && req.method === 'POST') return await clicsLista(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
+      if (url.pathname === '/api/cfg/guardar' && req.method === 'POST') return await cfgGuardar(req, env);
+      if (url.pathname === '/api/admin/configurador' && req.method === 'POST') return await cfgLista(req, env);
       if (RUTA_AVISO.test(url.pathname) && req.method === 'POST') return await avisoPayphone(req, env);
       if (url.pathname === '/api/admin/pagos' && req.method === 'POST') return await pagosLista(req, env);
       if (url.pathname === '/api/factuplan/webhook' && req.method === 'POST') return await webhookFactuplan(req, env);
@@ -818,6 +823,48 @@ async function dxLista(req, env) {
   const filas = await env.DB.prepare('SELECT id, creado, perfil, total, nivel, dims, proyecto, ciudad, nombre, canal, contacto, acepta, respuestas, resumen, correo_enviado, pais FROM diagnosticos ORDER BY creado DESC LIMIT 2000').all();
   const tot = await env.DB.prepare('SELECT COUNT(*) AS n, SUM(CASE WHEN contacto IS NOT NULL THEN 1 ELSE 0 END) AS c FROM diagnosticos').first();
   return json({ total: tot.n || 0, conContacto: tot.c || 0, filas: filas.results || [] });
+}
+
+// ---------- Configurador «Diseña tu proceso»: registro de resultados ----------
+// Tabla: configurador (id, creado, actualizado, nombre, deporte, ciudad, telefono, nivel, categoria, puntos, mix, respuestas, pais, whatsapp, veces)
+const CFG_CATS = ['PERFIL ALTO VALOR', 'PERFIL PROYECCIÓN', 'PERFIL CRECIMIENTO', 'PERFIL SEMILLA'];
+async function cfgGuardar(req, env) {
+  if (!env.DB) return json({ error: 'Registro no disponible' }, 503);
+  const crudo = await req.text();
+  if (crudo.length > 8000) return json({ error: 'Demasiado grande' }, 413);
+  let b; try { b = JSON.parse(crudo); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!b || typeof b !== 'object') return json({ error: 'JSON inválido' }, 400);
+  const categoria = txt(b.categoria, 30);
+  if (!CFG_CATS.includes(categoria)) return json({ error: 'Categoría inválida' }, 400);
+  const ahora = new Date().toISOString();
+  let tel = txt(b.telefono, 30).replace(/[^\d+]/g, ''); if (tel.replace(/\D/g, '').length < 8) tel = '';
+  const mix = Array.isArray(b.mix) ? b.mix.slice(0, 30).map((m) => sinHtml(m, 80)).filter(Boolean) : [];
+  const puntos = Math.max(0, Math.min(20, Number(b.puntos) || 0));
+  const wa = b.whatsapp === true ? 1 : 0;
+  const v = [sinHtml(b.nombre, 80) || null, sinHtml(b.deporte, 80) || null, sinHtml(b.ciudad, 80) || null, tel || null, txt(b.nivel, 40), categoria, puntos, JSON.stringify(mix), jsonCorto(b.respuestas, 1500)];
+  let id = /^[0-9a-f-]{36}$/.test(String(b.id || '')) ? String(b.id) : '';
+  if (id) {
+    const r = await env.DB.prepare('UPDATE configurador SET actualizado=?, nombre=?, deporte=?, ciudad=?, telefono=?, nivel=?, categoria=?, puntos=?, mix=?, respuestas=?, whatsapp=MAX(whatsapp, ?), veces=veces+1 WHERE id=?')
+      .bind(ahora, ...v, wa, id).run();
+    if (r.meta && r.meta.changes) return json({ ok: true, id });
+  }
+  // freno simple contra abuso: como mucho 300 registros nuevos por hora en todo el sitio
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM configurador WHERE creado>?').bind(new Date(Date.now() - 3600e3).toISOString()).first();
+  if (n && n.n >= 300) return json({ error: 'Demasiados registros' }, 429);
+  id = crypto.randomUUID();
+  await env.DB.prepare('INSERT INTO configurador (id, creado, nombre, deporte, ciudad, telefono, nivel, categoria, puntos, mix, respuestas, pais, whatsapp) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(id, ahora, ...v, txt(req.cf && req.cf.country, 4), wa).run();
+  return json({ ok: true, id });
+}
+
+async function cfgLista(req, env) {
+  if (!env.ADMIN_CLAVE || !(env.ACCESO_SECRET || env.PAYPHONE_TOKEN)) return json({ error: 'Falta configurar ADMIN_CLAVE en Cloudflare.' }, 503);
+  if (!env.DB) return json({ error: 'Base de datos no disponible' }, 503);
+  let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, body.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  const filas = await env.DB.prepare('SELECT id, creado, actualizado, nombre, deporte, ciudad, telefono, nivel, categoria, puntos, mix, respuestas, pais, whatsapp, veces FROM configurador ORDER BY creado DESC LIMIT 2000').all();
+  const tot = await env.DB.prepare('SELECT COUNT(*) AS n, SUM(whatsapp) AS w, SUM(CASE WHEN telefono IS NOT NULL THEN 1 ELSE 0 END) AS t FROM configurador').first();
+  return json({ total: tot.n || 0, whatsapp: tot.w || 0, conTelefono: tot.t || 0, filas: filas.results || [] });
 }
 
 // ---------- Diagnosticador: correo con el diagnóstico completo ----------

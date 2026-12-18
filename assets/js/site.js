@@ -867,7 +867,7 @@
   if (cfg) (function () {
     var S = JSON.parse($('#servicios-data').textContent), paso = 1;
     var lista = $('.opciones-chk', cfg);
-    lista.innerHTML = S.map(function (s) { return '<label class="chk"><span><span class="cat">' + s.cat + '</span>' + s.name + '</span><small>USD ' + s.min + '–' + s.max + ' · ' + s.rec + '</small><input type="checkbox" value="' + s.id + '"></label>'; }).join('');
+    lista.innerHTML = S.map(function (s) { return '<label class="chk"><span><span class="cat">' + s.cat + '</span>' + s.name + '</span><small>' + (s.min != null ? 'USD ' + s.min + '–' + s.max + ' · ' : '') + s.rec + '</small><input type="checkbox" value="' + s.id + '"></label>'; }).join('');
     function irPaso(p, init) {
       paso = p; $$('.cfg-paso', cfg).forEach(function (el) { el.hidden = +el.dataset.p !== p; });
       $$('.pasos i', cfg).forEach(function (el, i) { el.classList.toggle('on', i < p); });
@@ -888,6 +888,20 @@
       $('.aviso-mix', cfg).textContent = av;
     }
     lista.addEventListener('change', cotizar);
+    /* Guarda el resultado en la base del sitio al llegar al paso 4, pulse o no el botón de WhatsApp. */
+    var cfgId = '', cfgUlt = '', cfgCola = Promise.resolve();
+    try { cfgId = sessionStorage.getItem('pm_cfg') || ''; } catch (e) {}
+    function cfgGuardar(d, wa) {
+      var firma = JSON.stringify(d) + (wa ? '|wa' : '');
+      if (firma === cfgUlt) return; cfgUlt = firma;
+      cfgCola = cfgCola.then(function () {
+        var c = {}; Object.keys(d).forEach(function (k) { c[k] = d[k]; }); c.id = cfgId; if (wa) c.whatsapp = true;
+        return fetch('/api/cfg/guardar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c), keepalive: true })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (r) { if (r.id) { cfgId = r.id; try { sessionStorage.setItem('pm_cfg', cfgId); } catch (e) {} } })
+          .catch(function () {});
+      });
+    }
     function analizar() {
       var f = function (n) { var e = $('[name="' + n + '"]', cfg); return e ? e.value : ''; };
       var pts = 0;
@@ -901,7 +915,11 @@
       var nombres = S.filter(function (s) { return sel().indexOf(s.id) > -1; }).map(function (s) { return s.name; });
       $('.cfg-res', cfg).innerHTML = '<span class="lbl">Tu categoría</span><h3 class="epic">' + cat[0] + '</h3><p>' + cat[1] + '</p><span class="lbl">Ruta sugerida</span><p>' + cat[2] + '</p><span class="lbl">Tu mix</span><p>' + (nombres.length ? esc(nombres.join(' · ')) : 'Sin servicios seleccionados todavía.') + '</p>';
       var msg = 'Hola Daniel, hice el configurador de Pro Motion.\n\nNombre: ' + f('nombre') + '\nDeporte: ' + f('deporte') + '\nCiudad: ' + f('ciudad') + '\nNivel: ' + f('nivel') + '\nCategoría: ' + cat[0] + '\nMix: ' + (nombres.join(', ') || 'por definir') + '\n\nQuiero una cotización personalizada.';
-      $('.cfg-enviar', cfg).onclick = function () { abrirWA(msg); };
+      var datos = { nombre: f('nombre'), deporte: f('deporte'), ciudad: f('ciudad'), telefono: f('telefono'), nivel: f('nivel'), categoria: cat[0], puntos: Math.round(pts * 10) / 10, mix: nombres,
+        respuestas: { compite: f('compite'), auspicios: f('auspicios'), redes: f('redes'), contenido: f('contenido'), motivacion: f('motivacion'), cuesta: f('cuesta'), constancia: f('constancia') } };
+      var hay = datos.nombre.trim() || datos.deporte.trim() || datos.ciudad.trim() || datos.telefono.trim() || nombres.length;
+      if (hay) cfgGuardar(datos, false);
+      $('.cfg-enviar', cfg).onclick = function () { cfgGuardar(datos, true); abrirWA(msg); };
     }
     irPaso(1, true);
   })();

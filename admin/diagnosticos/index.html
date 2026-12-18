@@ -53,6 +53,15 @@
         </div>
         <div class="dxa-tabla-w"><table class="dxa-tabla"><thead><tr><th>Fecha</th><th>Nombre</th><th>Contacto</th><th>Perfil</th><th>Proyecto</th><th>Ciudad</th><th>Puntaje</th><th>Etapa</th><th>Detalle</th></tr></thead><tbody id="dxa-tb"></tbody></table></div>
         <p class="nota-p">Los que aparecen en gris terminaron el diagnóstico pero no dejaron contacto: de ellos solo se guarda el perfil y el puntaje. Las horas están en hora de Ecuador.</p>
+        <h2 class="epic h2" style="margin-top:28px">Configurador</h2>
+        <p class="lead" style="margin:0">Quién llegó al resultado de «Diseña tu proceso» en Deportistas, aunque no haya pulsado el botón de WhatsApp.</p>
+        <div class="dxa-kpis" id="cfa-kpis"></div>
+        <div class="dxa-barra">
+          <input type="search" id="cfa-q" placeholder="Buscar nombre, disciplina o ciudad">
+          <button type="button" class="btn" id="cfa-csv">Descargar para Excel</button>
+        </div>
+        <div class="dxa-tabla-w"><table class="dxa-tabla"><thead><tr><th>Fecha</th><th>Nombre</th><th>WhatsApp</th><th>Disciplina</th><th>Ciudad</th><th>Nivel</th><th>Categoría</th><th>Mix</th><th>¿Pidió cotización?</th><th>Detalle</th></tr></thead><tbody id="cfa-tb"></tbody></table></div>
+        <p class="nota-p" id="cfa-nota">Cada fila es una persona que llegó al paso 4 del configurador. «Sí» significa que además pulsó el botón de WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -112,10 +121,56 @@
         var prom = filas.length ? Math.round(filas.reduce(function(a, r){ return a + (r.total || 0); }, 0) / filas.length) : 0;
         [[x.d.total, 'diagnósticos hechos'], [x.d.conContacto, 'dejaron contacto'], [x.d.total ? Math.round(x.d.conContacto / x.d.total * 100) + '%' : '0%', 'de conversión'], [prom, 'puntaje promedio']].forEach(function(p){
           var d = document.createElement('div'), b = document.createElement('b'); b.textContent = p[0]; d.appendChild(b); d.appendChild(document.createTextNode(p[1])); k.appendChild(d); });
-        document.getElementById('dxa-res').hidden = false; pintar();
+        document.getElementById('dxa-res').hidden = false; pintar(); cargarCfg();
       })
       .catch(function(){ av.textContent = 'Error de conexión.'; });
   });
+  /* ---- Configurador «Diseña tu proceso» ---- */
+  var cfilas = [], ctb = document.getElementById('cfa-tb');
+  function cmix(r){ try { return (JSON.parse(r.mix || '[]') || []).join(' · '); } catch(e){ return ''; } }
+  function cresp(r, sep){ try { var p = JSON.parse(r.respuestas || '{}') || {}; return Object.keys(p).map(function(k){ return k + ': ' + p[k]; }).join(sep); } catch(e){ return ''; } }
+  function cvis(){
+    var q = document.getElementById('cfa-q').value.trim().toLowerCase();
+    return cfilas.filter(function(r){ return !q || [r.nombre, r.deporte, r.ciudad, r.telefono, r.categoria].join(' ').toLowerCase().indexOf(q) > -1; });
+  }
+  function cpintar(){
+    ctb.textContent = '';
+    cvis().forEach(function(r){
+      var tr = document.createElement('tr'); if (!r.telefono && !r.whatsapp) tr.className = 'anon';
+      td(tr, fecha(r.creado)); td(tr, r.nombre || '—');
+      var tc = td(tr, '');
+      if (r.telefono) { var a = document.createElement('a'), n = r.telefono.replace(/\D/g, ''); if (n.charAt(0) === '0') n = '593' + n.slice(1); a.href = 'https://wa.me/' + n; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.telefono; tc.appendChild(a); }
+      else tc.textContent = 'No dejó';
+      td(tr, r.deporte || ''); td(tr, r.ciudad || (r.pais || '')); td(tr, r.nivel || ''); td(tr, (r.categoria || '').replace('PERFIL ', '')); td(tr, cmix(r) || 'Sin servicios'); td(tr, r.whatsapp ? 'Sí' : 'No');
+      var dd = td(tr, ''), det = cresp(r, '\n'); if (r.veces > 1) det += '\nVeces que llegó al resultado: ' + r.veces;
+      if (det) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ver'; dd.appendChild(b);
+        b.onclick = function(){ var x = dd.querySelector('.dxa-det'); if (x) { x.remove(); b.textContent = 'Ver'; return; } x = document.createElement('div'); x.className = 'dxa-det'; x.textContent = det; dd.appendChild(x); b.textContent = 'Ocultar'; }; }
+      ctb.appendChild(tr);
+    });
+  }
+  function cargarCfg(){
+    var nota = document.getElementById('cfa-nota');
+    fetch('/api/admin/configurador', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({clave:c.value})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(x){
+        if (!x.ok) { nota.textContent = x.d.error || 'No se pudo cargar el configurador.'; return; }
+        cfilas = x.d.filas || [];
+        var k = document.getElementById('cfa-kpis'); k.textContent = '';
+        [[x.d.total, 'llegaron al resultado'], [x.d.conTelefono, 'dejaron WhatsApp'], [x.d.whatsapp, 'pidieron cotización']].forEach(function(p){
+          var d = document.createElement('div'), b = document.createElement('b'); b.textContent = p[0]; d.appendChild(b); d.appendChild(document.createTextNode(p[1])); k.appendChild(d); });
+        cpintar();
+      })
+      .catch(function(){ nota.textContent = 'Error de conexión al cargar el configurador.'; });
+  }
+  document.getElementById('cfa-q').addEventListener('input', cpintar);
+  document.getElementById('cfa-csv').onclick = function(){
+    var cols = ['Fecha','Nombre','WhatsApp','Disciplina','Ciudad','País','Nivel','Categoría','Puntos','Mix','Pidió cotización','Veces','Respuestas'];
+    var q = function(t){ return '"' + String(t == null ? '' : t).replace(/"/g, '""') + '"'; };
+    var l = [cols.map(q).join(';')].concat(cvis().map(function(r){
+      return [fecha(r.creado), r.nombre, r.telefono, r.deporte, r.ciudad, r.pais, r.nivel, r.categoria, r.puntos, cmix(r), r.whatsapp ? 'Sí' : 'No', r.veces, cresp(r, ' / ')].map(q).join(';'); }));
+    var blob = new Blob(['\ufeff' + l.join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'configurador-pro-motion.csv'; a.click();
+  };
   document.getElementById('dxa-csv').onclick = function(){
     var cols = ['Fecha','Nombre','Canal','Contacto','Perfil','Proyecto','Ciudad','País','Puntaje','Etapa','Resumen','Respuestas'];
     var q = function(t){ return '"' + String(t == null ? '' : t).replace(/"/g, '""') + '"'; };
