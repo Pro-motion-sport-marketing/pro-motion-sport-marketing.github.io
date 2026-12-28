@@ -49,7 +49,16 @@
       var espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, foto = function (i) { return (i.decode ? i.decode() : Promise.resolve()).catch(function () {}); };
       var lista = function (b) { return Promise.all($$('img', b).map(foto)); }, brocha = new Image(); brocha.src = 'assets/marca26/pincel-hueso.webp';
       var letra = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 20px "Clash Display"'), document.fonts.load('400 17px "Clash Display"')]).catch(function () {}) : null;
-      Promise.race([Promise.all([lista(bs[0]), foto(brocha), letra]), espera(2200)]).then(function () {
+      /* apertura con el logo: el obturador dispara cuando la portada ya está completa; un toque la salta */
+      var ap = $('#ap'), intro = ap && raiz.classList.contains('intro'), salta = new Promise(function (r) {
+        if (intro) { ['pointerdown', 'wheel', 'touchmove'].forEach(function (e) { ap.addEventListener(e, r, { passive: true }); }); addEventListener('keydown', r, { once: true }); ap.addEventListener('click', function (e) { e.stopPropagation(); }); }
+      });
+      var hojas = intro ? Promise.race([salta, espera(3200), Promise.all($$('.ap-l', ap).map(function (x) { var a = x.getAnimations ? x.getAnimations()[0] : null; return a ? a.finished.catch(function () {}) : espera(1300); })).then(function () { return espera(70); })]) : null;
+      Promise.race([Promise.all([lista(bs[0]), foto(brocha), letra]), espera(2200), salta]).then(function () { return hojas; }).then(function () {
+        if (!intro) return;
+        raiz.classList.add('pac'); setTimeout(function () { raiz.classList.remove('intro', 'pac'); ap.remove(); }, 760);
+        return espera(170);
+      }).then(function () {
         var c = bs[0], cx = c.offsetLeft, cy = c.offsetTop, t0 = performance.now();
         orden.forEach(function (n) { bs[n].style.setProperty('--ex', cx - bs[n].offsetLeft + 'px'); bs[n].style.setProperty('--ey', cy - bs[n].offsetTop + 'px'); });
         c.setAttribute('data-ya', ''); pie.setAttribute('data-ya', '');
