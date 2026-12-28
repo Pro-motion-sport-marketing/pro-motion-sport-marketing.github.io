@@ -64,7 +64,20 @@
     var c = $('.k-comp'), r = $('input', c), ls = $$('.k-dif li'), mano = false;
     function pon(x) { c.style.setProperty('--x', x + '%'); ls.forEach(function (l, i) { l.classList.toggle('si', x > (i + .7) / (ls.length + .4) * 100); }); }
     r.addEventListener('input', function () { mano = true; pon(+r.value); });
-    r.addEventListener('pointerdown', function () { mano = true; });
+    /* el dedo manda desde cualquier parte de la imagen (en iPhone el control nativo solo se deja agarrar de un punto que aquí no se ve) */
+    var ini = null, ir = 0;
+    function lleva(x) { x = lim(x, 0, 100); r.value = x; pon(x); }
+    function sigue(e) { var b = c.getBoundingClientRect(); lleva((e.clientX - b.left) / b.width * 100); }
+    function salta(a) { var de = +r.value, t0 = performance.now(); cancelAnimationFrame(ir); if (quieto) return lleva(a); (function f(t) { var q = lim((t - t0) / 520, 0, 1); lleva(de + (a - de) * suave(q)); if (q < 1) ir = requestAnimationFrame(f); })(t0); }
+    c.addEventListener('pointerdown', function (e) { if (e.button) return; ini = { x: e.clientX, id: e.pointerId, va: false }; });
+    c.addEventListener('pointermove', function (e) {
+      if (!ini || e.pointerId !== ini.id) return;
+      if (!ini.va) { if (Math.abs(e.clientX - ini.x) < 5) return; ini.va = mano = true; cancelAnimationFrame(ir); try { c.setPointerCapture(e.pointerId); } catch (x) {} }
+      sigue(e);
+    });
+    c.addEventListener('pointerup', function (e) { if (ini && !ini.va) { mano = true; salta(+r.value < 50 ? 100 : 0); } ini = null; });
+    c.addEventListener('pointercancel', function () { ini = null; });
+    c.addEventListener('dragstart', function (e) { e.preventDefault(); });
     if (quieto) { r.value = 100; pon(100); return; } pon(0);
     alLlegar(c, function () { var t0 = performance.now(); (function f(a) { if (mano) return; var q = lim((a - t0 - 700) / 3200, 0, 1); r.value = suave(q) * 100; pon(suave(q) * 100); if (q < 1) requestAnimationFrame(f); })(t0); }, .6);
   })();

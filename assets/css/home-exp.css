@@ -1189,3 +1189,9 @@
 .pac .ap .ap-r{animation:apVa .16s ease-in forwards}@keyframes apVa{to{transform:scale(0)}}
 .pac .ap .ap-t{animation:apLejos .15s ease-out forwards}@keyframes apLejos{to{opacity:0;transform:scale(1.35) rotate(40deg)}}
 .intro:not(.pac) .e-no::after,.intro:not(.pac) .e-si i{animation-play-state:paused}
+
+/* comparador al dedo: responde en toda la imagen y el botón rojo nunca se sale del borde */
+.k-comp{touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.k-comp>img{-webkit-user-drag:none;pointer-events:none}
+.k-comp input{pointer-events:none}
+.k-barra i{transform:translateX(calc(50% - var(--x)))}
