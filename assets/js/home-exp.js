@@ -29,16 +29,37 @@
 
   /* ---- 1 y 2. Portada: tú eliges al deportista; al bajar, la esfera se abre al video de Pro Motion ---- */
   (function () {
-    var h = $('#e-hero'), pin = $('.e-hero-pin', h), full = $('.e-hero-full', h), qin = $('.q-in', full), esc = $('#h-esc'), tx = $('.e-hero-tx', h), pie = $('.h-pie', h), mesa = $('.h-mesa', h), bs = $$('.h-bola', esc), fs = $$('.h-fondo video', h), k = 0, vis = true, p = 0, hv = $('#hv'), lug = [];
-    function fondo() { fs.forEach(function (f, i) { var on = i === k && vis && p < .5 && !quieto; if (on) { if (!f.src) f.src = movil.matches ? f.dataset.m : f.dataset.a; if (f.paused) f.play().catch(function () {}); } else if (!f.paused) f.pause(); }); }
+    var h = $('#e-hero'), pin = $('.e-hero-pin', h), full = $('.e-hero-full', h), qin = $('.q-in', full), esc = $('#h-esc'), tx = $('.e-hero-tx', h), pie = $('.h-pie', h), mesa = $('.h-mesa', h), bs = $$('.h-bola', esc), fs = $$('.h-fondo video', h), k = 0, vis = true, p = 0, hv = $('#hv'), lug = [], listo = false;
+    function fondo() { fs.forEach(function (f, i) { var on = i === k && vis && p < .5 && !quieto && listo; if (on) { if (!f.src) f.src = movil.matches ? f.dataset.m : f.dataset.a; if (f.paused) f.play().catch(function () {}); } else if (!f.paused) f.pause(); }); }
     function pone(n) {
       if (movil.matches && lug.length) { lug[k] = lug[n]; lug[n] = 0; } else lug = bs.map(function (b, i) { return (i - n + bs.length) % bs.length; });
       k = n; bs.forEach(function (b, i) { var q = lug[i]; b.className = 'h-bola p' + q; b.setAttribute('aria-label', q ? 'Traer al frente a ' + b.dataset.n : 'Ver el perfil de ' + b.dataset.n + ', ' + b.dataset.d); });
       fs.forEach(function (f, i) { f.classList.toggle('on', i === n); }); fondo();
+      if (n === 0 && !listo) return;
       pie.classList.add('cambia'); setTimeout(function () { $('b', pie).textContent = bs[n].dataset.n; $('span', pie).textContent = bs[n].dataset.d; $('.h-ver', pie).href = bs[n].href; pie.classList.remove('cambia'); }, quieto ? 0 : 260);
     }
+    /* apertura: nada aparece a medias. Cuando el deportista del centro está completo entra él; los demás salen de detrás, uno por uno */
+    function abre() {
+      var raiz = document.documentElement, orden = movil.matches ? [3, 1, 2, 4] : [1, 2, 3, 4], fin = function () {
+        if (listo) return; listo = true; raiz.classList.remove('hj');
+        fs.forEach(function (f, i) { if (i) f.poster = movil.matches ? f.dataset.pm : f.dataset.pa; }); fondo();
+      };
+      fs[0].addEventListener('playing', function () { fs[0].classList.remove('sin'); }, { once: true });
+      if (quieto || !raiz.classList.contains('hj')) return fin();
+      var espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, foto = function (i) { return (i.decode ? i.decode() : Promise.resolve()).catch(function () {}); };
+      var lista = function (b) { return Promise.all($$('img', b).map(foto)); }, brocha = new Image(); brocha.src = 'assets/marca26/pincel-hueso.webp';
+      var letra = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 20px "Clash Display"'), document.fonts.load('400 17px "Clash Display"')]).catch(function () {}) : null;
+      Promise.race([Promise.all([lista(bs[0]), foto(brocha), letra]), espera(2200)]).then(function () {
+        var c = bs[0], cx = c.offsetLeft, cy = c.offsetTop, t0 = performance.now();
+        orden.forEach(function (n) { bs[n].style.setProperty('--ex', cx - bs[n].offsetLeft + 'px'); bs[n].style.setProperty('--ey', cy - bs[n].offsetTop + 'px'); });
+        c.setAttribute('data-ya', ''); pie.setAttribute('data-ya', '');
+        return Promise.all(orden.map(function (n, i) {
+          return Promise.race([lista(bs[n]), espera(2600)]).then(function () { return espera(Math.max(0, 300 + i * 110 - (performance.now() - t0))); }).then(function () { bs[n].setAttribute('data-ya', ''); });
+        }));
+      }).then(function () { return espera(1000); }).then(fin, fin);
+    }
     bs.forEach(function (b, i) { b.addEventListener('click', function (e) { if (i !== k) { e.preventDefault(); pone(i); } }); });
-    ver(h, function (v) { vis = v; h.classList.toggle('lejana', !v); fondo(); }); pone(0);
+    ver(h, function (v) { vis = v; h.classList.toggle('lejana', !v); fondo(); }); pone(0); abre();
     if (!quieto && matchMedia('(hover:hover)').matches) pin.addEventListener('pointermove', function (e) { if (g) return; pin.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); pin.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
     var R = lugar(h, pin), g = null, dentro = false;
     /* el reproductor vive fuera de pantalla hasta que la esfera casi termina de abrirse: así no carga ni suena antes */

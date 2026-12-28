@@ -1143,3 +1143,18 @@
 @media (max-width:899px) and (min-height:721px){.quieta .e-hero-in.e-hero-in{padding-bottom:174px}}
 @media (min-width:900px) and (max-width:1180px){.e-hero .e-h1{font-size:min(4.2vw,9.6vh)!important}}
 @media (max-width:899px){.atl-city,.atl-panel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,18,18,.86)}}
+
+/* apertura de la portada: html.hj solo existe mientras entran las esferas */
+.h-fondo video.sin{opacity:0!important}
+.h-mesa.h-mesa::before{background-color:#EEDECF}
+.hj .h-bola:not([data-ya]){opacity:0!important}.hj .h-bola:not(.p0){z-index:1}
+.hj .h-bola:not(.p0):not([data-ya]){translate:var(--ex,0) var(--ey,0)}
+.hj .h-bola:not([data-ya]),.hj .h-bola:not([data-ya]) .h-aire{transition:none}
+.hj .h-bola:not([data-ya]) .h-aire{scale:.8}.hj .h-bola:not(.p0):not([data-ya]) .h-aire{scale:.5}
+.hj .h-bola[data-ya]{transition:opacity .4s ease-out,translate .95s cubic-bezier(.3,.7,.15,1),left .95s cubic-bezier(.6,0,.2,1),top .95s cubic-bezier(.6,0,.2,1),scale .95s cubic-bezier(.6,0,.2,1)}
+.hj .h-bola[data-ya] .h-aire{transition:scale .95s cubic-bezier(.2,.9,.2,1)}
+.hj .h-pie:not([data-ya]){opacity:0!important}.hj .h-pie[data-ya]{transition:opacity .5s .15s}
+.hj .h-bola{will-change:translate,opacity}
+.e-no::after{animation-delay:.45s}.e-si i{animation-delay:.75s}
+.hj .h-bola.p0:not([data-ya]) .h-aire{scale:.66}.hj .h-bola.p0[data-ya]{transition:opacity .2s linear}.hj .h-bola.p0[data-ya] .h-aire{transition:scale .8s cubic-bezier(.2,.9,.2,1)}
+.hj .h-bola .h-mote{opacity:0!important}.hj .h-bola:not(.p0)[data-ya] .h-mote{opacity:1!important;transition:opacity .35s .6s}
