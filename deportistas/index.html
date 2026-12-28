@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../assets/css/site.css?v=183">
 
 <script>addEventListener('click',function(e){try{sessionStorage.pmT=e.clientX+','+e.clientY}catch(x){}},true);addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var t=(sessionStorage.pmT||'').split(',');if(t[1]){var d=document.documentElement.style;d.setProperty('--tx',t[0]+'px');d.setProperty('--ty',t[1]+'px')}}catch(x){}})</script>
-<link rel="stylesheet" href="../assets/css/home-exp.css?v=1798473732">
+<link rel="stylesheet" href="../assets/css/home-exp.css?v=1798483962">
 <link rel="stylesheet" href="../assets/css/paginas-exp.css?v=1798473732">
 </head>
 <body class="e-home e-in">
@@ -42,7 +42,38 @@
       <p class="lead rv d2">No vendemos planes cerrados. Diseñamos procesos según tu etapa, tu disciplina y tu presupuesto, empezando por lo mínimo viable para comunicar, construir marca y detectar oportunidades.</p>
       <div class="btns rv d3" style="margin-top:24px"><a class="btn rojo" href="#configurador">Diseñar mi proceso »</a><a class="btn crema" href="../diagnostico/#deportista">Diagnóstico gratuito</a></div>
     </div>
-    <div class="vis" aria-hidden="true"><div class="geo cae" style="width:min(76%,400px);aspect-ratio:1;background:var(--rojo);bottom:2%;left:0;right:0;margin:0 auto"></div><img class="pj rv d2 colgado" src="../assets/img/sloth_activo.webp?v=2" alt="Un oso perezoso deportista, colgado de una rama, se graba sonriente con su medalla para una activación de marca" width="887" height="1100" loading="lazy" ></div>
+    <div class="vis" aria-hidden="true"><div class="geo cae" style="width:min(76%,400px);aspect-ratio:1;background:var(--rojo);bottom:2%;left:0;right:0;margin:0 auto"></div><img class="pj rv d2 colgado" src="../assets/img/sloth_activo.webp?v=2" alt="Un oso perezoso deportista, colgado de una rama, se graba sonriente con su medalla para una activación de marca" width="887" height="1100" fetchpriority="high" ></div>
+  </div>
+</section>
+
+<section class="sec oscuro d-otro" id="video" data-seccion="Video: otro año sin auspiciante">
+  <div class="wrap d-otro-g">
+    <div class="d-otro-tx"><h2 class="epic h2">Otro año compitiendo.<br>Otro año <span class="t-pincel">sin auspiciante</span></h2>
+      <p class="lead">En tres minutos te contamos por qué nació Pro Motion y cómo te ayudamos a que una marca entienda tu proyecto.</p>
+      <a class="b-pincel" href="../diagnostico/#deportista">Haz tu diagnóstico gratis</a></div>
+    <div class="d-otro-v"><div class="hero-video" id="hv">
+      <div class="hv-marco">
+        <video id="hv-v" data-seccion="Presentación de Pro Motion" playsinline preload="none" poster="../assets/video/intro-v19/poster.webp" data-hls="../assets/video/intro-v19/index.m3u8" width="1620" height="1080"></video>
+        <button class="hv-play" type="button" aria-label="Reproducir el video de Pro Motion, 3 minutos"><span class="hv-pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="hv-ptx"><b>Mira el video</b><small>3 min · con sonido</small></span></button>
+        <button class="hv-sonido" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6M17.3 6.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Activar sonido</button>
+      </div>
+      <div class="hv-pie">
+        <div class="hv-barra" role="slider" tabindex="0" aria-label="Avance del video" aria-valuemin="0" aria-valuemax="191" aria-valuenow="0" aria-valuetext="0:00 de 3:11">
+          <div class="hv-pista"><i class="hv-lleno"></i></div>
+          <div class="hv-cabeza" aria-hidden="true">
+            <i class="hv-bola"></i>
+            <span class="hv-rata"><svg class="hv-escalera" viewBox="0 0 24 28" aria-hidden="true"><path d="M4 28 16 1M9 28 21 1" stroke="#8a6440" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M6.7 22h4.6M8.5 18h4.6M10.3 14h4.6M12.1 10h4.6M13.9 6h4.6" stroke="#8a6440" stroke-width="1.3" stroke-linecap="round"/></svg><img decoding="async" class="hv-climb" src="../assets/img/espid_trepa.webp?v=1" alt="" width="406" height="900"><img decoding="async" class="hv-sit" src="../assets/img/espid_sit.webp?v=2" alt="" width="462" height="900"><img decoding="async" class="hv-push" src="../assets/img/espid_push.webp?v=2" alt="" width="725" height="900"></span>
+            <span class="hv-globo">¿Necesitas que siga empujando?<button type="button" class="hv-otra">Otra vez »</button></span>
+          </div>
+        </div>
+        <div class="hv-ctrl">
+          <button type="button" class="hv-bt hv-pp" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pausa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          <span class="hv-t"><b>0:00</b> / 3:11</span>
+          <button type="button" class="hv-bt hv-son" aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="i-on" d="M15 9a4 4 0 0 1 0 6M17.3 6.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button type="button" class="hv-bt hv-full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+    </div></div>
   </div>
 </section>
 

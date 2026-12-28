@@ -100,6 +100,23 @@
       new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { full.classList.remove('cierra'); o.disconnect(); } }, { threshold: .22 }).observe(full);
     } else { alMedir.push(function () { if (g) { suelta(); pinta(); } }); alScroll.push(pinta); pinta(); }
   })();
+  /* tres casos reales: los videos corren solo a la vista y las burbujas saltan al llegar */
+  (function () {
+    var full = $('.e-hero-full'), fila = $('.c-fila', full), vs = $$('video', fila), ds = $$('.c-dots i', full), cs = $$('.c-caso', fila), vista = false, antes = null;
+    /* cada video se carga y corre solo cuando su tarjeta está a la vista */
+    var aLaVista = vs.map(function () { return false; });
+    function corre() {
+      var si = vista && !full.classList.contains('cierra') && (full.classList.contains('llego') || quieto);
+      if (si !== antes) { antes = si; if (si) full.classList.add('salta'); }
+      if (quieto) return;
+      vs.forEach(function (v, i) { if (si && aLaVista[i]) { if (!v.src) v.src = v.dataset.src; if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } } else if (!v.paused) v.pause(); });
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { aLaVista[vs.indexOf(e.target)] = e.intersectionRatio > .4; }); corre(); }, { threshold: [0, .4, .6] });
+    vs.forEach(function (v) { io.observe(v); });
+    ver(full, function (z) { vista = z; corre(); });
+    new MutationObserver(corre).observe(full, { attributes: true, attributeFilter: ['class'] });
+    fila.addEventListener('scroll', function () { var c = fila.scrollLeft + fila.clientWidth / 2, m = 0; function d(x) { return Math.abs(x.offsetLeft - fila.offsetLeft + x.offsetWidth / 2 - c); } cs.forEach(function (x, i) { if (d(x) < d(cs[m])) m = i; }); if (fila.scrollLeft < 6) m = 0; if (fila.scrollLeft > fila.scrollWidth - fila.clientWidth - 6) m = cs.length - 1; ds.forEach(function (x, i) { x.classList.toggle('on', i === m); }); }, { passive: true });
+  })();
   /* entradas en pantallas táctiles: el ícono sube y después se abre la página */
   (function () {
     var pin = $('.e-hero-pin'), m = matchMedia('(hover:none)');

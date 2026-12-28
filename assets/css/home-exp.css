@@ -1195,3 +1195,56 @@
 .k-comp>img{-webkit-user-drag:none;pointer-events:none}
 .k-comp input{pointer-events:none}
 .k-barra i{transform:translateX(calc(50% - var(--x)))}
+
+/* segunda pantalla: tres casos reales, uno por tipo de cliente */
+.e-hero-full .c-in{--qm:clamp(28px,3.6vw,84px);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,34px);padding:0 var(--qm)}
+.c-cab{display:grid;grid-template-columns:max-content minmax(0,30ch);justify-content:space-between;align-items:end;gap:48px}
+.c-cab h2{margin:0;font-size:min(3.4vw,60px,6.6vh)}.c-cab h2 i{margin-top:.12em}
+.c-cab p{margin:0 0 4px;font-size:clamp(18px,1.45vw,23px);line-height:1.38;text-wrap:pretty}
+.c-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.4vw,44px);outline-offset:8px}
+.c-caso{display:flex;flex-direction:column;color:var(--negro);text-decoration:none;min-width:0}
+.c-globo{position:relative;align-self:flex-start;max-width:94%;margin:0 0 22px 8px;padding:13px 22px 14px;border-radius:24px;background:var(--negro);color:var(--hueso);font-weight:600;font-size:clamp(17px,1.4vw,23px);line-height:1.16;letter-spacing:-.01em;text-wrap:balance;transform:rotate(-1.6deg)}
+.c-caso:nth-child(2) .c-globo{transform:rotate(1.2deg);margin-left:20px}.c-caso:nth-child(3) .c-globo{transform:rotate(-1deg)}
+.c-globo::after{content:"";position:absolute;left:34px;top:calc(100% - 3px);width:26px;height:18px;background:inherit;clip-path:path("M0 0H26C22 9 14 16 3 18C8 12 7 6 0 0Z")}
+.c-carta{display:flex;flex-direction:column;flex:1;background:var(--hueso);border-radius:26px;overflow:hidden;box-shadow:0 20px 34px -26px rgba(60,35,15,.6);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.c-v{position:relative;display:block;height:min(29vh,300px);flex:none;background:#1c1a19;overflow:hidden}
+.e-hero-full .c-v video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;transform:none}
+.c-tx{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:18px 24px 20px}
+.c-tx em{font-style:normal;font-weight:600;font-size:16px;line-height:1.2;color:#6B5F56}
+.c-tx b{margin:5px 0 7px;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:clamp(28px,2.9vw,50px);line-height:1;color:var(--rojo);white-space:nowrap}.c-tx b small{font-size:.5em}
+.c-tx>span{font-size:clamp(16px,1.18vw,19px);line-height:1.36;text-wrap:pretty}
+.c-tx u{margin-top:auto;padding-top:12px;font-weight:700;font-size:16px;text-decoration:none}.c-tx u::after{content:"";display:block;height:3px;margin-top:3px;border-radius:3px;background:var(--rojo);transform-origin:0 50%;transition:transform .3s}
+.c-dots{display:none}
+@media (hover:hover){.c-caso:hover .c-carta{transform:translateY(-6px)}.c-caso:hover u::after{transform:scaleX(.45)}}
+.c-caso:focus-visible{outline:3px solid var(--rojo);outline-offset:6px;border-radius:26px}
+@media (prefers-reduced-motion:no-preference){
+ .hj .c-globo{opacity:0;scale:.6;transform-origin:44px 110%;transition:opacity .2s,scale .45s cubic-bezier(.3,1.7,.5,1)}
+ .hj .salta .c-globo{opacity:1;scale:1}.hj .salta .c-caso:nth-child(2) .c-globo{transition-delay:.14s}.hj .salta .c-caso:nth-child(3) .c-globo{transition-delay:.28s}
+}
+@media (max-width:1199px) and (min-width:900px){.c-cab h2{font-size:min(4vw,6vh)}.c-tx{padding:16px 18px 18px}.c-globo{font-size:18px;padding:12px 18px 13px}.c-v{height:min(24vh,230px)}}
+@media (max-width:899px){
+ .e-hero-full .c-in{display:block;padding:46px 0 52px}
+ .c-cab{display:block;padding:0 var(--m)}.c-cab h2{font-size:min(8vw,52px)}.c-cab p{margin:12px 0 0;font-size:17px;line-height:1.36}
+ .c-fila{display:flex;gap:16px;margin-top:22px;padding:4px var(--m) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);scrollbar-width:none;overscroll-behavior-x:contain}.c-fila::-webkit-scrollbar{display:none}
+ .c-caso{flex:none;width:min(79vw,340px);scroll-snap-align:center}.c-caso:first-child{scroll-snap-align:start}.c-caso:last-child{scroll-snap-align:end}
+ .c-globo{font-size:18px;padding:12px 18px 13px;margin-bottom:20px}
+ .c-v{height:min(46vw,200px)}.c-tx{padding:16px 18px 18px}.c-tx b{font-size:min(9.6vw,40px)}.c-tx>span{font-size:16px}
+ .c-dots{display:flex;justify-content:center;gap:10px;margin-top:4px}.c-dots i{width:9px;height:9px;border-radius:9px;background:rgba(18,18,18,.24);transition:width .25s,background-color .25s}.c-dots i.on{width:26px;background:var(--rojo)}
+}
+/* deportistas: el video de presentación, con el dolor de frente */
+.d-otro-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(48px,5vw,90px);align-items:center}
+.d-otro h2{margin:0;font-size:clamp(28px,2.75vw,46px);line-height:1.12}.d-otro h2 .t-pincel{margin-top:.1em;white-space:nowrap}
+.d-otro .lead{margin:22px 0 24px;max-width:34ch}.d-otro .b-pincel{margin-left:-10px}
+.d-otro .hero-video{max-width:none;margin:0;border-radius:26px;background:#1c1a19}
+@media (max-width:899px){.d-otro-g{grid-template-columns:minmax(0,1fr);gap:26px}.d-otro h2{font-size:min(7vw,40px)}.d-otro .lead{margin:16px 0 14px;max-width:none}.d-otro .hero-video{border-radius:22px}}
+/* casos: aire con la ola, globos parejos y pincel que cubre toda la palabra */
+.c-globo.c-globo{white-space:nowrap;max-width:none}
+.c-cab h2 .t-pincel{white-space:nowrap;padding:.26em .95em .22em;margin-left:-.62em}
+.e-hero-full .c-v video{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.c-caso:first-child .c-v video{object-position:50% 78%}
+@media (min-width:1200px){.e-hero-full .c-in{padding-bottom:46px}.c-cab{align-items:center}.c-cab h2 br{display:none}.c-cab h2{font-size:min(3vw,56px,6vh);white-space:nowrap}.c-cab h2 .t-pincel{margin:0 0 0 -.1em}.c-cab p{margin:0;font-size:clamp(17px,1.25vw,21px)}.c-v{height:min(27vh,310px)}}
+@media (min-width:900px) and (max-width:1199px){.e-hero-full .c-in{padding-bottom:40px}}
+@media (max-width:899px){.c-cab h2{font-size:min(6.7vw,46px)}}
+@media (min-width:900px) and (max-height:780px){.c-v{height:23vh}.e-hero-full .c-in{gap:18px;padding-bottom:54px}}
+@media (max-width:899px){.d-otro .b-pincel{margin-left:-3px}}
+.d-otro h2 .t-pincel{padding:.26em .95em .22em;margin-left:-.62em}@media (min-width:900px) and (max-width:1199px){.d-otro h2{font-size:26px}}
