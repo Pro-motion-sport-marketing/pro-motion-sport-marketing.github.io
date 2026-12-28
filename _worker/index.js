@@ -30,6 +30,9 @@
 // - /api/citas/horarios  → horas libres (lun–vie 9:00–18:00, hora de Ecuador) para el servicio elegido.
 // - /api/citas/reservar  → aparta la hora 30 min y prepara el cobro en Payphone; al confirmarse el pago la cita queda pagada.
 // - /api/admin/citas, /api/admin/cita → lista y gestión para Daniel (pide ADMIN_CLAVE).
+// Medición anónima del sitio (assets/js/medir.js; tablas med_* en D1):
+// - /api/medir           → suma vistas, segundos por sección, toques, videos y formularios. Sin IP, sin nombre, sin respuestas.
+// - /api/admin/metricas  → resumen para el panel /admin/metricas/ (pide ADMIN_CLAVE).
 // Mientras PAYPHONE_TOKEN no exista, la guía sigue abierta y el carrito cotiza por WhatsApp.
 
 import CATALOGO from '../assets/catalogo.json';
@@ -55,6 +58,8 @@ export default {
       if (url.pathname === '/api/baja' && req.method === 'GET') return await baja(env, url);
       if (url.pathname === '/api/clic' && req.method === 'POST') return await clic(req, env);
       if (url.pathname === '/api/admin/clics' && req.method === 'POST') return await clicsLista(req, env);
+      if (url.pathname === '/api/medir' && req.method === 'POST') return await medir(req, env);
+      if (url.pathname === '/api/admin/metricas' && req.method === 'POST') return await metricas(req, env);
       if (url.pathname === '/api/dx/guardar' && req.method === 'POST') return await dxGuardar(req, env);
       if (url.pathname === '/api/admin/diagnosticos' && req.method === 'POST') return await dxLista(req, env);
       if (url.pathname === '/api/cfg/guardar' && req.method === 'POST') return await cfgGuardar(req, env);
@@ -516,6 +521,92 @@ async function clicsLista(req, env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS clics (fecha TEXT NOT NULL, guia TEXT, origen TEXT)').run();
   const r = await env.DB.prepare('SELECT guia, origen, COUNT(*) AS n, MAX(fecha) AS ultimo FROM clics GROUP BY guia, origen ORDER BY n DESC').all();
   return json({ clics: r.results || [] });
+}
+
+// ---------- Medición anónima del sitio ----------
+// Una fila por visita, por página y por hecho repetido (se suman), para no llenar la base.
+const MED_TOPE = 12000; // envíos por día: si alguien abusa, se deja de medir y las citas y pagos siguen funcionando
+let medListo = false;
+async function tablasMed(env) {
+  if (medListo) return;
+  await env.DB.batch([
+    'CREATE TABLE IF NOT EXISTS med_visitas (v TEXT PRIMARY KEY, dia TEXT NOT NULL, inicio TEXT NOT NULL, equipo TEXT, pais TEXT, origen TEXT, campana TEXT, vuelve INTEGER, entrada TEXT) WITHOUT ROWID',
+    'CREATE TABLE IF NOT EXISTS med_paginas (v TEXT NOT NULL, p TEXT NOT NULL, dia TEXT NOT NULL, n INTEGER, seg INTEGER, fondo INTEGER, ultima TEXT, orden TEXT, PRIMARY KEY (v, p)) WITHOUT ROWID',
+    'CREATE TABLE IF NOT EXISTS med_hechos (v TEXT NOT NULL, p TEXT NOT NULL, t TEXT NOT NULL, s TEXT NOT NULL, d TEXT NOT NULL, x TEXT NOT NULL, dia TEXT NOT NULL, o INTEGER, n INTEGER, val INTEGER, PRIMARY KEY (v, p, t, s, d, x)) WITHOUT ROWID',
+    'CREATE TABLE IF NOT EXISTS med_tope (dia TEXT PRIMARY KEY, n INTEGER NOT NULL)',
+    'CREATE INDEX IF NOT EXISTS med_visitas_dia ON med_visitas (dia)',
+    'CREATE INDEX IF NOT EXISTS med_paginas_dia ON med_paginas (dia)',
+    'CREATE INDEX IF NOT EXISTS med_hechos_dia ON med_hechos (dia)',
+  ].map((q) => env.DB.prepare(q)));
+  medListo = true;
+}
+const diaEc = (ms) => new Date(ms - 5 * 3600e3).toISOString().slice(0, 10);
+const MED_TIPOS = ['ve', 'seg', 'clic', 'nada', 'dedo', 'video', 'campo', 'envia', 'falla'];
+async function medir(req, env) {
+  const nada = () => new Response(null, { status: 204 });
+  try {
+    if (!env.DB || !/^https:\/\/(www\.)?promotionec\.com$/.test(req.headers.get('origin') || '')) return nada();
+    if (/bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit/i.test(req.headers.get('user-agent') || '')) return nada();
+    const crudo = await req.text(); if (crudo.length > 20000) return nada();
+    const b = JSON.parse(crudo), T = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001F<>]/g, ' ').trim().slice(0, n), N = (x, m) => Math.max(0, Math.min(m, Math.round(Number(x) || 0)));
+    const v = T(b.v, 16), p = T(b.p, 90); if (!/^[0-9a-f]{16}$/.test(v) || !/^\/[\w\-/]*$/.test(p)) return nada();
+    await tablasMed(env);
+    const ahora = new Date().toISOString(), dia = diaEc(Date.now());
+    const tope = await env.DB.prepare('INSERT INTO med_tope (dia, n) VALUES (?, 1) ON CONFLICT (dia) DO UPDATE SET n = n + 1 RETURNING n').bind(dia).first();
+    if (tope && tope.n > MED_TOPE) return nada();
+    const h = (Array.isArray(b.h) ? b.h : []).slice(0, 60).filter((x) => x && MED_TIPOS.includes(x.t)).map((x) => ({ t: x.t, s: T(x.s, 64), d: T(x.d, 90), x: T(x.x, 60), o: Math.max(-1, N(x.o, 200) || (x.o === 0 ? 0 : -1)), n: N(x.n, 500), v: N(x.v, 3600) }));
+    const lote = [
+      env.DB.prepare('INSERT INTO med_visitas (v, dia, inicio, equipo, pais, origen, campana, vuelve, entrada) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (v) DO NOTHING')
+        .bind(v, dia, ahora, ['celular', 'tablet', 'computadora'].includes(b.equipo) ? b.equipo : '', T((req.cf && req.cf.country) || req.headers.get('cf-ipcountry'), 2), T(b.origen, 50), T(b.campana, 50), b.vuelve ? 1 : 0, p),
+      env.DB.prepare('INSERT INTO med_paginas (v, p, dia, n, seg, fondo, ultima, orden) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT (v, p) DO UPDATE SET n = n + excluded.n, seg = seg + excluded.seg, fondo = MAX(fondo, excluded.fondo), ultima = CASE WHEN excluded.ultima = \'\' THEN ultima ELSE excluded.ultima END, orden = excluded.orden')
+        .bind(v, p, dia, b.abre ? 1 : 0, N(b.seg, 3600), N(b.fondo, 100), T(b.ultima, 64), ahora),
+    ];
+    if (h.length) lote.push(env.DB.prepare("INSERT INTO med_hechos (v, p, t, s, d, x, dia, o, n, val) SELECT ?1, ?2, json_extract(value,'$.t'), json_extract(value,'$.s'), json_extract(value,'$.d'), json_extract(value,'$.x'), ?3, json_extract(value,'$.o'), json_extract(value,'$.n'), json_extract(value,'$.v') FROM json_each(?4) WHERE true ON CONFLICT (v, p, t, s, d, x) DO UPDATE SET n = n + excluded.n, val = val + excluded.val").bind(v, p, dia, JSON.stringify(h)));
+    await env.DB.batch(lote);
+  } catch (e) { /* medir nunca puede estorbar a la visita */ }
+  return nada();
+}
+async function metricas(req, env) {
+  if (!env.ADMIN_CLAVE || !env.DB) return json({ error: 'No disponible' }, 503);
+  let b; try { b = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  if (!(await claveOk(env, b.clave))) { await new Promise((r) => setTimeout(r, 800)); return json({ error: 'Clave incorrecta' }, 401); }
+  await tablasMed(env);
+  const dias = [1, 7, 30, 90].includes(Number(b.dias)) ? Number(b.dias) : 7, D = 864e5, hoy = Date.now();
+  const d1 = diaEc(hoy), d0 = diaEc(hoy - (dias - 1) * D), a1 = diaEc(hoy - dias * D), a0 = diaEc(hoy - (2 * dias - 1) * D);
+  const eq = ['celular', 'computadora', 'tablet'].includes(b.equipo) ? b.equipo : '', pag = /^\/[\w\-/]*$/.test(b.pagina || '') ? b.pagina : '';
+  const V = "(SELECT v FROM med_visitas WHERE dia BETWEEN ?1 AND ?2 AND (?3 = '' OR equipo = ?3))";
+  const Q = (sql, x = d0, y = d1) => env.DB.prepare(sql).bind(x, y, eq);
+  const P = (sql) => env.DB.prepare(sql).bind(d0, d1, eq, pag);
+  const resumen = `SELECT (SELECT COUNT(*) FROM med_visitas WHERE v IN ${V}) AS visitas, (SELECT SUM(vuelve) FROM med_visitas WHERE v IN ${V}) AS vuelven, (SELECT SUM(seg) FROM med_paginas WHERE v IN ${V}) AS seg, (SELECT COUNT(*) FROM med_paginas WHERE v IN ${V}) AS paginas,
+    (SELECT COUNT(DISTINCT v) FROM med_hechos WHERE v IN ${V} AND t = 'clic') AS tocan, (SELECT COUNT(DISTINCT v) FROM med_hechos WHERE v IN ${V} AND t = 'clic' AND x = 'whatsapp') AS whatsapp,
+    (SELECT COUNT(DISTINCT v) FROM med_paginas WHERE v IN ${V} AND p = '/agendar/') AS agendar, (SELECT COUNT(DISTINCT v) FROM med_paginas WHERE v IN ${V} AND p = '/diagnostico/') AS diagnostico,
+    (SELECT COUNT(*) FROM (SELECT v FROM med_paginas WHERE v IN ${V} GROUP BY v HAVING COUNT(*) = 1 AND SUM(seg) < 10)) AS rebotan`;
+  const cor = (campo) => Q(`SELECT ${campo} AS k, COUNT(*) AS n FROM med_visitas WHERE v IN ${V} GROUP BY ${campo} ORDER BY n DESC LIMIT 12`);
+  const filtro = `v IN ${V} AND (?4 = '' OR p = ?4)`;
+  const r = await env.DB.batch([
+    Q(resumen), Q(resumen, a0, a1),
+    Q(`SELECT dia, COUNT(*) AS n FROM med_visitas WHERE v IN ${V} GROUP BY dia ORDER BY dia`),
+    Q(`SELECT p, COUNT(*) AS visitas, AVG(seg) AS seg, AVG(fondo) AS fondo, (SELECT COUNT(DISTINCT h.v) FROM med_hechos h WHERE h.p = m.p AND h.t = 'clic' AND h.v IN ${V}) AS tocan FROM med_paginas m WHERE v IN ${V} GROUP BY p ORDER BY visitas DESC LIMIT 60`),
+    cor('origen'), cor('equipo'), cor('pais'), cor('campana'), cor('entrada'),
+    P(`SELECT p, s, d, x, SUM(n) AS n, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t = 'clic' GROUP BY p, s, d, x ORDER BY visitas DESC, n DESC LIMIT 60`),
+    P(`SELECT p, s, d, SUM(n) AS n, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t = 'nada' GROUP BY p, s, d ORDER BY visitas DESC, n DESC LIMIT 15`),
+    P(`SELECT p, d, x, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t = 'video' GROUP BY p, d, x`),
+    P(`SELECT p, t, x, d, MIN(o) AS o, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t IN ('campo','envia') GROUP BY p, t, x, d ORDER BY visitas DESC LIMIT 60`),
+    P(`SELECT p, s, SUM(n) AS n, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t = 'dedo' GROUP BY p, s ORDER BY visitas DESC LIMIT 15`),
+    P(`SELECT p, d, COUNT(DISTINCT v) AS visitas FROM med_hechos WHERE ${filtro} AND t = 'falla' GROUP BY p, d ORDER BY visitas DESC LIMIT 10`),
+    P(`SELECT s, MIN(o) AS o, COUNT(DISTINCT CASE WHEN t = 've' THEN v END) AS ven, SUM(CASE WHEN t = 'seg' THEN val ELSE 0 END) AS seg, COUNT(DISTINCT CASE WHEN t = 'clic' THEN v END) AS tocan FROM med_hechos WHERE v IN ${V} AND p = ?4 AND o >= 0 GROUP BY s ORDER BY o`),
+    P(`SELECT ultima AS s, COUNT(*) AS n FROM med_paginas WHERE v IN ${V} AND p = ?4 GROUP BY ultima`),
+    P(`SELECT b.p AS p, COUNT(*) AS n FROM med_paginas a JOIN med_paginas b ON b.v = a.v AND b.orden > a.orden WHERE a.v IN ${V} AND a.p = ?4 AND NOT EXISTS (SELECT 1 FROM med_paginas c WHERE c.v = a.v AND c.orden > a.orden AND c.orden < b.orden) GROUP BY b.p ORDER BY n DESC LIMIT 8`),
+  ]);
+  const f = r.map((x) => x.results || []);
+  // Lo que terminó en algo concreto, desde las tablas que ya existen (hora de Ecuador)
+  const cuenta = async (sql) => { try { const x = await env.DB.prepare(sql).bind(d0 + 'T05:00:00', new Date(Date.parse(d1 + 'T05:00:00Z') + D).toISOString()).first(); return (x && x.n) || 0; } catch (e) { return null; } };
+  const logros = {
+    diagnosticos: await cuenta('SELECT COUNT(*) AS n FROM diagnosticos WHERE creado >= ? AND creado < ?'),
+    citas: await cuenta('SELECT COUNT(*) AS n FROM citas WHERE pagado >= ? AND pagado < ?'),
+    compras: await cuenta('SELECT COUNT(*) AS n FROM pedidos WHERE pagado >= ? AND pagado < ?'),
+  };
+  return json({ desde: d0, hasta: d1, dias, pagina: pag, equipo: eq, resumen: f[0][0], antes: f[1][0], porDia: f[2], paginas: f[3], origenes: f[4], equipos: f[5], paises: f[6], campanas: f[7], entradas: f[8], clics: f[9], nada: f[10], videos: f[11], formularios: f[12], dedo: f[13], fallas: f[14], secciones: f[15], salidas: f[16], siguen: f[17], logros }, 200, { 'cache-control': 'no-store' });
 }
 
 // ---------- Acceso manual (pagos por transferencia) ----------
