@@ -1264,12 +1264,12 @@ async function contactosLista(req, env) {
 
 // ---------- Citas del perfil comercial ----------
 // Horario: lunes a viernes, 9:00 a 18:00 (Ecuador, UTC-5). 15 min libres entre citas. Se agenda desde mañana hasta 45 días.
-// Precio de lanzamiento: se puede pagar hasta el 31 dic 2026 23:59 (Ecuador); la sesión puede quedar en enero.
+// Precio de lanzamiento: se puede pagar hasta el 10 ene 2027 23:59 (Ecuador); la sesión puede quedar en enero.
 const CITA_SERV = {
   'perfil-comercial': { min: 45, nombre: 'Perfil comercial 2027' },
   'perfil-promatch': { min: 60, nombre: 'Perfil comercial ProMatch 2027' },
 };
-const CITA_CIERRE = Date.UTC(2027, 0, 1, 5, 0, 0); // 1 ene 2027 00:00 en Ecuador
+const CITA_CIERRE = Date.UTC(2027, 0, 11, 5, 0, 0); // 11 ene 2027 00:00 en Ecuador
 const CITA_INI = 9 * 60, CITA_FIN = 18 * 60, CITA_PASO = 30, CITA_COLCHON = 15, CITA_DIAS = 45;
 const CITA_FERIADOS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
 const MEET = ''; // enlace fijo de Google Meet de Daniel; mientras esté vacío, el enlace se envía por WhatsApp
@@ -1315,7 +1315,7 @@ async function citasHorarios(env, url) {
 }
 async function citaReservar(req, env, url) {
   if (!env.DB) return json({ error: 'No disponible' }, 503);
-  if (Date.now() >= CITA_CIERRE) return json({ error: 'El precio de lanzamiento terminó el 31 de diciembre. Escríbenos por WhatsApp para conocer el nuevo valor.' }, 410);
+  if (Date.now() >= CITA_CIERRE) return json({ error: 'El precio de lanzamiento terminó el 10 de enero. Escríbenos por WhatsApp para conocer el nuevo valor.' }, 410);
   let body; try { body = await req.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
   const servicio = String(body.servicio || ''), inicio = String(body.inicio || '');
   if (!CITA_SERV[servicio] || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(inicio)) return json({ error: 'Elige un servicio y una hora.' }, 400);

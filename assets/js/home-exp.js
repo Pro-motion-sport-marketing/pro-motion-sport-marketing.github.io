@@ -292,8 +292,8 @@
     bs.forEach(function (b, i) { b.addEventListener('click', function () { sube(es[i]); }); });
     alLlegar($('.k-vias', s), function () { sube($('.k-via.on', s)); }, .35);
     var l = 0; try { l = +localStorage.pmLado || 0; } catch (e) {} if (l > 0 && l < 3) pon(l);
-    /* el precio de lanzamiento termina de verdad el 31 de diciembre */
-    if (Date.now() >= Date.UTC(2027, 0, 1, 5)) $$('.k-precio').forEach(function (p) { p.textContent = 'Desde USD 200'; });
+    /* el precio de lanzamiento termina de verdad el 10 de enero */
+    if (Date.now() >= Date.UTC(2027, 0, 11, 5)) $$('.k-precio').forEach(function (p) { p.textContent = 'Desde USD 200'; });
   })();
   /* WhatsApp flotante: se aparta donde taparía controles */
   (function () { var dentro = new Set(), o = new IntersectionObserver(function (es) { es.forEach(function (e) { dentro[e.isIntersecting ? 'add' : 'delete'](e.target); }); document.body.classList.toggle('sin-wa', dentro.size > 0); }, { rootMargin: '-88% 0px -3% 0px' }); $$('.e-hero,.e-peli,.k-silla,.p-perfil,.k-dif,.k-salida,.e-atl,.v-studio,.e-ec2,.k-camino,.e-fin,footer.pie').forEach(function (x) { o.observe(x); }); })();
