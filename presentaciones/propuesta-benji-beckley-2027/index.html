@@ -86,6 +86,10 @@ h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
 /* inversion */
 .pre .b{font-size:22px;margin-top:4px}.pre em{font-style:normal;font-weight:600;font-size:15px}.pre .v{font-family:var(--epic);font-weight:800;font-size:clamp(28px,2.7vw,36px);line-height:1;margin-top:12px;color:var(--rojo)}.pre .v+p{margin-top:5px;font-size:15px}.pre li b{font-weight:600}.pre ul{margin-top:13px;display:grid;gap:7px;font-size:15.5px;line-height:1.35}.pre li{padding-left:18px;position:relative}.pre li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--rojo)}
 .total{display:flex;align-items:center;gap:28px;margin-top:18px;background:var(--graf);color:var(--hueso);border-radius:22px;padding:14px 26px}.total>b{font-family:var(--epic);font-weight:800;font-size:clamp(32px,3.6vw,46px);line-height:1;white-space:nowrap}.total span{font-size:16px;line-height:1.4}
+/* metodologia */
+.met{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:64px;align-items:center}.met h2{font-size:clamp(27px,3vw,42px)}
+.pasos{counter-reset:p;display:grid;gap:17px;margin-top:26px}.pasos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:16px}.pasos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#fff;font-family:var(--epic);font-weight:800;font-size:16px}.pasos p{font-size:16px;margin-top:4px;line-height:1.4;opacity:.88}
+.adap{background:var(--hueso);color:var(--graf);border-radius:26px;padding:28px 28px 26px}.adap .mt{margin-bottom:18px}.ad{background:var(--creme);border-radius:18px;padding:14px 18px 16px;position:relative}.ad+.ad{margin-top:30px}.ad+.ad::before{content:"+";position:absolute;left:18px;top:-30px;line-height:30px;font-family:var(--epic);font-weight:800;font-size:20px;color:var(--rojo)}.ad.fin::before{content:"=";}.ad small{font-size:15px;font-weight:600;opacity:.75}.ad p{font-size:16.5px;line-height:1.4;margin-top:2px}.ad.fin{background:var(--rojo);color:#fff}.ad.fin::before{color:var(--rojo)}.ad.fin small{opacity:.9}.ad.fin .b{font-size:22px;margin:5px 0 6px}.fil{font-size:16px;margin-top:18px;line-height:1.45}.fil b{font-weight:600;display:block}
 /* mezcla mensual */
 .bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.bal h2{font-size:clamp(27px,3vw,42px)}
 .dost{display:grid;gap:22px;margin-top:28px}.dost li{padding-left:34px;position:relative}.dost li::before{content:"";position:absolute;left:0;top:-2px;width:22px;height:22px;border-radius:50%;background:var(--graf)}.dost .p::before{background:var(--rojo)}.dost p{margin-top:5px}
@@ -111,6 +115,7 @@ h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
  .dos,.persona,.mezcla,.pm,.roles,.tar.c4,.tar.c2,.tab{grid-template-columns:minmax(0,1fr);gap:30px}.tar.c4,.tar.c2,.tab{gap:14px}
  .clip{height:auto;width:min(64vw,250px);margin:0 auto}.roles>img{height:300px;order:-1}
  .et:nth-child(n){margin-top:0}.total{display:block}.total span{display:block;margin-top:10px}
+ .met{grid-template-columns:minmax(0,1fr);gap:30px}.adap{padding:24px 20px}
  .bal,.cv{grid-template-columns:minmax(0,1fr);gap:30px}.mes{padding:24px 20px}.pt{gap:5px}.pt i{width:18px;height:18px}.ej{width:min(64vw,250px);margin:0 auto}.cv h2{font-size:24px}.comp p,.comp .b{padding:12px 14px}.comp .b{font-size:14.5px}
  .pq,.claro{grid-template-columns:minmax(0,1fr)}.pq{gap:14px}.claro .b{max-width:none}
  .rol li{grid-template-columns:1fr;gap:3px}.rol .pmr{margin:0}
@@ -120,7 +125,7 @@ h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
 @media print{html{scroll-snap-type:none}.flechas,.cuenta{display:none}.rv{opacity:1;transform:none}.barras i::before{transform:none}.lam{break-after:page}}
 </style></head>
 <body>
-<span class="cuenta"><b id="n">01</b> / 18</span>
+<span class="cuenta"><b id="n">01</b> / 19</span>
 <main id="deck">
 
 <section class="lam port"><div class="foto" style="--w:var(--wp)"><img src="portada.webp" alt="Benji Beckley en el garaje de su equipo" style="object-position:4% 30%"></div><div class="in"><div class="media"><img class="logo rv" src="../propuesta-gt-2027/pm-logo-claro.svg" alt="Pro Motion Sport Marketing">
@@ -177,6 +182,16 @@ h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
 <h2 class="rv">El equipo graba. Pro Motion dirige, edita y distribuye</h2>
 <ul class="rol rv d1"><li><span class="b">Benji</span><p>Es él mismo. Graba lo que le sale natural y dice que no cuando algo no va con él.</p></li><li><span class="b">Equipo de producción en pista</span><p>Recibe antes de cada fecha las tomas, los encuadres y las preguntas. Consigue las fotos y los videos, y los sube.</p></li><li class="pmr"><span class="b">Pro Motion</span><p>Ideas, dirección de lo que se graba, edición, textos, calendario, publicación y medición. A distancia, durante todo el año.</p></li><li><span class="b">Silvia Bermúdez</span><p>Prensa, entrenamiento de vocería y coordinación desde Costa Rica.</p></li><li><span class="b">Su mánager</span><p>Aprueba. Nada se publica sin su visto bueno.</p></li></ul></div>
 <img class="rv d2" src="microfono.webp" alt="Benji conversa con dos compañeros frente a un micrófono"></div></section>
+
+<section class="lam"><div class="in met"><div><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Ideas que funcionan y que a Benji le gustan</h2>
+<p class="lead rv d1">Nuestra metodología busca que contar lo que vive le resulte cada vez más fácil, y que lo disfrute.</p>
+<ol class="pasos rv d2"><li><div><span class="b">Partimos de ideas y tendencias</span><p>Revisamos qué funciona hoy en redes y en su deporte. Es solo el inicio.</p></div></li><li><div><span class="b">Las adaptamos a él</span><p>A su forma de hablar, sus gustos, sus intereses y su manera de ser. Eso lo diferencia de otros pilotos.</p></div></li><li><div><span class="b">Las elegimos con Benji</span><p>Él opina, cambia o descarta. Si no se siente cómodo, se busca otra.</p></div></li><li><div><span class="b">Medimos y conversamos</span><p>Cada mes se revisa qué rindió mejor y qué disfrutó hacer. De ahí salen las siguientes.</p></div></li></ol></div>
+<div class="adap rv d2"><p class="mt"><b>Así se adapta una idea</b></p>
+<div class="ad"><small>La tendencia</small><p>Retos rápidos entre compañeros. Cualquier piloto puede hacerlos.</p></div>
+<div class="ad"><small>Lo que es de Benji</small><p>Es divertido y se ríe con su equipo.</p></div>
+<div class="ad fin"><small>El contenido</small><span class="b">El que pierde, paga</span><p>Un reto de reflejos contra un compañero. El que pierde cumple algo que eligió el público.</p></div>
+<p class="fil"><b>Se graba si las dos respuestas son sí:</b> ¿Puede rendir bien? ¿A Benji le gusta?</p></div></div></section>
 
 <section class="lam"><div class="foto" style="--w:50%"><img src="cabina.webp" alt="Benji sube a su auto con el casco puesto" style="object-position:center 30%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
 <h2 class="rv" style="font-size:clamp(25px,3vw,43px)">Antes, durante y después de cada carrera</h2>
