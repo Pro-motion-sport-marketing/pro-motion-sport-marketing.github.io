@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Benji Beckley · Propuesta de comunicación 2027 · Pro Motion</title>
+<link rel="icon" href="../../assets/brand/favicon.svg">
+<style>
+@font-face{font-family:"GC Epic Pro";src:url(../suscripcion/assets/fonts/GCEpicPro-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../suscripcion/assets/fonts/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../suscripcion/assets/fonts/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--rojo:#E61E32;--graf:#121212;--hueso:#FFFAF5;--creme:#FFEEDE;--epic:"GC Epic Pro","Arial Black",Impact,sans-serif;--clash:"Clash Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:var(--graf);color:var(--hueso);font-family:var(--clash);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}ul,ol{list-style:none}
+.cuenta{position:fixed;top:18px;right:24px;z-index:20;font-family:var(--epic);font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--graf);color:var(--hueso);pointer-events:none}
+.flechas{position:fixed;right:20px;bottom:18px;z-index:20;display:flex;gap:8px}
+.flechas button{width:44px;height:44px;border:0;border-radius:50%;background:var(--rojo);color:var(--hueso);font-size:24px;line-height:1;cursor:pointer}
+.flechas button:hover{background:#fff;color:var(--graf)}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.lam{min-height:100vh;min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;padding:76px 32px 80px;position:relative;overflow:hidden}
+.lam.cre{background:linear-gradient(rgba(255,238,222,.78),rgba(255,238,222,.78)),url(../../assets/marca26/tx-crema.webp) center/cover;color:var(--graf)}
+.in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto}
+.iso{height:44px;width:auto;margin-bottom:20px}
+h1,h2,h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(29px,3.35vw,62px);line-height:1}h1 span{display:block;white-space:nowrap}.nb{white-space:nowrap}p{text-wrap:pretty}
+h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
+.lead{font-size:clamp(17px,1.5vw,21px);margin-top:16px;max-width:640px;text-wrap:pretty}
+.mini{font-size:15px;margin-top:22px;max-width:760px;text-wrap:pretty;opacity:.85}
+.foto{position:absolute;z-index:0;top:0;bottom:0;right:0;width:var(--w,50%)}
+.foto img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.media{width:calc(50vw - max(32px,(100vw - 1180px)/2) - 30px);max-width:570px}.port{--wp:78%}@media(min-width:1201px){.port{--wp:66%}}.port .media,.cierre .media{width:auto;max-width:640px}.port .foto img{-webkit-mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 62%);mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 62%)}
+.b{font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:17px;line-height:1.08;display:block}
+.logo{height:clamp(38px,4vw,54px);width:auto;margin-bottom:36px}
+.sello{display:inline-block;margin-top:26px;padding:10px 18px;border-radius:99px;background:var(--rojo);font-weight:600;font-size:15px}
+/* lista con trazo */
+.lista{display:grid;gap:18px;margin-top:26px}.lista li{padding-left:20px;border-left:4px solid var(--rojo);border-radius:3px}.lista p{font-size:16px;margin-top:4px;opacity:.88}
+/* barras */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
+.barras{display:grid;gap:16px;margin-top:28px;max-width:720px}
+.barras div>span{display:flex;justify-content:space-between;gap:16px;font-size:16px}.barras div>span b{font-family:var(--epic);font-weight:800;font-size:19px}
+.barras i{display:block;height:16px;border-radius:9px;background:rgba(18,18,18,.12);margin-top:6px;overflow:hidden}
+.barras i::before{content:"";display:block;height:100%;width:calc(var(--p)*1%);border-radius:9px;background:var(--graf);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.barras .r i::before{background:var(--rojo)}.on .barras i::before{transform:none}
+.clip{height:min(68vh,600px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 22px 50px rgba(60,30,10,.28)}
+.clip video{width:100%;height:100%;object-fit:cover}
+.pie{font-size:14px;margin-top:12px;text-align:center;opacity:.8}
+/* pistas */
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:60px;align-items:center;margin-top:28px}
+.persona>img{border-radius:26px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pistas{display:grid;gap:15px}.pistas p{font-size:16px;margin-top:3px;opacity:.86}.pistas .b{color:var(--hueso)}
+.pistas li{display:grid;grid-template-columns:14px 1fr;gap:14px}.pistas li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--rojo);margin-top:4px}
+/* mezclador */
+.mezcla{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:56px;align-items:center;margin-top:30px}
+.gr+.gr{margin-top:24px}.gr>p{font-weight:600;font-size:16px;margin-bottom:10px}
+.gr div{display:flex;flex-wrap:wrap;gap:10px}
+.gr button{font:600 16px/1 var(--clash);color:var(--graf);background:var(--hueso);border:2px solid var(--graf);border-radius:99px;padding:13px 19px;cursor:pointer}
+.gr button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.idea{color:var(--creme);border:0 solid transparent;border-image:url(../../assets/marca26/globo-tiza.webp) 10% 28% 30% 7% fill/16px 90px 56px 18px stretch;padding:40px 44px 84px 42px;min-height:300px}
+.idea h3{font-size:clamp(23px,2.2vw,31px);line-height:1.04}.idea p{margin-top:12px;font-size:18px}.idea small{display:block;font-size:15px;margin-top:16px;line-height:1.5}.idea small b{color:#fff}
+/* tarjetas */
+.tar{display:grid;gap:18px;margin-top:30px}.tar.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.tar.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tar>li,.tar article{border-radius:22px;padding:22px 20px 24px;background:rgba(255,250,245,.08)}.tar>li>p,.tar article>p{font-size:16px;margin-top:8px;line-height:1.4}
+.cre .tar>li,.cre .tar article{background:var(--hueso);box-shadow:0 8px 24px rgba(90,50,20,.09)}
+.n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rojo);color:#fff;font-family:var(--epic);font-weight:800;font-size:17px;margin-bottom:14px}
+/* promatch */
+.pmk{display:flex;align-items:flex-end;gap:20px;margin-bottom:18px;flex-wrap:wrap}.pmk img{height:44px;width:auto}.pmk span{font-size:15px;opacity:.8}
+.pm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+.caps{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.caps span{padding:8px 14px;border-radius:99px;background:rgba(255,250,245,.1);font-size:15px}
+.sub{font-weight:600;margin-top:24px}
+.saca{background:var(--hueso);color:var(--graf);border-radius:26px;padding:28px 28px 30px;display:grid;gap:18px}.saca p{font-size:16px;margin-top:3px}.saca .b{color:var(--rojo)}
+/* tablero */
+.tab{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.gf{border-radius:18px;padding:18px 18px 20px;background:rgba(255,250,245,.08)}
+.gf>small{display:block;font-size:15px;font-weight:600;margin-bottom:12px}.gf .f{display:grid;grid-template-columns:128px 1fr 44px;gap:10px;align-items:center;font-size:14.5px;margin-top:8px;line-height:1.2}.gf .f i{height:9px;border-radius:5px;background:var(--rojo);width:calc(var(--p)*1%)}.gf .f b{font-weight:600;text-align:right}
+.gf .f.m{grid-template-columns:62px 1fr 122px}.gf .m i{background:var(--hueso)}.gf .m span:last-child{text-align:right}
+.gf .no{font-size:14.5px;margin-top:12px;opacity:.8;line-height:1.35}
+.pun .g{font-family:var(--epic);font-weight:800;font-size:64px;line-height:1}.pun .g span{font-size:17px;opacity:.7}.pun ul{font-size:15px;display:grid;gap:8px;margin-top:14px}
+/* roles */
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:60px;align-items:center}.roles>img{border-radius:26px;height:min(74vh,640px);width:100%;object-fit:cover;object-position:center 62%}
+.rol{margin-top:26px;display:grid;gap:14px}.rol li{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:baseline}.rol p{font-size:16px;line-height:1.4}.rol .b{font-size:16px}
+.rol .pmr{background:var(--rojo);color:#fff;border-radius:18px;padding:16px 18px;margin:0 -18px}
+/* linea fin de semana */
+.dias{margin-top:26px;display:grid;gap:0;max-width:640px}.dias li{display:grid;grid-template-columns:26px 1fr;gap:16px;padding-bottom:18px;position:relative}.dias li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--rojo);margin-top:1px;z-index:1}.dias li:not(:last-child)::after{content:"";position:absolute;left:8px;top:14px;bottom:-4px;width:2px;background:rgba(255,250,245,.3)}.dias p{font-size:16px;margin-top:3px;opacity:.88}
+/* etapas */
+.et{display:flex;flex-direction:column}.et em{font-style:normal;font-weight:600;font-size:15px;color:var(--rojo)}.et .b{font-size:24px;margin-top:5px}.et .rit{font-weight:600}.et .fe{margin-top:auto;padding-top:16px;font-size:15px;line-height:1.5}.et .fe span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border-top:1px solid rgba(18,18,18,.14);padding:5px 0}.et .fe span b{font-weight:600}
+.et:nth-child(1){margin-top:54px}.et:nth-child(2){margin-top:36px}.et:nth-child(3){margin-top:18px}
+/* inversion */
+.pre .b{font-size:22px;margin-top:4px}.pre em{font-style:normal;font-weight:600;font-size:15px}.pre .v{font-family:var(--epic);font-weight:800;font-size:clamp(28px,2.7vw,36px);line-height:1;margin-top:12px;color:var(--rojo)}.pre .v+p{margin-top:5px;font-size:15px}.pre ul{margin-top:16px;display:grid;gap:9px;font-size:15.5px;line-height:1.35}.pre li{padding-left:18px;position:relative}.pre li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--rojo)}
+.total{display:flex;align-items:center;gap:28px;margin-top:20px;background:var(--graf);color:var(--hueso);border-radius:22px;padding:18px 26px}.total>b{font-family:var(--epic);font-weight:800;font-size:clamp(32px,3.6vw,46px);line-height:1;white-space:nowrap}.total span{font-size:16px;line-height:1.4}
+.boton{display:inline-block;margin-top:30px;padding:18px 28px;border-radius:99px;background:var(--rojo);color:#fff;font-weight:600;font-size:18px;text-decoration:none}.boton:hover{background:#fff;color:var(--graf)}
+.cierre .foto{width:100%}.cierre .foto img{-webkit-mask:none;mask:none}.cierre .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121212 12%,rgba(18,18,18,.86) 45%,rgba(18,18,18,.35))}
+.cred{font-size:14px;opacity:.7;margin-top:34px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.on .rv{opacity:1;transform:none}.on .d1{transition-delay:.08s}.on .d2{transition-delay:.18s}
+@media(min-width:901px) and (max-height:900px){.lam{padding:60px 32px 70px}.iso{height:38px;margin-bottom:14px}.tar{margin-top:22px}}
+@media(max-width:1100px) and (min-width:901px){.dos,.persona,.mezcla,.pm,.roles{gap:48px}.tab{grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px}.gf{padding:14px}.gf .f{grid-template-columns:92px 1fr 40px;gap:7px}.gf .f.m{grid-template-columns:58px 1fr 84px}.rol li{grid-template-columns:150px 1fr}.tar.c4{gap:12px}.tar>li,.tar article{padding:18px 15px 20px}.et .b{font-size:20px}.idea{padding:34px 34px 76px 34px}}
+@media(max-width:900px){
+ .media{width:auto;max-width:none}
+ .lam{padding:76px 22px 92px;min-height:0;display:block}.iso{height:38px}
+ .foto,.cierre .foto{position:relative;width:auto;height:340px;margin:-76px -22px 26px}.cierre .foto{height:300px}
+ .lam .foto img{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.cierre .foto::after{display:none}
+ .dos,.persona,.mezcla,.pm,.roles,.tar.c4,.tar.c2,.tab{grid-template-columns:minmax(0,1fr);gap:30px}.tar.c4,.tar.c2,.tab{gap:14px}
+ .clip{height:auto;width:min(64vw,250px);margin:0 auto}.roles>img{height:300px;order:-1}
+ .et:nth-child(n){margin-top:0}.total{display:block}.total span{display:block;margin-top:10px}
+ .rol li{grid-template-columns:1fr;gap:3px}.rol .pmr{margin:0}
+ .idea{padding:34px 32px 78px 30px;min-height:300px;order:2}.mezcla>div:first-child{display:contents}.mezcla{gap:20px}.mezcla .gr+.gr{margin-top:0}.mezcla .mini{order:3;margin-top:0}.flechas{display:none}.cuenta{top:14px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.barras i::before{transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{html{scroll-snap-type:none}.flechas,.cuenta{display:none}.rv{opacity:1;transform:none}.barras i::before{transform:none}.lam{break-after:page}}
+</style></head>
+<body>
+<span class="cuenta"><b id="n">01</b> / 15</span>
+<main id="deck">
+
+<section class="lam port"><div class="foto" style="--w:var(--wp)"><img src="portada.webp" alt="Benji Beckley en el garaje de su equipo" style="object-position:4% 30%"></div><div class="in"><div class="media"><img class="logo rv" src="../propuesta-gt-2027/pm-logo-claro.svg" alt="Pro Motion Sport Marketing">
+<h1 class="rv d1"><span>Quién es Benji</span><span>cuando se quita</span><span>el casco</span></h1>
+<p class="lead rv d2" style="max-width:470px">Propuesta para desarrollar la comunicación y el perfil comercial de Benjamin Beckley.</p>
+<span class="sello rv d2">Eurocup-3 · Temporada 2027</span></div></div></section>
+
+<section class="lam"><div class="foto"><img src="paddock.webp" alt="Benji camina por el paddock de Silverstone" style="object-position:32% center"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Una carrera se cuenta desde el principio</h2>
+<p class="lead rv d1">En 2026 Benji llegó a los monoplazas y su trabajo fue aprender en la pista. En 2027 sigue con Tecnicar by Amtog. Es buen momento para que también se conozca a la persona.</p>
+<ul class="lista rv d2"><li><span class="b">Se cuenta la carrera, no el resultado</span><p>El contenido no depende de la posición en que termine el domingo.</p></li><li><span class="b">No se promete un destino</span><p>Nadie lo anuncia como futuro piloto de Fórmula 1. Se muestra el paso en el que está.</p></li><li><span class="b">Primero, pilotar</span><p>El plan se adapta a su preparación y a su descanso.</p></li></ul></div></div></section>
+
+<section class="lam cre"><div class="in dos"><div><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Cuando cuenta algo suyo, la gente responde más</h2>
+<p class="lead rv d1">Las dos publicaciones con más “me gusta” de su perfil no son fotos de carrera. En una muestra de dónde viene. En la otra responde preguntas.</p>
+<div class="barras rv d2"><div class="r"><span>Del karting a la Eurocup-3, en 12 segundos <b>626</b></span><i style="--p:100"></i></div><div class="r"><span>Responde preguntas del público <b>407</b></span><i style="--p:65"></i></div><div><span>Fotos de todo el año <b>235</b></span><i style="--p:37.5"></i></div><div><span>Fotos de cada carrera, promedio de cinco <b>190</b></span><i style="--p:30.4"></i></div></div>
+<p class="mini rv">“Me gusta” públicos en Instagram al 30 de diciembre de 2026. Las preguntas se publicaron junto a <span class="nb">Eurocup-3</span>, que suma su propia audiencia. Es una muestra pequeña: marca una pista, y la auditoría la revisa a fondo.</p></div>
+<div class="rv d1"><div class="clip"><video src="reel.mp4" poster="reel.webp" autoplay muted loop playsinline></video></div><p class="pie">Publicado por @benjibeckleyracing</p></div></div></section>
+
+<section class="lam"><div class="in"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Su personalidad ya da pistas</h2>
+<div class="persona"><img class="rv d1" src="equipo.webp" alt="El equipo de Benji con máscaras de lucha libre, sentado sobre neumáticos"><ul class="pistas rv d2"><li><div><span class="b">Divertido, enfocado y con hambre</span><p>Así se describió cuando le pidieron tres emojis.</p></div></li><li><div><span class="b">Corre con el 20 desde el karting</span><p>Fue su primer número y no lo ha cambiado.</p></div></li><li><div><span class="b">Tico, con raíces colombianas</span><p>De Colombia se queda con la bandeja paisa.</p></div></li><li><div><span class="b">Habla para dos públicos</span><p>Da entrevistas en inglés y publica sobre todo en español.</p></div></li><li><div><span class="b">Se ríe con su equipo</span><p>Se nota en las fotos. En video todavía casi no aparece.</p></div></li></ul></div>
+<p class="mini rv">Todo esto ya es público. Falta lo que todavía no ha contado: sus gustos, su música y lo que hace cuando no corre. Eso sale en la primera sesión con él.</p></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Su profesión más algo que solo tiene él</h2>
+<p class="lead rv d1">Muchos pilotos muestran la misma curva. La diferencia está en lo que cada uno le suma. Elija una de cada grupo:</p>
+<div class="mezcla rv d2" id="mz"><div><div class="gr" data-g="a"><p>De la pista</p><div><button type="button" aria-pressed="true">La vuelta</button><button type="button" aria-pressed="false">El circuito</button><button type="button" aria-pressed="false">La preparación</button></div></div><div class="gr" data-g="b"><p>De Benji</p><div><button type="button" aria-pressed="true">Su música</button><button type="button" aria-pressed="false">Su comida</button><button type="button" aria-pressed="false">Su humor</button></div></div>
+<p class="mini">Son ejemplos para ver cómo funciona la mezcla. Los definitivos salen de sus gustos reales, y lo que no vaya con él se cambia.</p></div>
+<div class="idea" aria-live="polite"><h3 id="iT">La misma vuelta, dos canciones</h3><p id="iP">En el simulador, una vuelta con rock y otra con reguetón. ¿Con cuál baja el tiempo? Quince segundos.</p><small id="iS"><b>Demuestra:</b> entretener<br><b>Le interesa a:</b> audio y tecnología</small></div></div></div></section>
+
+<section class="lam"><div class="foto" style="--w:50%"><img src="escucha.webp" alt="Benji escucha a un integrante de su equipo" style="object-position:30% 20%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Primero conocerlo. Después grabar</h2>
+<p class="lead rv d1">Enero se dedica al diagnóstico. Al terminar, todos saben qué se va a contar y por qué.</p>
+<ol class="lista rv d2"><li><span class="b">Una sesión con Benji</span><p>Una hora por videollamada: qué le gusta, qué le da pereza y qué prefiere no mostrar.</p></li><li><span class="b">Una conversación con su equipo</span><p>Con su mánager y con Silvia Bermúdez: objetivos, límites y quién aprueba.</p></li><li><span class="b">Auditoría ProMatch</span><p>El análisis de lo que ya publicó: fortalezas, vacíos y oportunidades.</p></li><li><span class="b">Su guía de comunicación</span><p>Cómo habla, de qué temas, qué no se toca y las primeras ideas listas para grabar.</p></li></ol></div></div></section>
+
+<section class="lam"><div class="in pm"><div><div class="pmk rv"><img src="promatch-logo-claro.png" alt="ProMatch, conexión deportiva"><span>by Pro Motion Sport Marketing</span></div>
+<h2 class="rv">El valor que las reproducciones no muestran</h2>
+<p class="lead rv d1">ProMatch mide las capacidades comerciales de un deportista: lo que sabe hacer frente a una cámara, con un producto y con su público. Eso es lo que una marca necesita ver antes de decidir.</p>
+<p class="sub rv d2">13 capacidades, cada una con el video que la demuestra</p>
+<div class="caps rv d2"><span>Hablar a cámara</span><span>Ser vocero</span><span>Contar una historia</span><span>Autoridad técnica</span><span>Enseñar</span><span>Demostrar un producto</span><span>Integrar marcas</span><span>Activaciones presenciales</span><span>Entretener</span><span>Entrevistas</span><span>Convivir con su comunidad</span><span>Generar conversación</span><span>Representar una causa</span></div></div>
+<ul class="saca rv d2"><li><span class="b">Fortalezas</span><p>Lo que ya demuestra en sus publicaciones.</p></li><li><span class="b">Oportunidades</span><p>Lo que sabe hacer y todavía no se ve.</p></li><li><span class="b">Dos puntajes de 0 a 100</span><p>Qué tan preparado está para trabajar con una marca y cuánta evidencia respalda esa lectura.</p></li><li><span class="b">Un plan a 30, 60 y 90 días</span><p>Qué grabar primero para cubrir cada vacío.</p></li><li><p><b>Qué no es:</b> una promesa de patrocinio. Mide preparación, no contratos.</p></li></ul></div></section>
+
+<section class="lam"><div class="in"><div class="pmk rv"><img src="promatch-logo-claro.png" alt="ProMatch, conexión deportiva"><span>by Pro Motion Sport Marketing</span></div>
+<h2 class="rv">Así se lee a un piloto</h2>
+<p class="lead rv d1" style="max-width:900px">Parte del análisis real de Sebastián Merchán, piloto del GT Challenge de las Américas.</p>
+<div class="tab rv d2"><div class="gf pun"><small>Preparación comercial</small><div class="g">85<span>/100</span></div><ul><li>13 capacidades evaluadas</li><li>Más de 20 marcas detectadas</li></ul></div>
+<div class="gf"><small>Capacidades que ya demuestra</small><div class="f"><span>Autoridad técnica</span><i style="--p:95"></i><b>95 %</b></div><div class="f"><span>Contar una historia</span><i style="--p:70"></i><b>70 %</b></div><div class="f"><span>Ser vocero</span><i style="--p:65"></i><b>65 %</b></div><div class="f"><span>Hablar a cámara</span><i style="--p:50"></i><b>50 %</b></div><p class="no">Por demostrar: entrevistas y causas.</p></div>
+<div class="gf"><small>Cómo aparecieron sus marcas</small><div class="f"><span>Sale de fondo</span><i style="--p:100"></i><b>38 %</b></div><div class="f"><span>Se menciona</span><i style="--p:68"></i><b>26 %</b></div><div class="f"><span>Se usa</span><i style="--p:55"></i><b>21 %</b></div><div class="f"><span>Parte de la historia</span><i style="--p:29"></i><b>11 %</b></div><div class="f"><span>Se activa</span><i style="--p:13"></i><b>5 %</b></div></div>
+<div class="gf"><small>Qué marca tuvo más presencia</small><div class="f m"><span>Marca 1</span><i style="--p:100"></i><span>llegó a activarse</span></div><div class="f m"><span>Marca 2</span><i style="--p:100"></i><span>en la historia</span></div><div class="f m"><span>Marca 3</span><i style="--p:100"></i><span>solo se menciona</span></div><div class="f m"><span>Marca 4</span><i style="--p:62"></i><span>se usa</span></div><p class="no">Mismas apariciones, resultados distintos.</p></div></div>
+<p class="mini rv">Con Benji se hace dos veces: en enero, como punto de partida, y en noviembre, para ver qué cambió.</p></div></section>
+
+<section class="lam cre"><div class="in roles"><div><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">El equipo graba. Pro Motion dirige, edita y distribuye</h2>
+<ul class="rol rv d1"><li><span class="b">Benji</span><p>Es él mismo. Graba lo que le sale natural y dice que no cuando algo no va con él.</p></li><li><span class="b">Equipo de producción en pista</span><p>Recibe antes de cada fecha las tomas, los encuadres y las preguntas. Graba y sube el material.</p></li><li class="pmr"><span class="b">Pro Motion</span><p>Ideas, dirección de lo que se graba, edición, textos, calendario, publicación y medición. A distancia, durante todo el año.</p></li><li><span class="b">Silvia Bermúdez</span><p>Prensa, entrenamiento de vocería y coordinación desde Costa Rica.</p></li><li><span class="b">Su mánager</span><p>Aprueba. Nada se publica sin su visto bueno.</p></li></ul></div>
+<img class="rv d2" src="microfono.webp" alt="Benji conversa con dos compañeros frente a un micrófono"></div></section>
+
+<section class="lam"><div class="foto" style="--w:50%"><img src="cabina.webp" alt="Benji sube a su auto con el casco puesto" style="object-position:center 30%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv" style="font-size:clamp(25px,3vw,43px)">Un fin de semana,<br>cuatro contenidos</h2>
+<ol class="dias rv d1"><li><div><span class="b">Días antes: llega la guía</span><p>Tres ideas, las tomas exactas y las preguntas. Una página, no un guion largo.</p></div></li><li><div><span class="b">Antes de la primera sesión: una hora con Benji</span><p>Se graba lo planificado, cuando todavía no hay presión.</p></div></li><li><div><span class="b">Al bajarse del auto: quince segundos</span><p>Su primera impresión, tal como sale. Vale más que una entrevista larga.</p></div></li><li><div><span class="b">El domingo: todo a una carpeta</span><p>El equipo sube el material y termina su parte.</p></div></li><li><div><span class="b">En 48 horas: el primer video editado</span><p>Va a aprobación. Los otros tres salen en las semanas siguientes, cuando no hay carrera.</p></div></li></ol></div></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">De menos a más, en once meses</h2>
+<div class="tar c4 rv d1"><article class="et"><em>Enero</em><span class="b">Conocer</span><p>Escuchar antes de proponer. Se analiza lo publicado y se acuerdan las reglas.</p><p class="rit">Todavía no hay que publicar</p><p class="fe"><span><b>Semana 1</b>Sesión con Benji</span><span><b>Semana 2</b>Auditoría</span><span><b>Semana 3</b>Guía</span><span><b>Semana 4</b>Plan y aprobación</span></p></article>
+<article class="et"><em>Febrero a abril</em><span class="b">Ensayar</span><p>Formatos cortos y fáciles para él. Se prueba qué le acomoda y qué responde la gente.</p><p class="rit">1 contenido por semana</p><p class="fe"><span><b>Feb y mar</b>Carreras de invierno</span><span><b>Abril</b>Se elige la serie</span></p></article>
+<article class="et"><em>Mayo a julio</em><span class="b">Tener voz</span><p>Una serie propia, construida con lo que lo diferencia. Más tiempo a cámara y en dos idiomas.</p><p class="rit">2 contenidos por semana</p><p class="fe"><span><b>Paul Ricard</b>30 abr a 2 may</span><span><b>Hockenheim</b>7 a 9 may</span><span><b>Spa</b>28 a 30 may</span><span><b>Imola</b>2 a 4 jul</span><span><b>Portimão</b>16 a 18 jul</span></p></article>
+<article class="et"><em>Agosto a noviembre</em><span class="b">Demostrar</span><p>Contenidos que muestran lo que puede hacer por una marca. Perfil comercial, segunda auditoría e informe del año.</p><p class="rit">2 contenidos por semana</p><p class="fe"><span><b>Silverstone</b>3 a 5 sep</span><span><b>Hungaroring</b>por confirmar</span><span><b>Barcelona</b>29 a 31 oct</span></p></article></div>
+<p class="mini rv">Calendario publicado por <span class="nb">Eurocup-3</span>, sujeto a cambios. Las fechas del campeonato de invierno están por confirmar. Al terminar cada etapa se revisa el resultado y se decide la siguiente.</p></div></section>
+
+<section class="lam"><div class="foto" style="--w:50%"><img src="perfil.webp" alt="Benji se coloca los auriculares antes de correr" style="object-position:center 22%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Crecer también es saber qué hacer con una marca</h2>
+<p class="lead rv d1">En su ropa de carrera ya se ven marcas. En su contenido salen de fondo. El trabajo es que tengan un lugar en su historia, y que quede la prueba.</p>
+<ul class="lista rv d2"><li><span class="b">Contenidos que sirven de evidencia</span><p>Cada mes se elige una capacidad y se graba algo que la demuestre.</p></li><li><span class="b">Las marcas, de a poco</span><p>Primero con las que ya lo acompañan, en ideas que él haría igual.</p></li><li><span class="b">Un perfil comercial en línea</span><p>Quién es, a quién le habla, qué sabe hacer y sus mejores ejemplos, en un solo enlace.</p></li></ul>
+<p class="mini rv">No se promete un patrocinador. Se llega preparado al día en que haga falta buscarlo.</p></div></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Un plan también para los días difíciles</h2>
+<p class="lead rv d1">Benji es menor de edad y compite en un deporte donde no todo sale bien. Las reglas se acuerdan antes de grabar.</p>
+<ul class="tar c2 rv d2"><li><span class="b">Si el fin de semana sale mal</span><ul class="lista"><li><p>Hay contenidos grabados con anticipación que no dependen del resultado.</p></li><li><p>Él decide si habla ese día. Si prefiere no hacerlo, se respeta.</p></li><li><p>Se cuenta qué pasó y qué sigue, sin excusas ni culpables.</p></li></ul></li><li><span class="b">Para cuidarlo todo el año</span><ul class="lista"><li><p>Autorización por escrito de sus representantes legales antes de empezar.</p></li><li><p>Aprobación previa de cada contenido.</p></li><li><p>Fuera del circuito no se publica dónde está, y él puede decir que no a cualquier idea.</p></li></ul></li></ul></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Inversión por etapas</h2>
+<div class="tar c4 rv d1"><article class="pre"><em>Enero</em><span class="b">Conocer</span><p class="v">USD 550</p><p>Pago único</p><ul><li>Sesión con Benji y su equipo</li><li>Auditoría ProMatch</li><li>Guía de comunicación</li><li>Plan de los primeros tres meses</li></ul></article>
+<article class="pre"><em>Febrero a abril</em><span class="b">Ensayar</span><p class="v">USD 500</p><p>Al mes, tres meses</p><ul><li>4 contenidos al mes</li><li>Guía de grabación por fecha</li><li>Edición, textos y publicación</li><li>Reunión mensual</li></ul></article>
+<article class="pre"><em>Mayo a julio</em><span class="b">Tener voz</span><p class="v">USD 700</p><p>Al mes, tres meses</p><ul><li>8 contenidos al mes</li><li>Serie propia, en dos idiomas</li><li>Dirección remota en cada fecha</li><li>Informe mensual</li></ul></article>
+<article class="pre"><em>Agosto a noviembre</em><span class="b">Demostrar</span><p class="v">USD 700</p><p>Al mes, cuatro meses</p><ul><li>Todo lo de la etapa 3</li><li>Perfil comercial en línea</li><li>Segunda auditoría ProMatch</li><li>Informe del año</li></ul></article></div>
+<div class="total rv d2"><b>USD 6.950</b><span>por los once meses. Cada etapa se confirma al terminar la anterior: para empezar solo se aprueba la primera.</span></div>
+<p class="mini rv">Valores en dólares, sin impuestos. No incluye viajes, producción en pista, pauta publicitaria ni prensa. Si se necesita dirección presencial en una fecha, se cotiza aparte.</p></div></section>
+
+<section class="lam cierre"><div class="foto"><img src="cierre.webp" alt="El auto de Benji sale a la pista en Barcelona"></div><div class="in"><div class="media"><img class="logo rv" src="../propuesta-gt-2027/pm-logo-claro.svg" alt="Pro Motion Sport Marketing">
+<h2 class="rv">Todo empieza por conocerlo</h2>
+<p class="lead rv d1">El primer paso es una reunión con su mánager y con Silvia para confirmar el alcance. Para empezar hacen falta tres cosas:</p>
+<ul class="lista rv d2"><li><span class="b">La autorización de sus representantes</span></li><li><span class="b">Acceso a las fotos y videos de 2026</span></li><li><span class="b">Una persona que apruebe los contenidos</span></li></ul>
+<a class="boton rv d2" href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20revisamos%20la%20propuesta%20para%20Benji%20Beckley.">Agendar la reunión</a>
+<p class="cred">Fotografías: @fotocar13 y @vinyi_arnau96</p></div></div></section>
+
+</main>
+<nav class="flechas" aria-label="Láminas"><button id="ant" aria-label="Anterior">‹</button><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../suscripcion/assets/deck.js?v=3"></script>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.12});[].forEach.call(document.querySelectorAll('.lam'),function(l){io.observe(l)});
+var I=[[['La misma vuelta, dos canciones','En el simulador, una vuelta con rock y otra con reguetón. ¿Con cuál baja el tiempo? Quince segundos.','entretener','audio y tecnología'],['Una vuelta por la cena','Si baja su propio tiempo en el simulador, elige qué come el equipo esa noche. Si no, elige el equipo.','entretener y convivir con su equipo','alimentos y restaurantes'],['Quince segundos sin filtro','Lo primero que dice al bajarse del auto, antes de ver los tiempos. Sin guion y sin repetir la toma.','hablar a cámara','marcas de público joven']],
+[['Una canción por circuito','Elige la canción que le suena a Spa, a Imola o a Silverstone y cuenta por qué. La lista crece con la temporada.','contar una historia','audio y tecnología'],['Un tico come en Europa','En cada país prueba un plato local y lo compara con uno de Costa Rica.','contar una historia','alimentos, turismo y viajes'],['Cada curva, un apodo','Camina la pista con un compañero, le ponen apodo a cada curva y explican cómo se toma.','autoridad técnica','marcas de motor']],
+[['Los diez minutos antes de subir','Qué escucha, a qué volumen y qué pasa si alguien le habla.','contar una historia','audio y tecnología'],['Con hambre','Qué come un piloto en un día de carrera y qué se come cuando todo termina.','enseñar','alimentos y nutrición'],['El que pierde, paga','Un reto de reflejos contra un compañero. El que pierde cumple algo que eligió el público.','entretener y generar conversación','marcas de público joven']]];
+var m=document.getElementById('mz'),s={a:0,b:0};
+[].forEach.call(m.querySelectorAll('.gr'),function(g){var bs=[].slice.call(g.querySelectorAll('button'));bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});s[g.dataset.g]=i;var d=I[s.a][s.b];document.getElementById('iT').textContent=d[0];document.getElementById('iP').textContent=d[1];document.getElementById('iS').innerHTML='<b>Demuestra:</b> '+d[2]+'<br><b>Le interesa a:</b> '+d[3]})})});
+m.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+})();
+</script>
+</body></html>
