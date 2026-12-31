@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Álvaro Yépez · Propuesta de comunicación 2027 · Pro Motion</title>
+<link rel="icon" href="../../assets/brand/favicon.svg">
+<style>
+@font-face{font-family:"GC Epic Pro";src:url(../suscripcion/assets/fonts/GCEpicPro-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../suscripcion/assets/fonts/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../suscripcion/assets/fonts/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--rojo:#E61E32;--graf:#121212;--hueso:#FFFAF5;--creme:#FFEEDE;--epic:"GC Epic Pro","Arial Black",Impact,sans-serif;--clash:"Clash Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:var(--graf);color:var(--hueso);font-family:var(--clash);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}ul,ol{list-style:none}
+.cuenta{position:fixed;top:18px;right:24px;z-index:20;font-family:var(--epic);font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--graf);color:var(--hueso);pointer-events:none}
+.flechas{position:fixed;right:20px;bottom:18px;z-index:20;display:flex;gap:8px}
+.flechas button{width:44px;height:44px;border:0;border-radius:50%;background:var(--rojo);color:var(--hueso);font-size:24px;line-height:1;cursor:pointer}
+.flechas button:hover{background:#fff;color:var(--graf)}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.lam{min-height:100vh;min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;padding:76px 32px 80px;position:relative;overflow:hidden}
+.lam.cre{background:linear-gradient(rgba(255,238,222,.78),rgba(255,238,222,.78)),url(../../assets/marca26/tx-crema.webp) center/cover;color:var(--graf)}
+.in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto}
+.iso{height:44px;width:auto;margin-bottom:20px}
+h1,h2,h3{font-family:var(--epic);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(29px,3.35vw,62px);line-height:1}h1 span{display:block;white-space:nowrap}.nb{white-space:nowrap}p{text-wrap:pretty}
+h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
+.lead{font-size:clamp(17px,1.5vw,21px);margin-top:16px;max-width:640px;text-wrap:pretty}
+.mini{font-size:15px;margin-top:22px;max-width:760px;text-wrap:pretty;opacity:.85}
+.foto{position:absolute;z-index:0;top:0;bottom:0;right:0;width:var(--w,50%)}
+.foto img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.media{width:calc(50vw - max(32px,(100vw - 1180px)/2) - 30px);max-width:570px}.port{--wp:78%}@media(min-width:1201px){.port{--wp:66%}}.port .media,.cierre .media{width:auto;max-width:640px}.port .foto img{-webkit-mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 62%);mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 62%)}
+.b{font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:17px;line-height:1.08;display:block}
+.logo{height:clamp(38px,4vw,54px);width:auto;margin-bottom:36px}
+.sello{display:inline-block;margin-top:26px;padding:10px 18px;border-radius:99px;background:var(--rojo);font-weight:600;font-size:15px}
+/* lista con trazo */
+.lista{display:grid;gap:18px;margin-top:26px}.lista li{padding-left:20px;border-left:4px solid var(--rojo);border-radius:3px}.lista p{font-size:16px;margin-top:4px;opacity:.88}
+/* barras */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
+.barras{display:grid;gap:16px;margin-top:28px;max-width:720px}
+.barras div>span{display:flex;justify-content:space-between;gap:16px;font-size:16px}.barras div>span b{font-family:var(--epic);font-weight:800;font-size:19px}
+.barras i{display:block;height:16px;border-radius:9px;background:rgba(18,18,18,.12);margin-top:6px;overflow:hidden}
+.barras i::before{content:"";display:block;height:100%;width:calc(var(--p)*1%);border-radius:9px;background:var(--graf);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.barras .r i::before{background:var(--rojo)}.on .barras i::before{transform:none}
+.clip{height:min(68vh,600px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 22px 50px rgba(60,30,10,.28)}
+.clip video{width:100%;height:100%;object-fit:cover}
+.pie{font-size:14px;margin-top:12px;text-align:center;opacity:.8}
+/* pistas */
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:60px;align-items:center;margin-top:28px}
+.persona>img{border-radius:26px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pistas{display:grid;gap:15px}.pistas p{font-size:16px;margin-top:3px;opacity:.86}.pistas .b{color:var(--hueso)}
+.pistas li{display:grid;grid-template-columns:14px 1fr;gap:14px}.pistas li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--rojo);margin-top:4px}
+/* mezclador */
+.mezcla{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:56px;align-items:center;margin-top:30px}
+.gr+.gr{margin-top:24px}.gr>p{font-weight:600;font-size:16px;margin-bottom:10px}
+.gr div{display:flex;flex-wrap:wrap;gap:10px}
+.gr button{font:600 16px/1 var(--clash);color:var(--graf);background:var(--hueso);border:2px solid var(--graf);border-radius:99px;padding:13px 19px;cursor:pointer}
+.gr button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.idea{color:var(--creme);border:0 solid transparent;border-image:url(../../assets/marca26/globo-tiza.webp) 10% 28% 30% 7% fill/16px 90px 56px 18px stretch;padding:40px 44px 84px 42px;min-height:300px}
+.idea h3{font-size:clamp(23px,2.2vw,31px);line-height:1.04}.idea p{margin-top:12px;font-size:18px}.idea small{display:block;font-size:15px;margin-top:16px;line-height:1.5}.idea small b{color:#fff}
+/* tarjetas */
+.tar{display:grid;gap:18px;margin-top:30px}.tar.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.tar.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tar>li,.tar article{border-radius:22px;padding:22px 20px 24px;background:rgba(255,250,245,.08)}.tar>li>p,.tar article>p{font-size:16px;margin-top:8px;line-height:1.4}
+.cre .tar>li,.cre .tar article{background:var(--hueso);box-shadow:0 8px 24px rgba(90,50,20,.09)}
+.n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rojo);color:#fff;font-family:var(--epic);font-weight:800;font-size:17px;margin-bottom:14px}
+/* promatch */
+.pmk{display:flex;align-items:flex-end;gap:20px;margin-bottom:18px;flex-wrap:wrap}.pmk img{height:44px;width:auto}.pmk span{font-size:15px;opacity:.8}
+.pm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+.caps{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.caps span{padding:8px 14px;border-radius:99px;background:rgba(255,250,245,.1);font-size:15px}
+.sub{font-weight:600;margin-top:24px}
+.saca{background:var(--hueso);color:var(--graf);border-radius:26px;padding:28px 28px 30px;display:grid;gap:18px}.saca p{font-size:16px;margin-top:3px}.saca .b{color:var(--rojo)}
+/* tablero */
+.tab{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.gf{border-radius:18px;padding:18px 18px 20px;background:rgba(255,250,245,.08)}
+.gf>small{display:block;font-size:15px;font-weight:600;margin-bottom:12px}.gf .f{display:grid;grid-template-columns:128px 1fr 44px;gap:10px;align-items:center;font-size:14.5px;margin-top:8px;line-height:1.2}.gf .f i{height:9px;border-radius:5px;background:var(--rojo);width:calc(var(--p)*1%)}.gf .f b{font-weight:600;text-align:right}
+.gf .f.m{grid-template-columns:62px 1fr 122px}.gf .m i{background:var(--hueso)}.gf .m span:last-child{text-align:right}
+.gf .no{font-size:14.5px;margin-top:12px;opacity:.8;line-height:1.35}
+.pun .g{font-family:var(--epic);font-weight:800;font-size:64px;line-height:1}.pun .g span{font-size:17px;opacity:.7}.pun ul{font-size:15px;display:grid;gap:8px;margin-top:14px}
+/* roles */
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:60px;align-items:center}.roles>img{border-radius:26px;height:min(74vh,640px);width:100%;object-fit:cover;object-position:center 62%}
+.rol{margin-top:26px;display:grid;gap:14px}.rol li{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:baseline}.rol p{font-size:16px;line-height:1.4}.rol .b{font-size:16px}
+.rol .pmr{background:var(--rojo);color:#fff;border-radius:18px;padding:16px 18px;margin:0 -18px}
+/* linea fin de semana */
+.dias{margin-top:26px;display:grid;gap:0;max-width:640px}.dias li{display:grid;grid-template-columns:26px 1fr;gap:16px;padding-bottom:18px;position:relative}.dias li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--rojo);margin-top:1px;z-index:1}.dias li:not(:last-child)::after{content:"";position:absolute;left:8px;top:14px;bottom:-4px;width:2px;background:rgba(255,250,245,.3)}.dias p{font-size:16px;margin-top:3px;opacity:.88}
+/* etapas */
+.et{display:flex;flex-direction:column}.et em{font-style:normal;font-weight:600;font-size:15px;color:var(--rojo)}.et .b{font-size:24px;margin-top:5px}.et .rit{font-weight:600}.et .fe{margin-top:auto;padding-top:16px;font-size:15px;line-height:1.5}.et .fe span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border-top:1px solid rgba(18,18,18,.14);padding:5px 0}.et .fe span b{font-weight:600}
+.et:nth-child(1){margin-top:54px}.et:nth-child(2){margin-top:36px}.et:nth-child(3){margin-top:18px}
+/* inversion */
+.pre .b{font-size:22px;margin-top:4px}.pre em{font-style:normal;font-weight:600;font-size:15px}.pre .v{font-family:var(--epic);font-weight:800;font-size:clamp(28px,2.7vw,36px);line-height:1;margin-top:12px;color:var(--rojo)}.pre .v+p{margin-top:5px;font-size:15px}.pre li b{font-weight:600}.pre ul{margin-top:13px;display:grid;gap:7px;font-size:15.5px;line-height:1.35}.pre li{padding-left:18px;position:relative}.pre li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--rojo)}
+.total{display:flex;align-items:center;gap:28px;margin-top:18px;background:var(--graf);color:var(--hueso);border-radius:22px;padding:14px 26px}.total>b{font-family:var(--epic);font-weight:800;font-size:clamp(32px,3.6vw,46px);line-height:1;white-space:nowrap}.total span{font-size:16px;line-height:1.4}
+/* metodologia */
+.met{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:64px;align-items:center}.met h2{font-size:clamp(27px,3vw,42px)}
+.pasos{counter-reset:p;display:grid;gap:17px;margin-top:26px}.pasos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:16px}.pasos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#fff;font-family:var(--epic);font-weight:800;font-size:16px}.pasos p{font-size:16px;margin-top:4px;line-height:1.4;opacity:.88}
+.adap{background:var(--hueso);color:var(--graf);border-radius:26px;padding:28px 28px 26px}.adap .mt{margin-bottom:18px}.ad{background:var(--creme);border-radius:18px;padding:14px 18px 16px;position:relative}.ad+.ad{margin-top:30px}.ad+.ad::before{content:"+";position:absolute;left:18px;top:-30px;line-height:30px;font-family:var(--epic);font-weight:800;font-size:20px;color:var(--rojo)}.ad.fin::before{content:"=";}.ad small{font-size:15px;font-weight:600;opacity:.75}.ad p{font-size:16.5px;line-height:1.4;margin-top:2px}.ad.fin{background:var(--rojo);color:#fff}.ad.fin::before{color:var(--rojo)}.ad.fin small{opacity:.9}.ad.fin .b{font-size:22px;margin:5px 0 6px}.fil{font-size:16px;margin-top:18px;line-height:1.45}.fil b{font-weight:600;display:block}
+/* ejemplos */
+.ejs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:28px}.ejs a{display:flex;flex-direction:column;height:100%;color:var(--graf);text-decoration:none;background:var(--hueso);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(90,50,20,.09);transition:transform .25s}.ejs a:hover{transform:translateY(-6px)}.ejs img,.ejs video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.ejs a>div{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column}.ejs .b{font-size:17px;color:var(--rojo)}.ejs p{font-size:15.5px;line-height:1.35;margin-top:7px}.ejs small{display:block;font-size:14.5px;font-weight:600;margin-top:auto;padding-top:10px}
+/* mezcla mensual */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.bal h2{font-size:clamp(27px,3vw,42px)}
+.dost{display:grid;gap:22px;margin-top:28px}.dost li{padding-left:34px;position:relative}.dost li::before{content:"";position:absolute;left:0;top:-2px;width:22px;height:22px;border-radius:50%;background:var(--graf)}.dost .p::before{background:var(--rojo)}.dost p{margin-top:5px}
+.mes{background:var(--hueso);border-radius:26px;padding:28px 30px 26px;box-shadow:0 8px 24px rgba(90,50,20,.09);display:grid;gap:20px}.mt b{display:block;font-family:var(--epic);font-weight:800;text-transform:uppercase;font-size:25px;line-height:1.05;margin-bottom:4px}.mes div p{font-size:16px;line-height:1.4}.pt{display:flex;gap:7px;margin:9px 0 8px}.pt i{width:24px;height:24px;border-radius:50%;background:var(--graf)}.pt .p{background:var(--rojo)}.mn{font-size:15px;opacity:.8}
+/* comparacion */
+.cv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:64px;align-items:center}.cv h2{font-size:clamp(27px,3vw,42px)}
+.comp{margin-top:26px;border-radius:24px;overflow:hidden;background:var(--hueso);box-shadow:0 8px 24px rgba(90,50,20,.09)}.comp>div{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}.comp p,.comp .b{padding:13px 20px}.comp p{font-size:16px;line-height:1.4;border-top:1px solid rgba(18,18,18,.12)}.comp p:first-child{opacity:.72}.comp .b{font-size:16px;padding:16px 20px;display:flex;align-items:center}.ch .b:first-child{background:rgba(18,18,18,.1)}.ch .b:last-child{background:var(--rojo);color:#fff}.comp p:last-child{font-weight:600}
+.ej{display:block;color:var(--graf);text-align:center;font-weight:600;font-size:15px}.ej img{width:100%;border-radius:26px;box-shadow:0 22px 50px rgba(60,30,10,.28);margin-bottom:14px}.ej span{text-decoration:underline;text-underline-offset:4px}
+/* por que */
+.pq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}.pq li{border-radius:24px;overflow:hidden;background:rgba(255,250,245,.08)}.pq img{width:100%;aspect-ratio:16/8.6;object-fit:cover}.pq div{padding:20px 22px 24px}.pq .v{font-family:var(--epic);font-weight:800;font-size:clamp(25px,2.3vw,32px);line-height:1}.pq .q{font-size:15px;margin-top:7px;opacity:.8}.pq .r{font-size:17px;margin-top:14px;line-height:1.4}
+.claro{margin-top:20px;background:var(--rojo);color:#fff;border-radius:22px;padding:18px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center}.claro .b{font-size:18px;max-width:250px}.claro p{font-size:16.5px;line-height:1.4}
+.cie{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px;margin-top:14px}.cie .total{margin-top:0;display:block;padding:13px 22px}.cie .total span{display:block;margin-top:8px;font-size:15.5px}.cie .total>b{font-size:clamp(30px,3vw,40px)}.flex{background:var(--rojo);color:#fff;border-radius:22px;padding:13px 22px}.flex .b{font-size:18px}.flex p{font-size:15.5px;line-height:1.4;margin-top:6px}
+.boton{display:inline-block;margin-top:30px;padding:18px 28px;border-radius:99px;background:var(--rojo);color:#fff;font-weight:600;font-size:18px;text-decoration:none}.boton:hover{background:#fff;color:var(--graf)}
+.cierre .foto{width:100%}.cierre .foto img{-webkit-mask:none;mask:none}.cierre .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121212 12%,rgba(18,18,18,.86) 45%,rgba(18,18,18,.35))}
+.cred{font-size:14px;opacity:.7;margin-top:34px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.on .rv{opacity:1;transform:none}.on .d1{transition-delay:.08s}.on .d2{transition-delay:.18s}
+@media(min-width:901px) and (max-height:900px){.lam{padding:60px 32px 70px}.iso{height:38px;margin-bottom:14px}.tar{margin-top:22px}}
+@media(max-width:1100px) and (min-width:901px){.pre ul{gap:4px;margin-top:9px;font-size:15px;line-height:1.3}.tar article.pre{padding:15px 13px 16px}.ejs{gap:12px}.ejs a>div{padding:14px 12px 16px}.ejs .b{font-size:15.5px}.dos,.persona,.mezcla,.pm,.roles{gap:48px}.tab{grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px}.gf{padding:14px}.gf .f{grid-template-columns:92px 1fr 40px;gap:7px}.gf .f.m{grid-template-columns:58px 1fr 84px}.rol li{grid-template-columns:150px 1fr}.tar.c4{gap:12px}.tar>li,.tar article{padding:18px 15px 20px}.et .b{font-size:20px}.idea{padding:34px 34px 76px 34px}}
+@media(max-width:900px){
+ .media{width:auto;max-width:none}
+ .lam{padding:76px 22px 92px;min-height:0;display:block}.iso{height:38px}
+ .foto,.cierre .foto{position:relative;width:auto;height:340px;margin:-76px -22px 26px}.cierre .foto{height:300px}
+ .lam .foto img{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.cierre .foto::after{display:none}
+ .dos,.persona,.mezcla,.pm,.roles,.tar.c4,.tar.c2,.tab{grid-template-columns:minmax(0,1fr);gap:30px}.tar.c4,.tar.c2,.tab{gap:14px}
+ .clip{height:auto;width:min(64vw,250px);margin:0 auto}.roles>img{height:300px;order:-1}
+ .et:nth-child(n){margin-top:0}.total{display:block}.total span{display:block;margin-top:10px}
+ .cie{grid-template-columns:minmax(0,1fr)}
+ .ejs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -22px 0;padding:4px 22px 22px;scroll-padding:22px;scrollbar-width:none}.ejs::-webkit-scrollbar{display:none}.ejs li{flex:0 0 70vw;max-width:290px;scroll-snap-align:start}.ejs+.mini{margin-top:6px}
+ .met{grid-template-columns:minmax(0,1fr);gap:30px}.adap{padding:24px 20px}
+ .bal,.cv{grid-template-columns:minmax(0,1fr);gap:30px}.mes{padding:24px 20px}.pt{gap:5px}.pt i{width:18px;height:18px}.ej{width:min(64vw,250px);margin:0 auto}.cv h2{font-size:24px}.comp p,.comp .b{padding:12px 14px}.comp .b{font-size:14.5px}
+ .pq,.claro{grid-template-columns:minmax(0,1fr)}.pq{gap:14px}.claro .b{max-width:none}
+ .rol li{grid-template-columns:1fr;gap:3px}.rol .pmr{margin:0}
+ .idea{padding:34px 32px 78px 30px;min-height:300px;order:2}.mezcla>div:first-child{display:contents}.mezcla{gap:20px}.mezcla .gr+.gr{margin-top:0}.mezcla .mini{order:3;margin-top:0}.flechas{display:none}.cuenta{top:14px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.barras i::before{transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{html{scroll-snap-type:none}.flechas,.cuenta{display:none}.rv{opacity:1;transform:none}.barras i::before{transform:none}.lam{break-after:page}}
+.tar.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mod .b{font-size:22px;margin-top:5px}.mod em{font-style:normal;font-weight:600;font-size:15px;color:var(--rojo)}.mod .nt{margin-top:14px;font-size:15.5px;font-weight:600}
+.clip img{width:100%;height:100%;object-fit:cover}
+.cie .total>b{display:block}
+@media(max-width:1100px) and (min-width:901px){.tar.c3{gap:12px}}
+@media(max-width:900px){.tar.c3{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style></head>
+<body>
+<span class="cuenta"><b id="n">01</b> / 15</span>
+<main id="deck">
+
+<section class="lam port"><div class="foto" style="--w:var(--wp)"><img src="portada.webp" alt="Álvaro Yépez sobre su moto, con el casco puesto" style="object-position:60% 22%"></div><div class="in"><div class="media"><img class="logo rv" src="../propuesta-gt-2027/pm-logo-claro.svg" alt="Pro Motion Sport Marketing">
+<h1 class="rv d1"><span>Ya te ven correr.</span><span>Ahora, que</span><span>te conozcan</span></h1>
+<p class="lead rv d2" style="max-width:470px">Propuesta para desarrollar la comunicación y el perfil comercial de Álvaro Yépez Jr.</p>
+<span class="sello rv d2">Hard Enduro · Temporada 2027</span></div></div></section>
+
+<section class="lam"><div class="foto"><img src="rocas.webp" alt="Álvaro cruza un tramo de piedras con su moto" style="object-position:center 62%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Un 2026 difícil de igualar</h2>
+<p class="lead rv d1">Los resultados están. Lo que una marca todavía no encuentra en un solo lugar es quién eres y qué puedes hacer por ella.</p>
+<ul class="lista rv d2"><li><span class="b">Campeón Latinoamericano de Hard Enduro</span><p>En la categoría Plata.</p></li><li><span class="b">Tres países fuera de casa</span><p>Nicaragua, República Dominicana y Brasil. En Nicaragua, séptimo entre pilotos de nivel mundial.</p></li><li><span class="b">De vuelta a los veinte días de una fractura</span><p>Y cuarto en la primera fecha del Regional.</p></li><li><span class="b">Dos veces ganador del Enduro Nocturno de Ibarra</span><p>La segunda, en su edición 28.</p></li></ul></div></div></section>
+
+<section class="lam cre"><div class="in dos"><div><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Tu video más visto no es de una carrera</h2>
+<p class="lead rv d1">Es un chiste: ella tiene la casa sola porque su papá se fue de enduro, y tú sales a alcanzar al papá. Lo vieron seis veces más personas que tu victoria en el Enduro Nocturno.</p>
+<div class="barras rv d2"><div class="r"><span>“Casa sola”, el chiste <b>53.915</b></span><i style="--p:100"></i></div><div class="r"><span>“Qué rica vida”, un día en la moto <b>8.970</b></span><i style="--p:16.6"></i></div><div><span>Victoria en el Enduro Nocturno <b>8.635</b></span><i style="--p:16"></i></div><div><span>Resumen de la Copa La Trinidad, Nicaragua <b>1.202</b></span><i style="--p:3"></i></div></div>
+<p class="mini rv">Reproducciones públicas en Instagram al 31 de diciembre de 2026. Es una muestra pequeña: marca una pista, y la auditoría la revisa a fondo.</p></div>
+<div class="rv d1"><div class="clip"><img src="reel.webp" alt="Portada del video “Casa sola”: Álvaro sube una cuesta de tierra en su moto"></div><p class="pie">Publicado por @alvaro_yepez05</p></div></div></section>
+
+<section class="lam"><div class="in"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Tu personalidad ya da pistas</h2>
+<div class="persona"><img class="rv d1" src="sonrisa.webp" alt="Álvaro sonríe sin casco, con su camiseta de carrera"><ul class="pistas rv d2"><li><div><span class="b">En tu casa el enduro es de familia</span><p>Tu papá, tus tíos y tus primos corren en el mismo equipo.</p></div></li><li><div><span class="b">Tienes humor</span><p>Te ríes de ti y de lo que pasa alrededor de las motos.</p></div></li><li><div><span class="b">Enseñas</span><p>Das cursos de enduro, y sorteaste cupos cuando jugaba la Tri.</p></div></li><li><div><span class="b">Le metes mano a la moto</span><p>El cambio de aceite lo haces tú, y lo cuentas.</p></div></li><li><div><span class="b">Te subes a todo lo que tenga ruedas</span><p>Cerraste el año en bicicleta y en karting.</p></div></li></ul></div>
+<p class="mini rv">Todo esto ya es público. Falta lo que todavía no has contado: tu música, tu comida y lo que haces cuando no hay carrera. Eso sale en la primera sesión contigo.</p></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Tu deporte más algo que solo tienes tú</h2>
+<p class="lead rv d1">Muchos pilotos muestran la misma subida. La diferencia está en lo que cada uno le suma. Elige una de cada grupo:</p>
+<div class="mezcla rv d2" id="mz"><div><div class="gr" data-g="a"><p>De la montaña</p><div><button type="button" aria-pressed="true">La subida</button><button type="button" aria-pressed="false">La moto</button><button type="button" aria-pressed="false">Correr afuera</button></div></div><div class="gr" data-g="b"><p>De ti</p><div><button type="button" aria-pressed="true">Tu familia</button><button type="button" aria-pressed="false">Tu humor</button><button type="button" aria-pressed="false">Lo que enseñas</button></div></div>
+<p class="mini">Son ejemplos para ver cómo funciona la mezcla. Los definitivos salen de tus gustos reales, y lo que no vaya contigo se cambia.</p></div>
+<div class="idea" aria-live="polite"><h3 id="iT">La subida que tu papá sí pasa</h3><p id="iP">Tú y tu papá frente a la misma subida. Gana el que la pasa en menos intentos.</p><small id="iS"><b>Demuestra:</b> entretener y contar una historia<br><b>Le interesa a:</b> motos y repuestos</small></div></div></div></section>
+
+<section class="lam"><div class="in met"><div><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Ideas que funcionan y que a ti te gustan</h2>
+<p class="lead rv d1">Nuestro trabajo como estrategas es encontrar lo que te diferencia y convertirlo en contenido, para que contar lo que vives te resulte cada vez más fácil.</p>
+<ol class="pasos rv d2"><li><div><span class="b">Partimos de ideas y tendencias</span><p>Revisamos qué funciona hoy en redes y en tu deporte. Es solo el inicio.</p></div></li><li><div><span class="b">Las adaptamos a ti</span><p>A tu forma de hablar, tus gustos, tus intereses y tu manera de ser. Eso te separa de otros pilotos.</p></div></li><li><div><span class="b">Las eliges tú</span><p>Opinas, cambias o descartas. Si no te sientes cómodo, se busca otra.</p></div></li><li><div><span class="b">Medimos y conversamos</span><p>Cada mes se revisa qué rindió mejor y qué disfrutaste hacer. De ahí salen las siguientes.</p></div></li></ol></div>
+<div class="adap rv d2"><p class="mt"><b>Así se adapta una idea</b></p>
+<div class="ad"><small>La tendencia</small><p>“Un día conmigo”. Cualquier deportista puede hacerlo.</p></div>
+<div class="ad"><small>Lo que es tuyo</small><p>En tu casa corren todos, y te ríes de eso.</p></div>
+<div class="ad fin"><small>El contenido</small><span class="b">Domingo en casa de los Yépez</span><p>Quién arregla, quién opina y quién termina ganando la discusión de la mesa.</p></div>
+<p class="fil"><b>Se graba si las dos respuestas son sí:</b> ¿Puede rendir bien? ¿A ti te gusta?</p></div></div></section>
+
+<section class="lam cre"><div class="in bal"><div><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Que te vean ganar y que quieran conocerte</h2>
+<ul class="dost rv d1"><li><span class="b">Cobertura de carrera</span><p>Demuestra que eres un profesional: tu trabajo, tu equipo y cada fecha bien contada.</p></li><li class="p"><span class="b">Contenidos de personalidad</span><p>Recreativos y didácticos: tus gustos, un reto, algo que enseñas fácil. Hacen que la gente conecte contigo, además de verte competir.</p></li></ul></div>
+<div class="mes rv d2"><p class="mt"><b>No todos los meses son iguales</b>La mezcla cambia según lo que tengas para comunicar</p>
+<div><span class="b">Un mes con carrera</span><span class="pt" role="img" aria-label="3 de cobertura y 1 de personalidad"><i></i><i></i><i></i><i class="p"></i></span><p>La carrera manda: antes, durante y después. Un contenido de personalidad la acompaña.</p></div>
+<div><span class="b">Un mes sin carrera</span><span class="pt" role="img" aria-label="1 de cobertura y 3 de personalidad"><i></i><i class="p"></i><i class="p"></i><i class="p"></i></span><p>Es el mes para mostrar quién eres: tu familia, tus gustos, lo que enseñas.</p></div>
+<div><span class="b">Un mes con viaje</span><span class="pt" role="img" aria-label="5 de cobertura y 3 de personalidad"><i></i><i></i><i></i><i></i><i></i><i class="p"></i><i class="p"></i><i class="p"></i></span><p>Una carrera en otro país da para más. Ese mes se arma un paquete a su medida.</p></div>
+<p class="mn">La proporción es una guía. Se ajusta cada mes con el informe de rendimiento.</p></div></div></section>
+
+<section class="lam"><div class="foto" style="--w:50%"><img src="subida.webp" alt="Álvaro sube una pendiente de piedras con su moto" style="object-position:center 60%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv" style="font-size:clamp(25px,3vw,43px)">Cada carrera rinde antes, durante y después</h2>
+<p class="lead rv d1">Dentro o fuera del país, una sola participación deja material para varias semanas.</p>
+<ol class="dias rv d1"><li><div><span class="b">Antes: la expectativa</span><p>Dónde corres, cómo te preparas y qué esperas. Sales de casa con la guía de tomas.</p></div></li><li><div><span class="b">Durante: la carrera desde adentro</span><p>Fotos y video de la montaña, la moto y tu gente.</p></div></li><li><div><span class="b">Al bajarte de la moto: quince segundos</span><p>Tu primera impresión, tal como sale.</p></div></li><li><div><span class="b">Después: qué pasó y qué aprendiste</span><p>El resumen sale primero. Lo demás se publica en las semanas sin carrera.</p></div></li></ol></div></div></section>
+
+<section class="lam cre"><div class="in cv"><div><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Un perfil comercial no es un currículum deportivo</h2>
+<p class="lead rv d1">Hoy tus marcas aparecen como una lista de menciones al final de cada texto. Un perfil comercial muestra qué puedes hacer por cada una.</p>
+<div class="comp rv d1"><div class="ch"><span class="b">Currículum deportivo</span><span class="b">Perfil comercial en línea</span></div>
+<div><p>Cuenta lo que ganaste.</p><p>Muestra lo que puedes hacer por una marca.</p></div>
+<div><p>Una lista de carreras y resultados.</p><p>Tu historia, tu público y tus mejores contenidos.</p></div>
+<div><p>Es un PDF. Si algo cambia, hay que rediseñarlo.</p><p>Es un enlace. Se actualiza sin volver a diseñar.</p></div>
+<div><p>Va igual para todas las marcas.</p><p>Desde ahí presentas una propuesta a cada marca.</p></div></div></div>
+<a class="ej rv d2" href="../../deportistas/luis-cross/" target="_blank" rel="noopener"><img src="ejemplo-perfil.webp" alt="Perfil comercial en línea de Luis Cross, piloto de motocross"><span>Ver el perfil de Luis Cross</span></a></div></section>
+
+<section class="lam"><div class="in pm"><div><div class="pmk rv"><img src="promatch-logo-claro.png" alt="ProMatch, conexión deportiva"><span>by Pro Motion Sport Marketing</span></div>
+<h2 class="rv">El valor que las reproducciones no muestran</h2>
+<p class="lead rv d1">ProMatch mide tus capacidades comerciales: lo que sabes hacer frente a una cámara, con un producto y con tu público. Eso es lo que una marca necesita ver antes de decidir.</p>
+<p class="sub rv d2">13 capacidades, cada una con el video que la demuestra</p>
+<div class="caps rv d2"><span>Hablar a cámara</span><span>Ser vocero</span><span>Contar una historia</span><span>Autoridad técnica</span><span>Enseñar</span><span>Demostrar un producto</span><span>Integrar marcas</span><span>Activaciones presenciales</span><span>Entretener</span><span>Entrevistas</span><span>Convivir con su comunidad</span><span>Generar conversación</span><span>Representar una causa</span></div></div>
+<ul class="saca rv d2"><li><span class="b">Fortalezas</span><p>Lo que ya demuestras en tus publicaciones.</p></li><li><span class="b">Oportunidades</span><p>Lo que sabes hacer y todavía no se ve.</p></li><li><span class="b">Dos puntajes de 0 a 100</span><p>Qué tan preparado estás para trabajar con una marca y cuánta evidencia respalda esa lectura.</p></li><li><span class="b">Un plan a 30, 60 y 90 días</span><p>Qué grabar primero para cubrir cada vacío.</p></li><li><p><b>Qué no es:</b> una promesa de patrocinio. Mide preparación, no contratos.</p></li></ul></div></section>
+
+<section class="lam"><div class="foto" style="--w:50%"><img src="noche.webp" alt="Álvaro salta de noche con su moto, iluminado por un reflector" style="object-position:center 40%"></div><div class="in"><div class="media"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Primero el cronograma. Después la cámara</h2>
+<p class="lead rv d1">Hay meses con carrera y meses sin carrera, dentro y fuera del país. El trabajo empieza por ordenar el año.</p>
+<ol class="lista rv d2"><li><span class="b">Qué meses compites y dónde</span><p>Tus fechas nacionales e internacionales, con lo que se juega en cada una.</p></li><li><span class="b">Qué objetivo tiene cada mes</span><p>Llegar a una marca nueva, cuidar a las que ya te acompañan, llenar un curso o mostrar quién eres.</p></li><li><span class="b">Cómo se aprovecha cada salida</span><p>Cada carrera, cada producción y cada viaje se planifican para sacarles el máximo.</p></li></ol></div></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Dos formas de trabajar cada mes</h2>
+<p class="lead rv d1">En las dos, el mes empieza igual: se revisa tu cronograma y se decide qué conviene comunicar.</p>
+<div class="tar c2 rv d2" style="margin-top:22px"><article class="pre mod"><em>Asesoría a distancia</em><span class="b">Tú grabas. Nosotros dirigimos</span><ul><li><b>Qué producir:</b> las ideas y los guiones del mes, pensados para ti</li><li><b>Cómo producirlo:</b> tomas, encuadres y audio, explicados para grabar con el celular</li><li><b>Qué publicar y cuándo:</b> el calendario del mes</li><li><b>Cómo distribuirlo:</b> red, formato, horario y colaboraciones</li><li>Revisión de lo que grabas, reunión de planificación e informe mensual</li></ul><p class="nt">La edición y la publicación quedan en tus manos o en las de tu equipo.</p></article>
+<article class="pre mod"><em>Gestión con producción</em><span class="b">Grabamos contigo y queda publicado</span><ul><li>Todo lo que incluye la asesoría a distancia</li><li><b>Una producción al mes</b> con nuestro equipo, según lo que toque comunicar</li><li><b>4 contenidos editados:</b> por ejemplo, 2 videos y 2 posts informativos o carruseles</li><li>Textos y publicación en tus redes</li><li>Informe mensual de rendimiento</li></ul><p class="nt">Tú pones la moto, la historia y un día de grabación.</p></article></div></div></section>
+
+<section class="lam"><div class="in"><img class="iso" src="../../assets/brand/isotipo-blanco.svg" alt="Pro Motion">
+<h2 class="rv">Por qué trabajar con Pro Motion</h2>
+<ul class="pq rv d1"><li><img src="caso-luis.webp" alt="Luis Cross, piloto de motocross"><div><p class="v">4,23 millones</p><p class="q">de vistas en TikTok en ocho meses, con Luis Cross</p><p class="r">Contamos quién es, además de cómo corre. Es el mismo camino que te proponemos.</p></div></li>
+<li><img src="caso-gt.webp" alt="Autos y público en la fecha de Puebla del GT Challenge de las Américas"><div><p class="v">+10 millones</p><p class="q">de visualizaciones en el GT Challenge de las Américas</p><p class="r">Conocemos una carrera por dentro: qué se puede grabar y cuándo no hay que molestar.</p></div></li>
+<li><img src="caso-seb.webp" alt="Sebastián Merchán junto a su auto"><div><p class="v">+37 campañas</p><p class="q">con marcas y deportistas como Sebastián Merchán</p><p class="r">Sabemos qué pregunta una marca antes de firmar y qué espera recibir después.</p></div></li></ul>
+<div class="claro rv d2"><span class="b">Y lo que no<br>vamos a prometer</span><p>Nadie puede garantizar un auspiciante. Lo que sí podemos hacer es prepararte y dejar pruebas de lo que sabes hacer frente a una marca.</p></div></div></section>
+
+<section class="lam cre"><div class="in"><img class="iso" src="../../assets/brand/isotipo-negro.svg" alt="Pro Motion">
+<h2 class="rv">Inversión en dos pasos</h2>
+<div class="tar c3 rv d1" style="margin-top:18px"><article class="pre"><em>Paso 1 · una sola vez</em><span class="b">Perfil ProMatch</span><p class="v">USD 175</p><p>Hasta el 10 de enero de 2027. Después, USD 350</p><ul><li>Sesión de 60 minutos contigo</li><li>Auditoría ProMatch de tus redes</li><li>Perfil comercial en línea, listo 24 horas después de la sesión</li></ul></article>
+<article class="pre"><em>Paso 2 · a distancia</em><span class="b">Asesoría mensual</span><p class="v">USD 250</p><p>Por cada mes activo</p><ul><li>Ideas y guiones del mes</li><li>Guía para grabar por tu cuenta</li><li>Calendario y distribución</li><li>Revisión, reunión e informe</li></ul></article>
+<article class="pre"><em>Paso 2 · con producción</em><span class="b">Gestión mensual</span><p class="v">USD 350</p><p>Por cada mes activo</p><ul><li>Todo lo de la asesoría</li><li>Una producción al mes</li><li>4 contenidos editados</li><li>Publicación en tus redes</li></ul></article></div>
+<div class="cie rv d2"><div class="total"><b>USD 0</b><span>los meses que decidas pausar. No hay contrato de permanencia: el servicio se activa mes a mes.</span></div>
+<div class="flex"><span class="b">Si un mes necesitas más</span><p>Armamos un paquete para ese mes: más contenidos, otra producción o la cobertura de una carrera, dentro o fuera del país.</p></div></div>
+<p class="mini rv" style="max-width:none;margin-top:14px">Valores en dólares, IVA incluido. No incluye viajes ni pauta publicitaria. La cobertura presencial de una carrera, como la de Guatemala, se cotiza aparte según la fecha y el lugar.</p></div></section>
+
+<section class="lam cierre"><div class="foto"><img src="cierre.webp" alt="Álvaro avanza de frente en su moto por un camino de tierra" style="object-position:center 30%"></div><div class="in"><div class="media"><img class="logo rv" src="../propuesta-gt-2027/pm-logo-claro.svg" alt="Pro Motion Sport Marketing">
+<h2 class="rv">Todo empieza con una hora contigo</h2>
+<p class="lead rv d1">El primer paso es la sesión de tu Perfil ProMatch. Pagas ahora y eliges la fecha. Para aprovecharla, ten a la mano tres cosas:</p>
+<ul class="lista rv d2"><li><span class="b">Tu calendario 2027, con las fechas que ya conoces</span></li><li><span class="b">Tus mejores fotos y videos de 2026</span></li><li><span class="b">La lista de marcas que te acompañan</span></li></ul>
+<a class="boton rv d2" href="https://promotionec.com/agendar/">Agendar mi sesión</a>
+<p class="mini rv" style="margin-top:16px;opacity:1">¿Prefieres conversarlo antes? <a href="https://wa.me/593984678812?text=Hola%20Daniel%2C%20revis%C3%A9%20la%20propuesta.%20Soy%20%C3%81lvaro%20Y%C3%A9pez." style="color:inherit;font-weight:600;text-underline-offset:4px">Escríbele a Daniel por WhatsApp</a></p>
+<p class="cred">Fotografías: @b_xavi_77, @raulyel y publicaciones de @alvaro_yepez05 y @fundacionruta37_</p></div></div></section>
+
+</main>
+<nav class="flechas" aria-label="Láminas"><button id="ant" aria-label="Anterior">‹</button><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../suscripcion/assets/deck.js?v=3"></script>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.12});[].forEach.call(document.querySelectorAll('.lam'),function(l){io.observe(l)});
+var I=[[['La subida que tu papá sí pasa','Tú y tu papá frente a la misma subida. Gana el que la pasa en menos intentos.','entretener y contar una historia','motos y repuestos'],['Lo que piensas en cada intento','Una subida que no sale, con tu voz encima contando lo que pasa por tu cabeza en cada caída.','entretener','marcas de público joven'],['Tres errores en una subida','La misma subida mal hecha tres veces y bien hecha una. Treinta segundos.','enseñar y autoridad técnica','protección y equipamiento']],
+[['El taller de los Yépez','Quién arma, quién aprieta y quién solo opina la noche antes de una carrera.','contar una historia','herramientas y lubricantes'],['Solo lo entiende quien lava su moto','Una lista corta, a cámara, después de una carrera con lodo.','hablar a cámara','limpieza y cuidado de la moto'],['Lo que revisas la noche anterior','Cinco cosas de la moto antes de correr, y por qué cada una.','demostrar un producto','repuestos, frenos y aceites']],
+[['La llamada desde la meta','Lo primero que le cuentas a tu familia al terminar una carrera en otro país.','contar una historia','telefonía y viajes'],['Un ibarreño pide de comer','En cada país pruebas el plato local y lo comparas con uno de Ibarra.','entretener','alimentos y turismo'],['Qué cambia de una montaña a otra','El terreno de Nicaragua frente al de Imbabura: qué ajustas en la moto y en la cabeza.','autoridad técnica','motor y neumáticos']]];
+var m=document.getElementById('mz'),s={a:0,b:0};
+[].forEach.call(m.querySelectorAll('.gr'),function(g){var bs=[].slice.call(g.querySelectorAll('button'));bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});s[g.dataset.g]=i;var d=I[s.a][s.b];document.getElementById('iT').textContent=d[0];document.getElementById('iP').textContent=d[1];document.getElementById('iS').innerHTML='<b>Demuestra:</b> '+d[2]+'<br><b>Le interesa a:</b> '+d[3]})})});
+m.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+})();
+</script>
+</body></html>
