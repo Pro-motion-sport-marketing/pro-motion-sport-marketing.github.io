@@ -134,6 +134,26 @@ h2{font-size:clamp(28px,3.5vw,48px);max-width:860px}
 .cie .total>b{display:block}
 @media(max-width:1100px) and (min-width:901px){.tar.c3{gap:12px}}
 @media(max-width:900px){.tar.c3{grid-template-columns:minmax(0,1fr);gap:14px}}
+
+.msec{position:fixed;top:14px;right:104px;z-index:21;font-family:var(--epic);font-weight:800;font-size:13px;letter-spacing:.02em;padding:9px 16px 9px 13px;border:0;border-radius:99px;background:var(--rojo);color:var(--hueso);cursor:pointer;display:flex;align-items:center;gap:8px;min-height:36px}
+.msec::before{content:"";width:14px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.msec:hover{background:#fff;color:var(--graf)}
+.mvelo{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.mpan{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(380px,90vw);background:var(--graf);color:var(--hueso);border-left:1px solid rgba(255,255,255,.14);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.mab .mvelo{opacity:1;pointer-events:auto}.mab .mpan{transform:none;visibility:visible}
+.mpan header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px 24px}
+.mpan header b{font-family:var(--epic);font-weight:800;font-size:20px}
+.mpan header button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:var(--hueso);font-size:22px;line-height:1;cursor:pointer}
+.mpan header button:hover{background:var(--rojo)}
+.mpan ol{list-style:none;margin:0;padding:0 12px 20px;overflow-y:auto;flex:1}
+.mpan li button{width:100%;display:flex;align-items:baseline;gap:14px;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.25;padding:11px 12px;border-radius:12px;cursor:pointer}
+.mpan li button i{font-style:normal;font-family:var(--epic);font-weight:800;font-size:12px;opacity:.5;min-width:20px}
+.mpan li button:hover{background:rgba(255,255,255,.1)}
+.mpan li button.act{background:var(--rojo)}.mpan li button.act i{opacity:1}
+.mpan li button.dest{font-weight:600}.mpan li button.dest::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rojo);margin-left:auto;align-self:center}
+.mpan li button.dest.act::after{background:var(--hueso)}
+@media(max-width:900px){.msec{top:10px;right:100px}}
+@media print{.msec,.mvelo,.mpan{display:none}}
 </style></head>
 <body>
 <span class="cuenta"><b id="n">01</b> / 15</span>
@@ -255,6 +275,22 @@ var I=[[['La subida que tu papá sí pasa','Tú y tu papá frente a la misma sub
 var m=document.getElementById('mz'),s={a:0,b:0};
 [].forEach.call(m.querySelectorAll('.gr'),function(g){var bs=[].slice.call(g.querySelectorAll('button'));bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});s[g.dataset.g]=i;var d=I[s.a][s.b];document.getElementById('iT').textContent=d[0];document.getElementById('iP').textContent=d[1];document.getElementById('iS').innerHTML='<b>Demuestra:</b> '+d[2]+'<br><b>Le interesa a:</b> '+d[3]})})});
 m.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+})();
+</script>
+<script>
+(function(){var S=["Inicio", "Tu 2026", "Tu video más visto", "Tu personalidad", "Mezclador de ideas", "Cómo nacen las ideas", "Meses con y sin carrera", "Antes, durante y después de la carrera", "Perfil comercial", "ProMatch: tu valor", "Primero el cronograma", "Tres formas de trabajar", "Por qué Pro Motion", "Inversión", "Reservar tu sesión"],D=[11, 13, 14],lams=[].slice.call(document.querySelectorAll('.lam')),r=document.documentElement;
+var b=document.createElement('button');b.className='msec';b.id='msec';b.type='button';b.textContent='Secciones';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mpan');
+var v=document.createElement('div');v.className='mvelo';
+var p=document.createElement('nav');p.className='mpan';p.id='mpan';p.setAttribute('aria-label','Secciones');
+p.innerHTML='<header><b>Ir a una sección</b><button type="button" aria-label="Cerrar">×</button></header><ol>'+S.map(function(t,i){return '<li><button type="button" data-i="'+i+'"'+(D.indexOf(i)>-1?' class="dest"':'')+'><i>'+('0'+(i+1)).slice(-2)+'</i><span>'+t+'</span></button></li>'}).join('')+'</ol>';
+document.body.appendChild(b);document.body.appendChild(v);document.body.appendChild(p);
+function act(){var y=window.scrollY+window.innerHeight/2,k=0;lams.forEach(function(l,i){if(l.offsetTop<=y)k=i});return k}
+function abre(o){r.classList.toggle('mab',o);b.setAttribute('aria-expanded',o);if(o){var a=act();[].forEach.call(p.querySelectorAll('li button'),function(x,i){x.classList.toggle('act',i===a);if(i===a)x.scrollIntoView({block:'nearest'})})}}
+b.addEventListener('click',function(){abre(!r.classList.contains('mab'))});
+v.addEventListener('click',function(){abre(false)});
+p.querySelector('header button').addEventListener('click',function(){abre(false)});
+p.addEventListener('click',function(e){var x=e.target.closest('[data-i]');if(!x)return;abre(false);window.scrollTo({top:lams[+x.dataset.i].offsetTop,behavior:'smooth'})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')abre(false)});
 })();
 </script>
 </body></html>
